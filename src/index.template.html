@@ -1008,7 +1008,7 @@
    ============================================================ */
 const $  = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
-const today = new Date().toISOString().slice(0,10);
+const today = (d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"))(new Date());   // wo0220 (i-N115): a data local; o toISOString e UTC e, depois das 21h em Brasilia, carimbava o dia seguinte
 
 /* ============================================================
    PROMPTS UNIVERSAIS A–F — existem em todos os nichos
@@ -1298,7 +1298,7 @@ const UPDATE_PROTOCOL = {
   ],
   nota: "Sobre os arquivos: os documentos já no Projeto chegam ao assistente como somente-leitura (ele lê, não salva por cima). Isso NÃO o impede de entregar versões novas — ele cria cada arquivo atualizado como arquivo novo para baixar. Sem ferramenta de download, entrega o conteúdo completo de cada arquivo no chat, um por bloco. Princípio único: arquivo inteiro, conjunto consistente, nunca pedaços para costurar.",
   commitTitulo: "Commit pronto ao final (se você versiona com Git)",
-  commitIntro: "Quando a entrega inclui arquivos que vão para um repositório Git/GitHub (código ou documentos), o assistente fecha a resposta com o bloco de commit pronto para copiar e colar, na convenção Conventional Commits (`tipo(escopo): descrição` — feat, fix, docs, refactor, chore), em **um bloco de código só, um comando por linha**, nesta ordem: `cd \"<caminho completo do repositório>\"` (entre aspas, para o bloco rodar de qualquer pasta onde o usuário o colar), `git add` listando os arquivos alterados (pode usar `git add .` ou `git add -A` quando o conjunto é pequeno e a árvore é conhecida/limpa), `git commit` com a mensagem completa, e `git push`. O usuário copia o bloco uma vez e cola no terminal: cada linha roda na sequência, e um erro aparece na linha em que parou. **Nunca três blocos separados** — são três cópias para fazer uma coisa só. **O mesmo vale para todo bloco de terminal que o usuário roda** (instalar, rodar um script, gerar um build): a primeira linha é o `cd` da pasta certa, e todos os comandos vêm no mesmo bloco.",
+  commitIntro: "Quando a entrega inclui arquivos que vão para um repositório Git/GitHub (código ou documentos), o assistente fecha a resposta com o bloco de commit pronto para copiar e colar, na convenção Conventional Commits (`tipo(escopo): descrição` — feat, fix, docs, refactor, chore), em **um bloco de código só, um comando por linha**, cada linha com `git -C \"<caminho completo do repositório>\"` (entre aspas), nesta ordem: `add` listando os arquivos alterados (pode usar `add -A` quando o conjunto é pequeno e a árvore é conhecida/limpa), `commit` com a mensagem completa, e `push`. **O `-C` no lugar do `cd`:** o terminal não para num `cd` que falha, e o resto commitaria onde ele estava; com o `-C`, a pasta errada é erro em cada linha. Pasta ainda sem `.git`: o primeiro bloco é o do `git init`. **Nunca três blocos separados** — são três cópias para fazer uma coisa só. **O mesmo vale para todo bloco de terminal que o usuário roda** (instalar, rodar um script, gerar um build): a primeira linha é o `cd` da pasta certa, e todos os comandos vêm no mesmo bloco. **No bloco, só o que roda:** sem comentário (`REM`, `#`, o nome do shell), sem comando que o usuário não pediu e sem nada para ele editar; a explicação vai fora do bloco.",
   commitNota: "Se o seu sistema operacional estiver definido acima, cada comando já vem na sintaxe certa do seu shell (ex.: no CMD do Windows, comando numa linha só, `-m` repetido para parágrafos e mensagem SEM acentos, que o CMD corrompe). Para mudanças triviais, basta o título; para várias mudanças de naturezas diferentes, o assistente pode sugerir mais de um commit.",
   channelTitulo: "Canal de atualização do kit",
   channelIntro: "Este projeto foi montado com o Kit de Contexto. O Kit evolui — novos princípios, templates refinados, regras novas. Quando você trouxer uma atualização do Kit para esta conversa, o assistente deve reconhecê-la e aplicá-la daqui em diante.",
@@ -1368,7 +1368,7 @@ const INSTR_TETO = 6900;
 const INSTR_TETO_MODOS = 7600;
 const MODO_ORCAMENTO = { code: 550, asu: 400, compartilhado: 450, grupo: 250 };
 // Versao do kit (i-N10). Fonte unica: rodape da UI + carimbo dos downloads.
-const KIT_VERSION = "1.169.0";
+const KIT_VERSION = "1.170.0";
 // Linha de credito padrao dos artefatos gerados (README, manifestos).
 function kitStamp(){ return `Gerado pelo Kit de Contexto Universal v${KIT_VERSION} — ${today}.`; }
 const NICHES = {};
@@ -2602,7 +2602,7 @@ function buildInstrNivel(niche, nivel){
   if(codeModeOn()) lines.push(mountModeOn() ? "**Arquivo não lido não se deduz — mande o Code medir.**" : "**Arquivo não lido não se deduz — leia do disco; o Code mede o que roda.**");
   if(codeModeOn()) lines.push("**WO nunca vai sozinha:** `/apply-wo <arquivo>` em bloco cercado; roteiro do dono, se houver, no chat.");
   if(asuModeOn() || codeModeOn() || coreFiles.some(n=>/CHANGELOG/i.test(n)))
-    lines.push(codeModeOn() ? "**Commit:** com WO, o commit é dela; sem WO, ENTREGUE `cd \"<pasta do repo>\"`, `add`, `commit` e `push` num bloco SÓ, um por linha, sem acento. Bloco git parcial (só `add`) ou em três blocos não serve." : "**Commit:** ao concluir mudança versionada, ENTREGUE `cd \"<pasta do repo>\"`, `add`, `commit` e `push` num bloco SÓ, um por linha, sem acento. Bloco git parcial (só `add`) ou em três blocos não serve.");
+    lines.push(codeModeOn() ? "**Commit:** é da WO; sem WO, ENTREGUE `add`, `commit` e `push` num bloco SÓ, um por linha, com `git -C \"<pasta do repo>\"`, sem acento nem comentário. Bloco git parcial (só `add`) ou em três blocos não serve." : "**Commit:** ao concluir mudança versionada, ENTREGUE `add`, `commit` e `push` num bloco SÓ, um por linha, com `git -C \"<pasta do repo>\"`, sem acento nem comentário. Bloco git parcial (só `add`) ou em três blocos não serve.");
   if(asuModeOn() || codeModeOn() || coreFiles.some(n=>/CHANGELOG/i.test(n)))
     lines.push("**Entregáveis de repo (sem eu pedir):** `.gitignore` do stack na PRIMEIRA leva com estrutura; `README.md` quando ela estabilizar — se for cedo, DIGA e por quê. Detalhe no CEREBRO.");
 
@@ -2847,10 +2847,10 @@ function guiaSecaoMetodoC(L){
   L.push("");
   L.push("- **Como gravar:** troca exata por script sobre o arquivo lido do disco no turno — conte as ocorrências de cada âncora e grave só se for 1, e só depois de todas as contagens do lote passarem; no fim de linha que o arquivo já tem (`git ls-files --eol` diz qual: CRLF continua CRLF); arquivo novo inteiro, em LF. Nunca regere um arquivo existente inteiro, nem o reconstrua a partir de saída de ferramenta, que pode vir truncada. Gravação que a ponte interrompe se confere pelo `sha1sum` antes de refazer: refazer às cegas aplica a troca duas vezes. Para trocar uma seção inteira, troque o bloco entre duas âncoras de uma linha e anote o `sha1sum` do bloco.");
   L.push("- **Antes de entregar:** com build ou teste, rode-os numa cópia do HEAD fora da pasta (`git archive HEAD | tar -x`), com os arquivos do `git status --short` por cima; check novo prova que falha sem a mudança. Sem build nem teste, a rede é a troca exata e a leitura do diff — diga isso no fecho.");
-  L.push("- **O bloco de git:** `cd \"<pasta do repositório>\"`, `git add` com os caminhos copiados do `git status --short` (no Windows o índice guarda a caixa: `Capitulos/` não é `capitulos/`, e o `add` errado não acusa), `git commit` e `git push`, num bloco só; o fecho diz numa linha por que não houve WO.");
+  L.push("- **O bloco de git:** `git -C \"<pasta do repositório>\"` em cada linha: `add` com os caminhos copiados do `git status --short` (no Windows o índice guarda a caixa: `Capitulos/` não é `capitulos/`, e o `add` errado não acusa), `commit` e `push`, num bloco só; o fecho diz numa linha por que não houve WO.");
   L.push("- **A WO de conferência:** a primeira linha diz por que ela se paga (o motivo do teste); «Âncoras lidas em» com o HEAD e o `git status --short` de partida; o inventário (arquivo, o que muda, `+/−` do `git diff --numstat`, fim de linha, `sha1sum`; arquivo novo com `wc -l`); quando há build, o artefato esperado (bytes e `sha1sum`, medidos na cópia); o commit exato. Se a WO depende de um «sim» do dono, o sim vai num arquivo que o Code lê (a frase dele, com a data): o «sim» dado só no chat não chega ao Code, que toma o `/apply-wo` como confirmação.");
   L.push("- **O Code, na conferência:** `git pull --ff-only`; `git status --short` igual ao inventário; `sha1sum` e `numstat` iguais; o diff lido inteiro; o fim de linha por `git ls-files --eol` ou Python, nunca `grep -c` de CR (no Windows ele conta CR que não existe); o build e os testes; `git add` só do inventário, do gerado e da WO; `git diff --cached --stat` conferido caminho a caminho contra o inventário **antes** do commit; commit; push; relatório. Para devolver o fim de linha do índice, conversão por script conferida pelo `sha1sum` contra `git show :<arquivo>` — `git checkout -- <arquivo>` costuma ser negado pelo classificador de permissão do Code.");
-  L.push("- **A conferência de volta (você):** depois da WO, o relatório inteiro e o `git show --stat` contra o inventário; depois do bloco, o `git show --stat` contra a lista e o `git status --short` sem sobra. Atualize a linha do alarme no STATUS (erros que chegaram ao commit, por WO e por bloco; paradas seguidas por conteúdo). O hash do commit entra no STATUS pelo turno seguinte.");
+  L.push("- **A conferência de volta (você):** depois da WO, o relatório inteiro e o `git show --stat` contra o inventário; depois do bloco, o `git show --stat` contra a lista, o `git status --short` sem sobra e o `git status -sb` sem «ahead»: o `push` é a última linha, a que fica parada quando o terminal não recebe o Enter final — à frente, entregue só o `git -C \"<pasta>\" push`. Atualize a linha do alarme no STATUS (erros que chegaram ao commit, por WO e por bloco; paradas seguidas por conteúdo). O hash do commit entra no STATUS pelo turno seguinte.");
   L.push("- **A busca por palavra é piso:** procurar «cidade» não acha «Em Valmora»; ausência se prova lendo.");
   L.push("");
 }
@@ -3057,7 +3057,7 @@ function buildClaudeMd(niche){
     L.push("- **Se o dono mantém uma pasta de histórico das conversas** (por exemplo, exportada pelo CDC para dentro da pasta de arquivo), **ela é dele e só leitura:** leia quando a origem de uma decisão ajudar; não ponha nada dentro, não mova, não renomeie, não apague e não versione — nem no «Arquivar», que move para a RAIZ da pasta de arquivo, nunca para uma subpasta dela. Se ela numera as conversas, o handoff e o log citam esse número.");
     L.push("- **Segredo não mora em pasta que o chat lê a cada turno.** `.env`, cookie e token ficam no repositório (ignorados pelo Git) ou fora das pastas concedidas: o que está na pasta-pai entra no contexto todo turno.");
     L.push("- **As Instruções do Projeto têm duas cópias, e a fonte é o arquivo do repositório.** Mudança nas Instruções muda primeiro o arquivo; o fecho pede ao dono que cole no painel do Projeto. O tamanho sai no turno, em caracteres — `len()` do texto em UTF-8, ou `LC_ALL=C.UTF-8 wc -m`: sem o locale, `wc -m` conta bytes —, nunca de número gravado em documento.");
-    L.push("- **O terminal do chat não é o do dono.** É uma VM Linux: cada comando começa do zero, tem teto de cerca de 3 minutos, e processo em segundo plano morre com a chamada. Arquivo «modificado» só por fim de linha (`i/lf w/crlf`) não mudou. Apagar vem desligado: peça a permissão, não contorne.");
+    L.push("- **O terminal do chat não é o do dono.** É uma VM Linux: cada comando começa do zero, tem teto de cerca de 3 minutos, e processo em segundo plano morre com a chamada; o `timeout` que corta sai com 124 e resultado parcial — confira o código antes de usar o número. Arquivo «modificado» só por fim de linha (`i/lf w/crlf`) não mudou. Apagar vem desligado: peça a permissão, não contorne.");
     L.push("- **Permissão pedida pode expirar sem resposta.** No mesmo turno, deixe o arquivo pronto e o passo a passo para o dono, dizendo qual permissão faltou; o fecho dá as duas saídas — ele roda, ou você tenta de novo.");
   }
   // Tecnicas especificas do projeto (sand-land FK/DEC-018): o unico conteudo que sobrevive a um rebase do kit
@@ -3692,9 +3692,9 @@ const OS_LABELS = {
 };
 const OS_CMDNOTE = {
   "win-cmd":"Comandos de terminal no formato CMD do Windows: tudo numa linha (sem continuação `\\`); em git commit, repetir `-m` para múltiplos parágrafos; caminhos com `\\`.",
-  "win-ps":"Comandos de terminal no formato PowerShell: continuação de linha com crase (`` ` ``); aspas conforme PowerShell; evitar sintaxe bash.",
-  // wo0213 (i-N108 item 2, D-206): o dono usa os dois; o bloco declara qual, e o que roda igual nos dois diz isso
-  "win-both":"O usuário usa CMD e PowerShell: todo bloco de terminal diz na 1ª linha para qual foi escrito (`REM CMD` ou `# PowerShell`) e usa só a sintaxe dele; comando que roda igual nos dois diz «CMD ou PowerShell».",
+  "win-ps":"Comandos de terminal no formato PowerShell: continuação de linha com crase (`` ` ``); aspas conforme PowerShell; evitar sintaxe bash; `npm.cmd`, não `npm` (o `npm.ps1` cai na política de execução).",
+  // wo0213 (D-206) mandava o bloco dizer o shell na 1a linha; a wo0220 (i-N117, D-212) revoga: o REM quebra no PowerShell e o # no CMD
+  "win-both":"O usuário cola o bloco no CMD ou no PowerShell: só comandos que rodam iguais nos dois (`git`, `node`, `python`; `npm.cmd`, não `npm`), um por linha, sem encadeamento; o shell não vai no bloco.",
   "macos":"Comandos de terminal no formato Unix (zsh/bash do macOS): continuação de linha com `\\`; caminhos com `/`.",
   "linux":"Comandos de terminal no formato bash (Linux): continuação de linha com `\\`; caminhos com `/`."
 };
@@ -4228,7 +4228,7 @@ function buildCodeKitFiles(){
     "",
     "## Convenções",
     "- Mensagens de commit **sem acento**.",
-    "- Nos meta/, o Code atualiza o STATUS (rolante: só o agora) e **acrescenta** em DECISIONS (só cresce); curadoria que reescreve vem do chat (arquivo inteiro OU WO).",
+    "- Nos meta/, na WO de **edições**, o Code atualiza o STATUS (rolante: só o agora) e **acrescenta** em DECISIONS (só cresce); curadoria que reescreve vem do chat (arquivo inteiro OU WO).",
     "- Ao aplicar uma WO de `meta/workorders/`: ache cada âncora exatamente; se não achar, PARE e reporte. Não mexa fora das edições nomeadas. `git diff` antes do commit.",
     "- WO de **conferência** (método C, «**Forma:** conferencia»): o chat já gravou tudo, STATUS e DECISIONS inclusive — você confere, gera o build, commita, empurra e relata, sem escrever em doc. A primeira linha dela diz por que ela se paga.",
     "- **Ao fechar a tarefa, RELATE o trabalho** — o que fez, achados e desvios do que a tarefa pedia, arquivos tocados, resultado do build/validação e o commit. **Não** copie o bloco de fecho do `meta/CEREBRO.md`: aquele é da raia de planejamento, e trocar relatório por formulário perde o que só você viu.",

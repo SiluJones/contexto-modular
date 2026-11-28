@@ -1,10 +1,19 @@
 # CHANGELOG — Kit de Contexto Universal
 
-> Histórico de versões. Versão atual: **v1.169.0**.
+> Histórico de versões. Versão atual: **v1.170.0**.
 > (v1.54–v1.66 reconstruídas a partir de `meta/DECISIONS.md`/`meta/STATUS.md` na spec0045 — i-N47.
 > **Não existe v1.64.0**: houve um salto real de numeração no histórico, de v1.63.0 para v1.65.0.
 > **v1.102–v1.119 reconstruídas na wo0178** (`i-N59`) a partir de `meta/DECISIONS.md` (`D-115` a `D-134`, uma decisão por versão) e das datas do `meta/STATUS.md`:
 > o CHANGELOG tinha parado de ser mantido depois da v1.101.0. Cada uma ganhou só o título, a data, o harness e o elo para a decisão — o detalhe segue lá.)
+
+## v1.170.0 — O bloco que se cola sem olhar: o `git -C` em cada linha, só o que roda, sem o shell na 1ª linha; a data local (wo0220, D-212)
+- **O bloco de git:** cada linha com `git -C "<caminho completo do repositório>"` — `add`, `commit`, `push` —, no lugar do `cd` que abria o bloco. O `cd` que falha não para o bloco, e o resto commitava onde o terminal estava (em 27/11, um bloco da Camada Zero commitou no repositório do CDC, `i-N116`); com o `-C`, a pasta errada é erro em cada linha. Pasta sem `.git`: o primeiro bloco é o do `git init`. O bloco que não é de git segue abrindo com o `cd` (`D-208`).
+- **No bloco, só o que roda:** sem comentário (`REM`, `#`, o nome do shell), sem comando que o usuário não pediu, sem nada para ele editar; a explicação vai fora do bloco. **Revoga** o «todo bloco diz na 1ª linha para qual shell foi escrito» (`D-206`): o `REM` quebra no PowerShell e o `#` no CMD. Com CMD e PowerShell: só comandos que rodam iguais nos dois, um por linha, sem encadeamento, e o `npm.cmd` no lugar do `npm` — também com o PowerShell só.
+- **A data local:** o carimbo dos pacotes, do manifesto e dos templates sai da data local, não da UTC (`i-N115`).
+- **A conferência de volta olha o `push`** (`git status -sb` sem «ahead», no GUIA): a última linha é a que fica parada sem o Enter final. **O `timeout` 124** no canal pasta. **O `_DELTA.md`** manda comparar os títulos `##` do pacote novo com os do vivo e lista as seções novas (`i-N117` item 1; o ponto cego do perfil, `i-N118`). **O `CLAUDE.md` do kit** restringe à WO de edições o Code que escreve STATUS e DECISIONS (`i-N118`).
+- **Para projetos instalados:** as linhas do commit no CEREBRO e nas Instruções, a do terminal (CMD e PowerShell, ou PowerShell), a do canal pasta, a do `CLAUDE.md` e as do GUIA chegam pelo update; o projeto que já tirou o `REM` por decisão própria (o CDC, a Camada Zero, o pixel-desenhista) é reconhecido, não reaplicado.
+- **A casa:** o CEREBRO e as Instruções com o `git -C`. **O dono recola as Instruções no painel.**
+- **`C144` novo** (144 → 145); o `C140` e o `C141` acompanham. Harness **19/19 · 145/145**.
 
 ## v1.169.0 — O update focado: o `_DELTA.md` diz só o que mudou desde a versão do projeto (wo0219, D-211)
 - **O `tools/pacote-delta.js`** (ferramenta de dev, fora do produto): gera o pacote de update da versão atual e, junto, o `_DELTA.md` — o diff, arquivo por arquivo, entre o pacote da versão do projeto (o `index.html` tirado do git) e o de agora, com o mesmo nicho, os mesmos modos e o mesmo perfil; o carimbo de versão não conta. Acima de 400 linhas a fundir, o `_DELTA.md` manda o merge completo.

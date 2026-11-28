@@ -139,6 +139,11 @@ function renderDelta(d, o){
   L.push(d.acimaDoTeto
     ? "> **Acima do teto: faça o merge completo** do `_UPDATE-PROMPT.md`. Este arquivo serve só de mapa."
     : "> **Como usar:** funda só os trechos abaixo. Os arquivos «igual» e «só o carimbo» não se comparam: troque-lhes só o carimbo. Os `do-kit` se trocam inteiros, como sempre. A varredura das revogadas e o perfil do manifesto seguem valendo. Trecho que não bate com o arquivo vivo (o projeto especializou aquele ponto) vira pergunta ao dono, como no merge completo.");
+  // wo0220 (i-N117 item 1, i-N118): o delta nao ve o que os dois pacotes tem e o vivo nunca teve, nem a secao que o vivo ja transplantou
+  const novas = [];
+  d.itens.forEach(x => x.hunks.forEach(h => h.split("\n").forEach(l => { if(/^\+#{2,3} /.test(l)) novas.push("`" + l.slice(1) + "` em `" + x.real + "`"); })));
+  L.push("> **O delta compara pacote com pacote:** o que os dois pacotes têm e o projeto nunca teve não aparece aqui (uma seção que o perfil liga, como «Ambiente (sistema operacional)», num projeto que nasceu sem ela). Antes de fechar, compare os títulos `##` do CEREBRO e das Instruções do pacote novo com os do vivo: título ausente no vivo é seção a acrescentar; título que o vivo já tem e o delta traz como novo é seção a **trocar**, não a duplicar.");
+  if(novas.length) L.push("> **Seções novas neste delta:** " + novas.join(" · ") + ".");
   L.push("");
   L.push("| Arquivo | Natureza | Situação | Linhas |");
   L.push("|---|---|---|---|");

@@ -3505,7 +3505,8 @@ check("C140 as sobras do update: painel no STATUS, citacoes conferidas, terminal
     assert(html.indexOf('<option value="win-both">') > -1 && T.OS_LABELS["win-both"] === "Windows (CMD e PowerShell)", "o campo de SO nao tem a opcao CMD e PowerShell");
     S.workmode = {mountMode:"", codeMode:"yes", groupMode:"no", asuMode:""}; S.niche = "narrative"; T.OSENV.value = "win-both";
     const nar = T.normNiche(T.NICHES.narrative), I = T.buildInstr(nar), C = T.buildClaudeMd(nar);
-    [I, C].forEach((X, k) => assert(X.indexOf("todo bloco de terminal diz na 1ª linha para qual foi escrito (`REM CMD` ou `# PowerShell`)") > -1, (k ? "o CEREBRO" : "as Instrucoes") + " com CMD e PowerShell nao mandam o bloco declarar o terminal"));
+    // wo0220 (D-212) revoga o shell na 1a linha: o bloco so tem comandos que rodam iguais nos dois
+    [I, C].forEach((X, k) => assert(X.indexOf("o shell não vai no bloco") > -1 && X.indexOf("REM CMD") < 0, (k ? "o CEREBRO" : "as Instrucoes") + " com CMD e PowerShell ainda mandam o shell na 1a linha do bloco (D-212)"));
     // (2) o prompt do update: o painel no STATUS, as citacoes, a ponte sem .claude/ (so com o Code)
     const up = T.buildUpdatePrompt(nar);
     assert(up.indexOf("a pendencia «colar as Instrucoes no painel» vai para o STATUS**") > -1, "o prompt nao manda a pendencia do painel para o STATUS (i-N109 item 2)");
@@ -3539,14 +3540,14 @@ check("C141 o cd da pasta abre o bloco de comandos, e o comando do Proximo vai n
     ["dev", "narrative", "pixel", "custom"].forEach(id => [{codeMode:""}, {codeMode:"yes"}].forEach(w => {
       S.workmode = Object.assign({mountMode:"", groupMode:"no", asuMode:""}, w); S.niche = id;
       const n = T.normNiche(T.NICHES[id]), C = T.buildClaudeMd(n), I = T.buildInstr(n), tag = id + "/Code " + (w.codeMode || "nao");
-      assert(C.indexOf('nesta ordem: `cd "<caminho completo do repositório>"`') > -1, tag + ": o bloco de commit do CEREBRO nao abre com o cd da pasta");
+      assert(C.indexOf('cada linha com `git -C "<caminho completo do repositório>"` (entre aspas), nesta ordem') > -1, tag + ": o bloco de commit do CEREBRO nao poe o git -C em cada linha (D-212)");
       assert(C.indexOf("**O mesmo vale para todo bloco de terminal que o usuário roda**") > -1, tag + ": o cd nao vale para todo bloco de terminal");
       assert(C.indexOf("- **Ação:** <a próxima coisa concreta a fazer; o comando para colar vai num bloco de código só dele, logo abaixo>") > -1, tag + ": a linha Acao do esqueleto nao manda o comando num bloco so dele");
-      if(I.indexOf("**Commit:**") > -1) assert(I.indexOf('ENTREGUE `cd "<pasta do repo>"`, `add`, `commit` e `push` num bloco SÓ') > -1, tag + ": as Instrucoes nao abrem o bloco de commit com o cd");
+      if(I.indexOf("**Commit:**") > -1) assert(I.indexOf('num bloco SÓ, um por linha, com `git -C "<pasta do repo>"`') > -1, tag + ": as Instrucoes nao poem o git -C em cada linha do bloco de commit (D-212)");
     }));
     const pth = require("path"), casa = fs.readFileSync(pth.join(pth.dirname(path), "INSTRUCOES-DO-PROJETO.md"), "utf8");
-    assert(casa.indexOf('entregue `cd "<pasta do repo>"`, `add`, `commit` e `push`') > -1, "as Instrucoes da casa nao abrem o bloco com o cd");
-    return "ok (o CEREBRO e as Instrucoes de 4 nichos x Code sim/nao, e as da casa: o cd abre o bloco; a linha Acao do esqueleto)";
+    assert(casa.indexOf('cada linha com `git -C "<pasta do repo>"`') > -1, "as Instrucoes da casa nao poem o git -C em cada linha (D-212)");
+    return "ok (o CEREBRO e as Instrucoes de 4 nichos x Code sim/nao, e as da casa: o git -C no bloco de git (D-212), o cd nos outros; a linha Acao do esqueleto)";
   } finally { S.workmode = prevW; S.niche = prevN; }
 });
 
@@ -3606,6 +3607,52 @@ check("C143 o update focado: o tools/pacote-delta.js acha so o que mudou entre d
     assert(T.buildGuiaKit(n).indexOf("**Com `_DELTA.md`, o merge é focado.**") > -1, "o GUIA nao explica o _DELTA.md");
     return "ok (o diff de linhas; o pacote contra ele mesmo: tudo igual; uma frase trocada: 2 linhas, so no CEREBRO; o teto no _DELTA.md; o prompt e o GUIA)";
   } finally { S.workmode = prev.w; S.niche = prev.n; S.topbar = prev.t; S.builder = prev.b; }
+});
+
+// wo0220 (D-212; i-N115, i-N116, i-N117, i-N118): o bloco que o dono cola sem olhar — o git -C em cada linha, so o que roda,
+// sem o shell na 1a linha; a data local; o push na conferencia de volta; o timeout 124; o _DELTA.md e o titulo repetido.
+check("C144 o bloco que se cola sem olhar: o git -C em cada linha, so o que roda, sem o shell na 1a linha; a data local; o push conferido; o timeout 124; o _DELTA.md ve a secao nova (wo0220, D-212)", () => {
+  const S = T.STATE, prev = {w: S.workmode, n: S.niche, os: T.OSENV.value, tz: process.env.TZ};
+  const html = fs.readFileSync(path, "utf8");
+  try {
+    // (1) i-N115: a data local. As 23h30 de Sao Paulo (02h30 UTC do dia seguinte) a data e a de Sao Paulo.
+    const m = html.match(/const today = (\(d => [^\n]*?\))\(new Date\(\)\);/);
+    assert(m && html.indexOf("const today = new Date().toISOString()") < 0, "o today ainda sai do toISOString (UTC)");
+    process.env.TZ = "America/Sao_Paulo";
+    const fn = new Function("return " + m[1])(), noite = new Date("2026-11-27T02:30:00Z");
+    assert(fn(noite) === "2026-11-26" && noite.toISOString().slice(0, 10) === "2026-11-27", "as 23h30 de Sao Paulo o today deu " + fn(noite) + ", nao 2026-11-26");
+    process.env.TZ = prev.tz === undefined ? "" : prev.tz; if(prev.tz === undefined) delete process.env.TZ;
+    // (2) i-N116 e i-N117 itens 2 e 3: o bloco, em 4 nichos x Code sim/nao, com e sem o terminal duplo
+    ["dev", "narrative", "pixel", "custom"].forEach(id => [{codeMode:""}, {codeMode:"yes"}].forEach(w => ["none", "win-both"].forEach(os => {
+      S.workmode = Object.assign({mountMode:"", groupMode:"no", asuMode:""}, w); S.niche = id; T.OSENV.value = os;
+      const n = T.normNiche(T.NICHES[id]), C = T.buildClaudeMd(n), I = T.buildInstr(n), tag = id + "/Code " + (w.codeMode || "nao") + "/" + os;
+      assert(C.indexOf("**O `-C` no lugar do `cd`:**") > -1 && C.indexOf("Pasta ainda sem `.git`: o primeiro bloco é o do `git init`.") > -1, tag + ": o CEREBRO nao explica o -C nem o git init antes do commit");
+      assert(C.indexOf("**No bloco, só o que roda:** sem comentário (`REM`, `#`, o nome do shell), sem comando que o usuário não pediu e sem nada para ele editar") > -1, tag + ": o CEREBRO nao manda o bloco so com o que roda");
+      assert(C.indexOf("REM CMD") < 0 && I.indexOf("REM CMD") < 0 && C.indexOf("diz na 1ª linha para qual foi escrito") < 0, tag + ": o shell na 1a linha do bloco sobreviveu");
+      assert(C.indexOf("`cd \"<caminho completo do repositório>\"`") < 0 && I.indexOf("ENTREGUE `cd") < 0, tag + ": o bloco de git ainda abre com o cd");
+      if(os === "win-both") [I, C].forEach((X, k) => assert(X.indexOf("só comandos que rodam iguais nos dois (`git`, `node`, `python`; `npm.cmd`, não `npm`), um por linha, sem encadeamento; o shell não vai no bloco.") > -1, tag + ": " + (k ? "o CEREBRO" : "as Instrucoes") + " sem a regra do terminal duplo"));
+    })));
+    T.OSENV.value = "win-ps"; S.workmode = {mountMode:"", codeMode:"", groupMode:"no", asuMode:""}; S.niche = "dev";
+    assert(T.buildClaudeMd(T.normNiche(T.NICHES.dev)).indexOf("`npm.cmd`, não `npm` (o `npm.ps1` cai na política de execução)") > -1, "o PowerShell nao manda o npm.cmd");
+    T.OSENV.value = "none";
+    // (3) i-N117 itens 4 e 5: o timeout no canal pasta; o push na conferencia de volta e o -C no GUIA
+    S.workmode = {mountMode:"", codeMode:"yes", groupMode:"no", asuMode:""};
+    const nd = T.normNiche(T.NICHES.dev), Cp = T.buildClaudeMd(nd), G = T.buildGuiaKit(nd);
+    assert(Cp.indexOf("o `timeout` que corta sai com 124 e resultado parcial") > -1, "o canal pasta nao avisa do timeout 124");
+    assert(G.indexOf("- **O bloco de git:** `git -C \"<pasta do repositório>\"` em cada linha:") > -1 && G.indexOf("o `git status -sb` sem «ahead»: o `push` é a última linha") > -1, "o GUIA nao poe o -C no bloco ou nao confere o push");
+    // (4) i-N118: o CLAUDE.md do kit nao manda o Code escrever em doc na conferencia
+    assert(T.buildCodeKitFiles().claudeMd.indexOf("- Nos meta/, na WO de **edições**, o Code atualiza o STATUS") > -1, "o CLAUDE.md do kit manda o Code escrever STATUS em toda WO");
+    // (5) i-N117 item 1 e i-N118: o _DELTA.md manda comparar os titulos e lista a secao nova
+    const P = require(require("path").join(__dirname, "tools", "pacote-delta.js"));
+    const d = {de: "1.0.0", para: "1.1.0", fusao: 3, acimaDoTeto: false, itens: [{real: "meta/CEREBRO.md", nature: "template-update", situacao: "mudou", mudadas: 3, hunks: ["@@ -1 +1 @@\n x\n+## Ambiente (sistema operacional)\n+- linha"]}]};
+    const md = P.renderDelta(d, {nicho: "dev", code: true, mount: false});
+    assert(md.indexOf("**O delta compara pacote com pacote:**") > -1 && md.indexOf("é seção a **trocar**, não a duplicar") > -1, "o _DELTA.md nao manda comparar os titulos com o vivo");
+    assert(md.indexOf("**Seções novas neste delta:** `## Ambiente (sistema operacional)` em `meta/CEREBRO.md`.") > -1, "o _DELTA.md nao lista a secao nova");
+    // (6) a casa: as Instrucoes e o CEREBRO com o -C
+    const pth = require("path"), casaI = fs.readFileSync(pth.join(pth.dirname(path), "INSTRUCOES-DO-PROJETO.md"), "utf8"), casaC = fs.readFileSync(pth.join(pth.dirname(path), "meta", "CEREBRO.md"), "utf8");
+    assert(casaI.indexOf('cada linha com `git -C "<pasta do repo>"`') > -1 && casaC.indexOf('**Cada linha leva `git -C "C:/Users/alexk/Arquiteturas/Contexto/contexto-modular"`**') > -1, "a casa nao poe o -C no bloco");
+    return "ok (o today as 23h30 de Sao Paulo; o bloco em 4 nichos x Code x terminal: o -C, o git init, so o que roda, sem REM; o npm.cmd; o timeout 124; o push no GUIA; o CLAUDE.md; o _DELTA.md; a casa)";
+  } finally { S.workmode = prev.w; S.niche = prev.n; T.OSENV.value = prev.os; if(prev.tz === undefined) delete process.env.TZ; else process.env.TZ = prev.tz; }
 });
 
 // ============ SUMARIO ============
