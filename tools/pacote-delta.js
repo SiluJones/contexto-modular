@@ -109,7 +109,9 @@ function diffLinhas(a, b, ctx){
 
 // Compara dois pacotes arquivo por arquivo, com o carimbo das duas versoes neutralizado.
 function delta(velho, novo){
-  const norm = s => s.split(velho.versao).join("X.Y.Z").split(novo.versao).join("X.Y.Z");
+  // a data do carimbo tambem nao conta: ate a v1.169.0 o kit datava em UTC, e entre 21h e 24h em Brasilia os dois
+  // pacotes saem com dias diferentes (KCM 34; i-N115)
+  const norm = s => s.split(velho.versao).join("X.Y.Z").split(novo.versao).join("X.Y.Z").replace(/\b20\d\d-\d\d-\d\d\b/g, "AAAA-MM-DD");
   const V = new Map(velho.files.map(f => [f.real, f])), N = new Map(novo.files.map(f => [f.real, f]));
   const itens = [];
   [...new Set([...N.keys(), ...V.keys()])].forEach(real => {
