@@ -4,7 +4,7 @@
   "nicho": "dev",
   "code": true,
   "fundido": "1.170.0",
-  "enviado": "1.170.0",
+  "enviado": "1.172.0",
   "perfil": {
     "topbar": {
       "project": "coletor-de-contexto"

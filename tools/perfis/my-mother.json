@@ -4,8 +4,8 @@
   "nicho": "narrative",
   "code": true,
   "fundido": null,
-  "enviado": "1.170.0",
-  "nota": "os pacotes v1.169.0 e v1.170.0 estão na pasta-pai sem fundir: confirmar pelo aviso de lido",
+  "enviado": "1.172.0",
+  "nota": "o CEREBRO no HEAD é anterior ao carimbo de versão: merge completo; a carta da v1.172.0 (01/12) espera o aviso de lido",
   "perfil": {
     "topbar": {
       "project": "my-mother-is-the-final-boss-of-a-game",
