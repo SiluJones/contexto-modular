@@ -6,7 +6,9 @@ const { JSDOM } = require("jsdom");
 
 const SHIM = 'window.__T = {OSENV, OS_CMDNOTE, INSTR_TETO_MODOS, MODO_ORCAMENTO, structuredFlatdropignore, NICHES, STATE, BEHAVIORS_BASE, normBehaviors, normNiche, normBuilderSection, buildInstr, buildClaudeMd, effectiveFiles, groupModeOn, buildHub, NICHE_CODE, computeCodes, buildSkillMd, buildCodeKitFiles, workBadges, buildUpdatePack, buildUpdatePrompt, buildWoTemplate, fileBehaviorLabel, REVOCATIONS, generatedContextFiles, PROMPTS_BASE, INSTR_TETO, KIT_VERSION, updatePackFolder, structuredZipName, respostaEsperada, setView, rolagemDoNicho, perfilDoPacote, renderBuilderSection, renderConventionsBlock, verMaior, revogadaMaisNova, renderUpdateDialog, CANAL_PASTA, canalPasta, nicheEfetivo, migrateKcmStorage, forgetKcmStorage, kcmStorageKeys, LS_LEGADO, LS_NICHE, LS_STATE, LS_PRESETS, LS_PRESET_CURR, LS_HUB, localStorage, composeFromNiches, toPreset, mergeCustom, buildGuiaKit, promptCopyText, renderPrompts, renderTopbar, renderNicheCards, savedPresetCardsHTML, document, PFILL_MAX_LINHAS, autoGrowFill, enhanceCollapsibleGroups, vigiarTopo};'
   // wo0213 (D-206): nomes novos entram guardados, para o harness novo ainda carregar o index.html antigo (a prova negativa)
-  + ' window.__T.OUT_TABS = typeof OUT_TABS !== "undefined" ? OUT_TABS : null; window.__T.outTabText = typeof outTabText !== "undefined" ? outTabText : null; window.__T.structuredReadme = structuredReadme; window.__T.OS_LABELS = OS_LABELS; window.__T.updatePreview = updatePreview;';
+  + ' window.__T.OUT_TABS = typeof OUT_TABS !== "undefined" ? OUT_TABS : null; window.__T.outTabText = typeof outTabText !== "undefined" ? outTabText : null; window.__T.structuredReadme = structuredReadme; window.__T.OS_LABELS = OS_LABELS; window.__T.updatePreview = updatePreview;'
+  // wo0221 (D-213): guardados como os de cima
+  + ' window.__T.faseDoProjetoNovo = typeof faseDoProjetoNovo !== "undefined" ? faseDoProjetoNovo : null; window.__T.docAncora = typeof docAncora !== "undefined" ? docAncora : null;';
 
 function loadT(htmlPath){
   const html = fs.readFileSync(htmlPath, "utf8");
@@ -3653,6 +3655,51 @@ check("C144 o bloco que se cola sem olhar: o git -C em cada linha, so o que roda
     assert(casaI.indexOf('cada linha com `git -C "<pasta do repo>"`') > -1 && casaC.indexOf('**Cada linha leva `git -C "C:/Users/alexk/Arquiteturas/Contexto/contexto-modular"`**') > -1, "a casa nao poe o -C no bloco");
     return "ok (o today as 23h30 de Sao Paulo; o bloco em 4 nichos x Code x terminal: o -C, o git init, so o que roda, sem REM; o npm.cmd; o timeout 124; o push no GUIA; o CLAUDE.md; o _DELTA.md; a casa)";
   } finally { S.workmode = prev.w; S.niche = prev.n; T.OSENV.value = prev.os; if(prev.tz === undefined) delete process.env.TZ; else process.env.TZ = prev.tz; }
+});
+
+// wo0221 (D-213; i-N121, analise 261130-ANALISE-o-nicho-pixel-pela-familia.md): os onze itens do nicho Pixel Art pela familia.
+check("C145 o nicho Pixel Art pela familia: a fase de arranque e o nome novo, quem desenha, o contorno unico, o cenario opcional, TECNICAS e specs, o CLAUDE.md pela ancora, o README sem data, a pasta-pai pedida, o fecho no metodo C, o marcador do meio fora da copia (wo0221, D-213)", () => {
+  const S = T.STATE, prev = {w: S.workmode, n: S.niche, t: S.topbar, b: S.builder};
+  try {
+    S.niche = "pixel"; S.workmode = {mountMode:"", codeMode:"yes", groupMode:"no", asuMode:""}; S.topbar = {project:"p", phase:"Arranque / pesquisa"};
+    const raw = T.normNiche(T.NICHES.pixel), tb = raw.topbar, bs = raw.builderSection.items;
+    // (1) a fase comeca no arranque e o nome novo a repoe; (2) a resolucao variavel nao e «Cenario/livre»
+    const fase = tb.find(f => f.id === "phase"), res = tb.find(f => f.id === "resSel");
+    assert(fase.options[0] === "Arranque / pesquisa" && res.options.indexOf("Cenário/livre") < 0 && res.options.indexOf("Variável (por família/porte)") > -1, "a fase nao comeca no arranque, ou a resolucao ainda diz Cenario/livre");
+    assert(T.faseDoProjetoNovo && JSON.stringify(T.faseDoProjetoNovo(raw, "project", "pixel-a", "pixel-b")) === JSON.stringify({id:"phase", valor:"Arranque / pesquisa"}) && T.faseDoProjetoNovo(raw, "project", "", "pixel-b") === null && T.faseDoProjetoNovo(raw, "project", "pixel-a", "pixel-a") === null, "o nome novo nao repoe a fase (ou repoe sem troca de nome)");
+    // (3) quem desenha escolhe o principio 20; (4) contorno e escolha unica; (5) cenario «nao» tira o TILESET
+    const nome = x => (bs.find(i => i.name === x) || {});
+    assert(nome("outline").kind === "radios" && !(nome("techniques").opts || []).some(o => /outline|selout|noout/i.test(o[0] + o[1])), "o contorno ainda e chip junto das tecnicas");
+    assert(nome("drawer").kind === "radios" && nome("scene").kind === "radios", "faltam os campos quem desenha e faz cenario");
+    S.builder = {drawer:"assistant", scene:"no"};
+    let n = T.nicheEfetivo(raw), C = T.buildClaudeMd(n), I = T.buildInstr(n);
+    assert(C.indexOf("artista executa") < 0 && I.indexOf("artista executa") < 0 && I.indexOf("**O assistente desenha; o dono julga.**") > -1 && C.indexOf("### 20. O assistente desenha; o dono julga") > -1, "com o assistente desenhando, o principio 20 ainda diz o artista executa");
+    assert(!T.effectiveFiles(n).some(f => f.name === "TILESET.md") && I.indexOf("TILESET.md") < 0, "sem cenario, o TILESET.md ainda vem");
+    S.builder = {};
+    n = T.nicheEfetivo(raw);
+    assert(T.buildClaudeMd(n).indexOf("artista executa") > -1 && T.effectiveFiles(n).some(f => f.name === "TILESET.md"), "sem escolha, o nicho deixou de ser o molde (o pacote de quem nao escolheu mudaria)");
+    // (6) TECNICAS opcional e specs que nascem no primeiro uso; SPRITES por asset
+    const tec = raw.contextFiles.find(f => f.name === "TECNICAS.md"), spr = raw.contextFiles.find(f => f.name === "SPRITES.md");
+    assert(tec && tec.cat === "opcional" && /\[herdado: <projeto>\]/.test(tec.content) && /personagens, peças ou famílias/.test(spr.role), "o TECNICAS.md opcional ou o SPRITES por asset faltam");
+    assert(T.buildClaudeMd(n).indexOf("## Pastas que nascem no primeiro uso (Pixel Art)") > -1, "o CEREBRO do pixel nao ensina as pastas que nascem no primeiro uso");
+    // (7) o CLAUDE.md le a ancora do nicho; em nicho nenhum ele cita o CONTEXT.md de exemplo
+    assert(T.buildCodeKitFiles().claudeMd.indexOf("Leia `meta/CEREBRO.md` → `meta/ESTILO.md` → `meta/STATUS.md`") > -1, "o CLAUDE.md do pixel nao le o ESTILO.md");
+    ["dev", "narrative", "custom"].forEach(id => { S.niche = id; assert(T.buildCodeKitFiles().claudeMd.indexOf("(ex.: `meta/CONTEXT.md`)") < 0, id + ": o CLAUDE.md ainda cita o CONTEXT.md de exemplo"); });
+    S.niche = "pixel";
+    // (8) o README do projeto novo sem data e sem «zip»; a ancora no lugar do CONTEXT
+    const rd = T.structuredReadme(n, "p", true, false);
+    assert(rd.indexOf("Data: ") < 0 && rd.indexOf("Este zip") < 0 && rd.indexOf("ESTILO, O QUE o projeto e") > -1, "o README do projeto novo ainda traz a data, o zip ou o CONTEXT");
+    // (9) o ritual pede a pasta-pai sem acesso; (10) o fecho no canal pasta com o Code segue o metodo do CEREBRO
+    assert(T.buildInstr(n).indexOf("a pasta-pai (sem acesso a ela, peça), nunca de memória") > -1, "o ritual nao manda pedir a pasta-pai");
+    const E = T.PROMPTS_BASE.find(x => x.id === "E"), eb = E.body({}, n);
+    assert(eb.indexOf("**no método C, quem escreve STATUS, DECISIONS e logs é você**") > -1 && eb.indexOf("o Claude Code já escreve nele") < 0, "o prompt de fecho no canal pasta ainda supoe a forma edicoes");
+    // (11) o marcador do meio do corpo sai da copia com o rotulo; com o campo cheio, nada sai
+    const corpo = "Vou iniciar.\n\nSOBRE O PROJETO:\n[Escreva tudo: o que é, para quem, suas ideias]\n\nAO FINAL, gere.";
+    assert(T.promptCopyText(corpo, "") === "Vou iniciar.\n\nAO FINAL, gere." && T.promptCopyText(corpo, "x") === corpo, "o marcador do meio do corpo ainda vai na copia (ou o corpo cheio perdeu texto)");
+    const C1 = T.PROMPTS_BASE.find(x => x.id === "C"), cb = T.promptCopyText(C1.body({}, n), "");
+    assert(cb.indexOf("[Escreva tudo") < 0 && cb.indexOf("SOBRE O PROJETO:") < 0 && cb.indexOf("AO FINAL") > -1, "a copia do prompt C com o campo vazio ainda leva o marcador");
+    return "ok (a fase e o nome novo; a resolucao; quem desenha e o principio 20; o contorno; o TILESET; TECNICAS, specs e SPRITES; o CLAUDE.md em 4 nichos; o README; a pasta-pai; o fecho no metodo C; o marcador do meio)";
+  } finally { S.workmode = prev.w; S.niche = prev.n; S.topbar = prev.t; S.builder = prev.b; }
 });
 
 // ============ SUMARIO ============

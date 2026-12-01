@@ -12,11 +12,11 @@ NICHES.pixel = {
   topbar:[
     { id:"project", label:"Projeto", placeholder:"ex: sprites-lumen-forge" },
     { id:"resSel", label:"Resolução-base", type:"select",
-      options:["16×16","24×24","32×32","48×48","64×64","Cenário/livre"] },
+      options:["16×16","24×24","32×32","48×48","64×64","Variável (por família/porte)"] },
     { id:"engineSel", label:"Ferramenta", type:"select",
       options:["Aseprite","Piskel","LibreSprite","Photoshop","GraphicsGale","Pixquare","Outra"] },
     { id:"phase", label:"Fase", type:"select",
-      options:["Estilo/paleta","Sprites estáticos","Animação","Tilesets/cenário","Polimento","Exportação"] },
+      options:["Arranque / pesquisa","Estilo/paleta","Sprites estáticos","Animação","Tilesets/cenário","Polimento","Exportação"] },
   ],
   behaviors:[
     ["palette_law","Paleta é lei","A paleta definida em ESTILO.md é regra: não introduz cor fora dela sem sinalizar como decisão explícita. Paleta limitada força melhor design de textura e sombra — é virtude, não limitação. Cores são para esculpir forma (luz/sombra), não enfeitar. Sugere ferramentas de paleta (ex.: Lospec) quando for definir, mas a escolha é do artista.","A paleta de ESTILO.md é regra; cor fora dela só como decisão explícita."],
@@ -36,9 +36,33 @@ NICHES.pixel = {
       { kind:"radios", label:"Uso final", name:"usage", opts:[
         ["game","Assets de jogo"], ["anim","Animação/GIF"], ["illust","Ilustração/arte"], ["portrait","Retrato/ícone"] ] },
       { kind:"chips", label:"Técnicas em uso", name:"techniques", opts:[
-        ["dither","Dithering"], ["aa","Anti-aliasing seletivo"], ["selout","Selective outlining"], ["noout","Sem outline"], ["limitpal","Paleta restrita (≤16)"], ["rota","Rotação/clusters"], ["subpixel","Sub-pixel animation"] ] },
+        ["dither","Dithering"], ["aa","Anti-aliasing seletivo"], ["limitpal","Paleta restrita (≤16)"], ["rota","Rotação/clusters"], ["subpixel","Sub-pixel animation"] ] },
+      // wo0221 (D-213, i-N121): contorno e escolha unica (o kit proibe misturar); quem desenha e se o projeto faz cenario
+      { kind:"radios", label:"Contorno", name:"outline", opts:[
+        ["selout","Seletivo (selout)"], ["black","Preto, 1 px"], ["color","Colorido, 1 px"], ["none","Sem contorno"] ] },
+      { kind:"radios", label:"Quem desenha", name:"drawer", opts:[
+        ["assistant","O assistente (script, MCP); o dono julga"], ["artist","O artista; o assistente orienta"], ["both","Os dois"] ] },
+      { kind:"radios", label:"Faz cenário?", name:"scene", opts:[
+        ["yes","Sim (tiles, mapas)"], ["no","Não"] ] },
     ]
   },
+  // wo0221 (D-213, i-N121): «quem desenha» escolhe o principio 20; «faz cenario: nao» tira o TILESET.md
+  ajustesBuilder:[
+    { campo:"drawer", valor:"assistant",
+      comportamentos:{ creator_executes:["O assistente desenha; o dono julga",
+        "O assistente desenha a maior parte da arte (por script e pelo MCP do Aseprite), desenvolve a técnica, planeja, critica e mantém a coerência. O dono pede alterações, edita à mão, pole ou entrega uma arte dele para refino. Para julgamento estético (ficou bom?), o assistente dá leitura técnica e propostas com diferença visível; a decisão final é do dono.",
+        "O assistente desenha a maior parte e desenvolve a técnica; o dono pede, edita, pole ou entrega base para refino. O gosto final é dele."] },
+      trocas:[["Decisões de estilo/técnica vão com o porquê em ESTILO; o assistente orienta e critica — o artista executa.", "Decisões de estilo/técnica vão com o porquê em ESTILO; o assistente desenha e critica — o dono julga."]] },
+    { campo:"drawer", valor:"both",
+      comportamentos:{ creator_executes:["Os dois desenham; o dono decide",
+        "O assistente desenha o que o dono pedir (por script e pelo MCP do Aseprite) e o dono desenha o resto; o assistente critica o que os dois fazem e mantém a coerência. A origem de cada asset fica no SPRITES (assistente, dono, dono→assistente, assistente→dono). O gosto final é do dono.",
+        "O assistente e o dono desenham; a origem de cada asset vai no SPRITES. O gosto final é do dono."] },
+      trocas:[["Decisões de estilo/técnica vão com o porquê em ESTILO; o assistente orienta e critica — o artista executa.", "Decisões de estilo/técnica vão com o porquê em ESTILO; os dois desenham, o assistente critica — o dono decide."]] },
+    { campo:"scene", valor:"no", semArquivos:["TILESET.md"] },
+  ],
+  cerebroExtra:[
+    "## Pastas que nascem no primeiro uso (Pixel Art)\n\n- **`meta/specs`** — a spec do formato: o QUÊ construir (a peça, a família, o encaixe, a saída), aprovada entre a análise (que decide) e a WO (que aplica). Nome `AAMMDD-SPEC-<código>-<assunto>.md`. Nasce com a primeira spec, nunca vazia.\n- **`meta/TECNICAS.md`** — o caderno de técnica, quando o projeto herda de um irmão ou acumula a própria (molde no pacote, natureza opcional)."
+  ],
   conventionsSoCerebro:[
     "A paleta de ESTILO.md é regra; cor nova entra só como decisão explícita. Cor serve para esculpir forma, não enfeitar.",
     "Anti-aliasing é escolha consciente (onde/quanto), nunca passo automático — em baixa resolução, menos costuma ser mais.",
@@ -101,7 +125,7 @@ NICHES.pixel = {
 ## O que evitar (assinatura negativa)
 - [Vilões a banir neste projeto: jaggies, banding, pillow shading, tangentes, doubles, AA excessivo.]
 `},
-    { name:"SPRITES.md", cat:"essencial", role:"Catálogo de personagens e assets: specs, paleta usada, estado. Cresce.", short:"Catálogo de assets: specs e estado. Cresce.",
+    { name:"SPRITES.md", cat:"essencial", role:"Catálogo de assets — personagens, peças ou famílias: specs, paleta usada, estado. Cresce.", short:"Catálogo de assets: specs e estado. Cresce.",
       content:`# SPRITES.md — Catálogo de Sprites e Assets
 
 > **Cresce** conforme os assets são feitos. Mantém specs e estado de cada um, e garante que todos sigam o ESTILO.
@@ -274,6 +298,20 @@ NICHES.pixel = {
 
 ## Props e decoração
 - [Objetos que povoam o cenário — tamanho, paleta, densidade.]
+`},
+    { name:"TECNICAS.md", cat:"opcional", role:"OPCIONAL — caderno de técnica: o que se aprendeu a desenhar (e com quem), com a origem de cada item. Use quando o projeto herda técnica de outro ou acumula a própria.", short:"OPCIONAL — caderno de técnica.",
+      content:`# TECNICAS.md — Caderno de técnica
+
+> **Cresce.** O que este projeto aprendeu a desenhar, e de onde veio. Cada item com a origem: \`[herdado: <projeto>]\`, \`[estudo: <referência>]\` ou \`[medido aqui: <asset>]\`. Antes de uma classe nova (animação, família, material), leia o caderno dos projetos irmãos.
+
+## Herdado
+- [A técnica, em uma linha — e a origem.]
+
+## Aprendido aqui
+- [O que funcionou ou falhou, com o asset em que se viu.]
+
+## Armadilhas
+- [O erro que custou uma rodada, e como se evita.]
 `},
     { name:"LOG-TEMPLATE.md", cat:"ref", role:"Modelo do log do dia. Referência fixa — nunca substituído.", short:"Modelo do log do dia; nunca substituído.",
       content:`# LOG-TEMPLATE.md — Formato do Log do Dia

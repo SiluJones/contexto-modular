@@ -1091,9 +1091,9 @@ const PROMPTS_BASE = [
       L.push("");
       L.push("**2) Atualize o contexto — sem regenerar o que não mudou:**");
       if(codeModeOn()){
-        L.push("- O repositório é a fonte de verdade e o Claude Code já escreve nele (o STATUS, que é rolante; DECISIONS e logs, que só crescem). **NÃO regenere os arquivos de contexto aqui no chat**: dois escritores brigam, e reescrever um doc grande no fim de uma conversa pesada é como se perde conteúdo.");
+        L.push(!mountModeOn() ? "- O repositório é a fonte de verdade, e o método está no CEREBRO («Desenvolvimento no Claude Code»): **no método C, quem escreve STATUS, DECISIONS e logs é você**, por troca exata; na forma «edições», o Claude Code. **NÃO regenere os arquivos de contexto inteiros aqui no chat**: reescrever um doc grande no fim de uma conversa pesada é como se perde conteúdo." : "- O repositório é a fonte de verdade e o Claude Code já escreve nele (o STATUS, que é rolante; DECISIONS e logs, que só crescem). **NÃO regenere os arquivos de contexto aqui no chat**: dois escritores brigam, e reescrever um doc grande no fim de uma conversa pesada é como se perde conteúdo.");
         L.push("- **Mas regenerar é diferente de criar.** Documento que já existe: não reescreva. Documento que NÃO existe — o log do dia é o caso típico — escreva agora; não há dois escritores num arquivo que ninguém escreveu.");
-        L.push(!mountModeOn() ? "- Em vez de listar o que falta registrar: **REGISTRE**. O que for delta em documento grande vai como **WO** em `meta/workorders/`, com o texto exato de cada inserção e a linha `/apply-wo` junto; o que for arquivo novo ou pequeno, grave inteiro direto no lugar dele. Não me devolva bloco para eu colar no Code — a caixa dele tem limite, e é por isso que a WO existe." : "- Em vez de listar o que falta registrar: **REGISTRE**. O que for delta em documento grande vai como **WO** em `meta/workorders/`, com o texto exato de cada inserção e a linha `/apply-wo` junto; o que for arquivo novo ou pequeno vem inteiro para eu baixar. Não me devolva bloco para eu colar no Code — a caixa dele tem limite, e é por isso que a WO existe.");
+        L.push(!mountModeOn() ? "- Em vez de listar o que falta registrar: **REGISTRE**. No método C, o que já existe muda por troca exata na pasta e o arquivo novo vai inteiro; versione pelo bloco de git, ou pela WO (com a linha `/apply-wo`) quando ela se paga. Na forma «edições», o delta em documento grande vai como **WO** em `meta/workorders/`, com o texto exato de cada inserção. Não me devolva bloco para eu colar no Code." : "- Em vez de listar o que falta registrar: **REGISTRE**. O que for delta em documento grande vai como **WO** em `meta/workorders/`, com o texto exato de cada inserção e a linha `/apply-wo` junto; o que for arquivo novo ou pequeno vem inteiro para eu baixar. Não me devolva bloco para eu colar no Code — a caixa dele tem limite, e é por isso que a WO existe.");
         L.push("- Ao final, me mostre a lista do que ficou por registrar. **Ela deve estar vazia** — se não estiver, o fecho não terminou.");
         L.push("- Garanta que está tudo **commitado e enviado** — o repo é o que a próxima conversa vai ler.");
         L.push("- Fato que eu relatei no chat e que não está em arquivo nenhum ainda (uma medição, uma confirmação, um envio) **não existe para a próxima conversa**: registre-o marcando a origem — `[relatado pelo dono]` é diferente de `[medido por instrumento]`.");
@@ -1368,7 +1368,7 @@ const INSTR_TETO = 6900;
 const INSTR_TETO_MODOS = 7600;
 const MODO_ORCAMENTO = { code: 550, asu: 400, compartilhado: 450, grupo: 250 };
 // Versao do kit (i-N10). Fonte unica: rodape da UI + carimbo dos downloads.
-const KIT_VERSION = "1.170.0";
+const KIT_VERSION = "1.171.0";
 // Linha de credito padrao dos artefatos gerados (README, manifestos).
 function kitStamp(){ return `Gerado pelo Kit de Contexto Universal v${KIT_VERSION} — ${today}.`; }
 const NICHES = {};
@@ -5868,11 +5868,11 @@ NICHES.pixel = {
   topbar:[
     { id:"project", label:"Projeto", placeholder:"ex: sprites-lumen-forge" },
     { id:"resSel", label:"Resolução-base", type:"select",
-      options:["16×16","24×24","32×32","48×48","64×64","Cenário/livre"] },
+      options:["16×16","24×24","32×32","48×48","64×64","Variável (por família/porte)"] },
     { id:"engineSel", label:"Ferramenta", type:"select",
       options:["Aseprite","Piskel","LibreSprite","Photoshop","GraphicsGale","Pixquare","Outra"] },
     { id:"phase", label:"Fase", type:"select",
-      options:["Estilo/paleta","Sprites estáticos","Animação","Tilesets/cenário","Polimento","Exportação"] },
+      options:["Arranque / pesquisa","Estilo/paleta","Sprites estáticos","Animação","Tilesets/cenário","Polimento","Exportação"] },
   ],
   behaviors:[
     ["palette_law","Paleta é lei","A paleta definida em ESTILO.md é regra: não introduz cor fora dela sem sinalizar como decisão explícita. Paleta limitada força melhor design de textura e sombra — é virtude, não limitação. Cores são para esculpir forma (luz/sombra), não enfeitar. Sugere ferramentas de paleta (ex.: Lospec) quando for definir, mas a escolha é do artista.","A paleta de ESTILO.md é regra; cor fora dela só como decisão explícita."],
@@ -5892,9 +5892,33 @@ NICHES.pixel = {
       { kind:"radios", label:"Uso final", name:"usage", opts:[
         ["game","Assets de jogo"], ["anim","Animação/GIF"], ["illust","Ilustração/arte"], ["portrait","Retrato/ícone"] ] },
       { kind:"chips", label:"Técnicas em uso", name:"techniques", opts:[
-        ["dither","Dithering"], ["aa","Anti-aliasing seletivo"], ["selout","Selective outlining"], ["noout","Sem outline"], ["limitpal","Paleta restrita (≤16)"], ["rota","Rotação/clusters"], ["subpixel","Sub-pixel animation"] ] },
+        ["dither","Dithering"], ["aa","Anti-aliasing seletivo"], ["limitpal","Paleta restrita (≤16)"], ["rota","Rotação/clusters"], ["subpixel","Sub-pixel animation"] ] },
+      // wo0221 (D-213, i-N121): contorno e escolha unica (o kit proibe misturar); quem desenha e se o projeto faz cenario
+      { kind:"radios", label:"Contorno", name:"outline", opts:[
+        ["selout","Seletivo (selout)"], ["black","Preto, 1 px"], ["color","Colorido, 1 px"], ["none","Sem contorno"] ] },
+      { kind:"radios", label:"Quem desenha", name:"drawer", opts:[
+        ["assistant","O assistente (script, MCP); o dono julga"], ["artist","O artista; o assistente orienta"], ["both","Os dois"] ] },
+      { kind:"radios", label:"Faz cenário?", name:"scene", opts:[
+        ["yes","Sim (tiles, mapas)"], ["no","Não"] ] },
     ]
   },
+  // wo0221 (D-213, i-N121): «quem desenha» escolhe o principio 20; «faz cenario: nao» tira o TILESET.md
+  ajustesBuilder:[
+    { campo:"drawer", valor:"assistant",
+      comportamentos:{ creator_executes:["O assistente desenha; o dono julga",
+        "O assistente desenha a maior parte da arte (por script e pelo MCP do Aseprite), desenvolve a técnica, planeja, critica e mantém a coerência. O dono pede alterações, edita à mão, pole ou entrega uma arte dele para refino. Para julgamento estético (ficou bom?), o assistente dá leitura técnica e propostas com diferença visível; a decisão final é do dono.",
+        "O assistente desenha a maior parte e desenvolve a técnica; o dono pede, edita, pole ou entrega base para refino. O gosto final é dele."] },
+      trocas:[["Decisões de estilo/técnica vão com o porquê em ESTILO; o assistente orienta e critica — o artista executa.", "Decisões de estilo/técnica vão com o porquê em ESTILO; o assistente desenha e critica — o dono julga."]] },
+    { campo:"drawer", valor:"both",
+      comportamentos:{ creator_executes:["Os dois desenham; o dono decide",
+        "O assistente desenha o que o dono pedir (por script e pelo MCP do Aseprite) e o dono desenha o resto; o assistente critica o que os dois fazem e mantém a coerência. A origem de cada asset fica no SPRITES (assistente, dono, dono→assistente, assistente→dono). O gosto final é do dono.",
+        "O assistente e o dono desenham; a origem de cada asset vai no SPRITES. O gosto final é do dono."] },
+      trocas:[["Decisões de estilo/técnica vão com o porquê em ESTILO; o assistente orienta e critica — o artista executa.", "Decisões de estilo/técnica vão com o porquê em ESTILO; os dois desenham, o assistente critica — o dono decide."]] },
+    { campo:"scene", valor:"no", semArquivos:["TILESET.md"] },
+  ],
+  cerebroExtra:[
+    "## Pastas que nascem no primeiro uso (Pixel Art)\n\n- **`meta/specs`** — a spec do formato: o QUÊ construir (a peça, a família, o encaixe, a saída), aprovada entre a análise (que decide) e a WO (que aplica). Nome `AAMMDD-SPEC-<código>-<assunto>.md`. Nasce com a primeira spec, nunca vazia.\n- **`meta/TECNICAS.md`** — o caderno de técnica, quando o projeto herda de um irmão ou acumula a própria (molde no pacote, natureza opcional)."
+  ],
   conventionsSoCerebro:[
     "A paleta de ESTILO.md é regra; cor nova entra só como decisão explícita. Cor serve para esculpir forma, não enfeitar.",
     "Anti-aliasing é escolha consciente (onde/quanto), nunca passo automático — em baixa resolução, menos costuma ser mais.",
@@ -5957,7 +5981,7 @@ NICHES.pixel = {
 ## O que evitar (assinatura negativa)
 - [Vilões a banir neste projeto: jaggies, banding, pillow shading, tangentes, doubles, AA excessivo.]
 `},
-    { name:"SPRITES.md", cat:"essencial", role:"Catálogo de personagens e assets: specs, paleta usada, estado. Cresce.", short:"Catálogo de assets: specs e estado. Cresce.",
+    { name:"SPRITES.md", cat:"essencial", role:"Catálogo de assets — personagens, peças ou famílias: specs, paleta usada, estado. Cresce.", short:"Catálogo de assets: specs e estado. Cresce.",
       content:`# SPRITES.md — Catálogo de Sprites e Assets
 
 > **Cresce** conforme os assets são feitos. Mantém specs e estado de cada um, e garante que todos sigam o ESTILO.
@@ -6130,6 +6154,20 @@ NICHES.pixel = {
 
 ## Props e decoração
 - [Objetos que povoam o cenário — tamanho, paleta, densidade.]
+`},
+    { name:"TECNICAS.md", cat:"opcional", role:"OPCIONAL — caderno de técnica: o que se aprendeu a desenhar (e com quem), com a origem de cada item. Use quando o projeto herda técnica de outro ou acumula a própria.", short:"OPCIONAL — caderno de técnica.",
+      content:`# TECNICAS.md — Caderno de técnica
+
+> **Cresce.** O que este projeto aprendeu a desenhar, e de onde veio. Cada item com a origem: \`[herdado: <projeto>]\`, \`[estudo: <referência>]\` ou \`[medido aqui: <asset>]\`. Antes de uma classe nova (animação, família, material), leia o caderno dos projetos irmãos.
+
+## Herdado
+- [A técnica, em uma linha — e a origem.]
+
+## Aprendido aqui
+- [O que funcionou ou falhou, com o asset em que se viu.]
+
+## Armadilhas
+- [O erro que custou uma rodada, e como se evita.]
 `},
     { name:"LOG-TEMPLATE.md", cat:"ref", role:"Modelo do log do dia. Referência fixa — nunca substituído.", short:"Modelo do log do dia; nunca substituído.",
       content:`# LOG-TEMPLATE.md — Formato do Log do Dia
@@ -8432,7 +8470,47 @@ function normNiche(n){
 /* wo0167 (i-N25, D-179): variante de nicho ligada por um campo do construtor (ex.: music, «Produção: Gerada
    por IA (Suno)»). O nicho normalizado fica em cache; a variante entra na hora da geração, sobre uma cópia —
    arquivos, anexos a arquivos do molde, gatilhos, prompts, saídas, skills e as linhas das Instruções e do CEREBRO. */
+/* wo0221 (D-213, i-N121): ajuste de nicho por campo do construtor (STATE.builder) — troca de comportamento, troca de
+   texto nas convencoes, arquivo que sai. Sem o campo escolhido, o nicho fica como o molde (o pacote de quem nao escolheu
+   nao muda). Puro, testavel no harness. */
+function ajustarPeloConstrutor(n){
+  if(!n || !(n.ajustesBuilder || []).length) return n;
+  const b = STATE.builder || {};
+  const on = n.ajustesBuilder.filter(a => b[a.campo] === a.valor);
+  if(!on.length) return n;
+  const out = { ...n, behaviors:[...(n.behaviors||[])], contextFiles:[...(n.contextFiles||[])], conventions:[...(n.conventions||[])], conventionsSoCerebro:[...(n.conventionsSoCerebro||[])] };
+  on.forEach(a => {
+    Object.keys(a.comportamentos || {}).forEach(id => {
+      const [label, def, short] = a.comportamentos[id];
+      out.behaviors = out.behaviors.map(x => x.id === id ? { ...x, label, def, short } : x);
+    });
+    (a.trocas || []).forEach(([de, para]) => {
+      out.conventions = out.conventions.map(s => s === de ? para : s);
+      out.conventionsSoCerebro = out.conventionsSoCerebro.map(s => s === de ? para : s);
+    });
+    (a.semArquivos || []).forEach(nome => { out.contextFiles = out.contextFiles.filter(f => f.name !== nome); });
+  });
+  return out;
+}
+/* wo0221 (D-213): o arquivo-ancora do nicho, pela mesma regra do ritual das Instrucoes e do CEREBRO. */
+function docAncora(niche){
+  if(!niche) return null;
+  if("anchorDoc" in niche) return niche.anchorDoc || null;
+  const f = (niche.contextFiles || []).find(x => /CONTEXT|PROJETO|JOGO|OBRA|PRODUTO|CONCEITO|TEMA|SÉRIE|SERIE/i.test(x.name || ""));
+  return f ? f.name : null;
+}
+/* wo0221 (D-213, i-N121): nome novo e outro projeto — a fase volta ao comeco. Campo do projeto nao herda da sessao
+   anterior; campo do dono (o sistema operacional) herda. Devolve {id, valor} da fase a repor, ou null. */
+const TB_NOME_IDS = ["project","projeto","peca","tema"], TB_FASE_IDS = ["fase","phase"];
+function faseDoProjetoNovo(niche, id, antes, depois){
+  if(!niche || !TB_NOME_IDS.includes(id)) return null;
+  const a = String(antes || "").trim(), d = String(depois || "").trim();
+  if(!a || !d || a === d) return null;
+  const f = (niche.topbar || []).find(x => TB_FASE_IDS.includes(x.id) && x.type === "select" && (x.options || []).length);
+  return f ? { id: f.id, valor: f.options[0] } : null;
+}
 function nicheEfetivo(n){
+  n = ajustarPeloConstrutor(n);
   if(!n || !(n.variantes || []).length) return n;
   const tb = STATE.topbar || {};
   const on = n.variantes.filter(v => tb[v.campo] === v.valor);
@@ -8552,6 +8630,7 @@ function mergeCustom(base, preset){
     conventions:  normConventions(merged.conventions)
   };
 }
+const LS_OS_DONO = "kcm:os-do-dono";   // wo0221 (D-213): o sistema operacional vale para todo nicho
 function persistState(){
   if(STATE.niche){
     try{
@@ -8578,6 +8657,8 @@ function restoreStateFor(nicheId){
       STATE.extra     = snap.extra     || "";
       STATE.os        = snap.os        || "none"; OSENV.value = STATE.os;
     }
+    // wo0221 (D-213, i-N121): o sistema operacional e do dono, nao do nicho — sem um proprio, vale o ultimo escolhido
+    if(!STATE.os || STATE.os === "none"){ const g = localStorage.getItem(LS_OS_DONO); if(g){ STATE.os = g; OSENV.value = g; } }
   }catch(_){}
 }
 function escAttr(s){ return String(s==null?"":s).replace(/"/g,"&quot;"); }
@@ -9037,8 +9118,11 @@ function renderTopbar(niche){
   }).join("") + _saved + modesClusterHTML() + actionsClusterHTML();
 
   host.querySelectorAll("[data-tb]").forEach(el => {
-    const handler = () => {
+    const handler = (ev) => {
+      const antes = STATE.topbar[el.dataset.tb];
       STATE.topbar[el.dataset.tb] = (el.type === "checkbox") ? (el.checked ? "yes" : "no") : el.value;
+      const rf = (ev && ev.type === "change") ? faseDoProjetoNovo(getCurrentNiche(), el.dataset.tb, antes, el.value) : null;
+      if(rf){ STATE.topbar[rf.id] = rf.valor; const sel = host.querySelector(`[data-tb="${rf.id}"]`); if(sel) sel.value = rf.valor; }
       persistState(); updatePreview(); renderPrompts(getCurrentNiche()); renderTemplates(getCurrentNiche());
     };
     el.addEventListener("input", handler);
@@ -9162,7 +9246,7 @@ function renderBuilder(niche){
   const osSel = $("#g-os");
   if(osSel){
     osSel.value = OSENV.value || "none";
-    osSel.onchange = (e) => { OSENV.value = e.target.value; STATE.os = e.target.value; persistState(); updatePreview(); };
+    osSel.onchange = (e) => { OSENV.value = e.target.value; STATE.os = e.target.value; try{ localStorage.setItem(LS_OS_DONO, e.target.value); }catch(_){} persistState(); updatePreview(); };
   }
   injectActiveCustomBar(niche);
   enhanceCollapsibleGroups();
@@ -9446,7 +9530,7 @@ function buildInstrNivel(niche, nivel){
     lines.push(`Antes de qualquer ação, leia nesta ordem: ${ordemLeitura}. E reveja o mount a cada turno (novos \`.txt\`/arquivos), sem esperar eu sinalizar.`);
     lines.push("Releia o mount ANTES de responder e de qualquer ferramenta, nunca de memória. Mensagem cheia de pedidos é onde essa releitura mais falha — e onde mais importa. Nota `.txt` é entrada transitória, a fundir nos meta/; se não houver, siga.");
   } else {
-    lines.push(`Ao ABRIR a conversa, leia nesta ordem: ${ordemLeitura}. Em TODO turno, ANTES de responder e de qualquer ferramenta: ${codeModeOn() ? "`git log -3`, `git status` e" : "liste a pasta e"} a pasta-pai, nunca de memória.`);
+    lines.push(`Ao ABRIR a conversa, leia nesta ordem: ${ordemLeitura}. Em TODO turno, ANTES de responder e de qualquer ferramenta: ${codeModeOn() ? "`git log -3`, `git status` e" : "liste a pasta e"} a pasta-pai (sem acesso a ela, peça), nunca de memória.`);
     lines.push("Mensagem cheia de pedidos é onde essa releitura mais falha. Nota `.txt` da pasta-pai: leia inteira, funda nos meta/ e arquive MOVENDO.");
   }
   lines.push("Confirme em uma frase o que entendeu da tarefa antes de executar. Se houver ambiguidade real, pergunte antes.");
@@ -10130,7 +10214,7 @@ function buildClaudeMd(niche){
   const triggers = [...baseTriggers, ...((niche.triggersExtra)||[])].map(([ev,ac]) => [ev, codeModeOn() ? gatilhoComCode(ac) : ac]);
   triggers.forEach(([ev,ac]) => L.push(`| ${ev} | ${ac} |`));
   L.push("");
-  if(codeModeOn()){ L.push("> **Com o executor no repositório, «pelo canal do documento» é o que a seção «Ao final da conversa» diz:** documento grande e vivo muda por WO; inteiro só o arquivo novo, pequeno ou de curadoria que reescreve."); L.push(""); }
+  if(codeModeOn()){ L.push(!mountModeOn() ? "> **Com o executor no repositório, «pelo canal do documento» é o que a seção «Ao final da conversa» diz:** no método C, o que já existe muda por troca exata e o arquivo novo vai inteiro; na forma «edições», documento grande e vivo muda por WO." : "> **Com o executor no repositório, «pelo canal do documento» é o que a seção «Ao final da conversa» diz:** documento grande e vivo muda por WO; inteiro só o arquivo novo, pequeno ou de curadoria que reescreve."); L.push(""); }
   L.push("> Se um arquivo da **camada universal** (STATUS, IDEAS, DECISIONS) referenciado acima ainda não existir, o assistente o CRIA na primeira necessidade, a partir do papel descrito. **Arquivos de outros nichos (CHANGELOG, ROADMAP, etc.) que NÃO fazem parte deste nicho não são criados** — a ausência é intencional, não um erro.");
 
   // Saídas que o assistente ENTREGA como arquivos completos
@@ -10374,7 +10458,10 @@ const PROMPT_MARCADOR_FIM = /\n*-{3}\n\[[A-ZÁÂÃÉÊÍÓÔÕÚÇ][A-ZÁÂÃÉ�
 function promptCopyText(body, valor){
   const b = String(body || "");
   if(String(valor || "").trim()) return b;
-  return b.replace(PROMPT_MARCADOR_FIM, "").replace(/\s+$/, "");
+  // wo0221 (D-213, nota 261129-1431 do dono): o marcador do MEIO do corpo («SOBRE O PROJETO:» + «[Escreva tudo…]»)
+  // tambem sai — a linha inteira entre colchetes e o rotulo «XXX:» logo acima dela, se houver
+  const semMeio = b.replace(/(^|\n)(?:[^\n\[\]]{2,60}:[ \t]*\n)?\[[^\[\]\n]{6,}\][ \t]*(?=\n|$)/g, "$1").replace(/\n{3,}/g, "\n\n");
+  return semMeio.replace(PROMPT_MARCADOR_FIM, "").replace(/\s+$/, "");
 }
 /* wo0192 (D-193, analise 261119 da interface, WO B): o prompt recolhido — a letra, o titulo, a linha «quando usar»,
    o copiar e o campo a vista; o corpo abre no clique. O campo cresce ate PFILL_MAX_LINHAS e entao rola por dentro.
@@ -11069,7 +11156,7 @@ function buildCodeKitFiles(){
     "> O comportamento detalhado do assistente está em `meta/CEREBRO.md`.",
     "",
     "## Ritual de início",
-    "Leia `meta/CEREBRO.md` → o doc de contexto do projeto (ex.: `meta/CONTEXT.md`) → `meta/STATUS.md` antes de agir. Confirme em uma frase o que entendeu.",
+    (() => { const anc = STATE.niche && NICHES[STATE.niche] ? docAncora(getCurrentNiche()) : null; return "Leia `meta/CEREBRO.md` → " + (anc ? "`meta/" + anc + "`" : "o doc de contexto do projeto") + " → `meta/STATUS.md` antes de agir. Confirme em uma frase o que entendeu."; })(),
     "",
     "## Build / validação",
     ...(temCodigo && engineGodot() ? [
@@ -11325,11 +11412,11 @@ function structuredFlatdropignore(codeOn){
 function structuredReadme(niche, root, codeOn, skillsOn){
   const L = [
     `# ${root} — projeto de contexto (${niche.label})`,
-    "", `Estrutura de arranque gerada pelo Kit de Contexto Universal v${KIT_VERSION}.`, `Data: ${today}`, "",
+    "", `Estrutura de arranque gerada pelo Kit de Contexto Universal v${KIT_VERSION}.`, "",
     // wo0213 (i-N110 item 6, D-206): o Coral Island recebeu este zip no lugar do pacote de update, sem aviso
-    "**Projeto novo.** Este zip comeca um projeto do zero, com os campos que o formulario tinha. **Se a pasta de destino ja tem `meta/`, pare:** o caminho para projeto existente e o pacote de atualizacao (o botao ↻ do KCM), que traz o `_UPDATE-MANIFEST.md` e o prompt do merge. Este zip por cima do vivo troca o que o projeto aprendeu pelo molde.", "",
+    "**Projeto novo.** Esta estrutura comeca um projeto do zero, com os campos que o formulario tinha. **Se a pasta de destino ja tem `meta/`, pare:** o caminho para projeto existente e o pacote de atualizacao (o botao ↻ do KCM), que traz o `_UPDATE-MANIFEST.md` e o prompt do merge. Esta estrutura por cima do vivo troca o que o projeto aprendeu pelo molde.", "",
     "## Estrutura",
-    "- `meta/` — arquivos de contexto (CEREBRO define COMO o assistente age; CONTEXT, O QUE o projeto e; STATUS/DECISIONS/IDEAS...).",
+    "- `meta/` — arquivos de contexto (CEREBRO define COMO o assistente age; " + (docAncora(niche) ? docAncora(niche).replace(/\.md$/, "") : "o doc de contexto") + ", O QUE o projeto e; STATUS/DECISIONS/IDEAS...).",
     "- `INSTRUCOES-DO-PROJETO.md` — cole em Projeto -> Instrucoes no claude.ai (versao curta, lida em toda mensagem).",
     "- `logs/` — um arquivo por DIA; duas conversas no mesmo dia vao no mesmo arquivo (vazia por enquanto).",
     "- `meta/analises/` — uma analise por decisao nao-trivial (problema, o que foi medido, opcoes, recomendacao, riscos, ponto de decisao). NAO vem no pacote: a pasta nasce quando a primeira analise for escrita."

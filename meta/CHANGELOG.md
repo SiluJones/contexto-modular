@@ -1,10 +1,18 @@
 # CHANGELOG — Kit de Contexto Universal
 
-> Histórico de versões. Versão atual: **v1.170.0**.
+> Histórico de versões. Versão atual: **v1.171.0**.
 > (v1.54–v1.66 reconstruídas a partir de `meta/DECISIONS.md`/`meta/STATUS.md` na spec0045 — i-N47.
 > **Não existe v1.64.0**: houve um salto real de numeração no histórico, de v1.63.0 para v1.65.0.
 > **v1.102–v1.119 reconstruídas na wo0178** (`i-N59`) a partir de `meta/DECISIONS.md` (`D-115` a `D-134`, uma decisão por versão) e das datas do `meta/STATUS.md`:
 > o CHANGELOG tinha parado de ser mantido depois da v1.101.0. Cada uma ganhou só o título, a data, o harness e o elo para a decisão — o detalhe segue lá.)
+
+## v1.171.0 — O nicho Pixel Art pela família: a fase de arranque, quem desenha, o contorno único, o cenário opcional, o marcador fora da cópia (wo0221, D-213)
+- **O formulário separa o campo do projeto do campo do dono:** o nome novo repõe a fase no começo (a fase do Pixel Art ganha «Arranque / pesquisa» como primeira opção); o sistema operacional escolhido vale para todo nicho, não só para o que estava aberto.
+- **Pixel Art:** «Cenário/livre» vira «Variável (por família/porte)»; o contorno sai dos chips e vira escolha única (seletivo, preto, colorido, sem); **«Quem desenha»** (o assistente, o artista, os dois) escolhe o princípio 20 e a convenção; **«Faz cenário?»** com «não» tira o `TILESET.md`; o `TECNICAS.md` entra como opcional do nicho; o CEREBRO ensina as pastas que nascem no primeiro uso (`meta/specs`, o `TECNICAS.md`); o SPRITES cataloga asset, peça ou família. Sem escolha, o nicho fica como o molde.
+- **Todo nicho:** o `CLAUDE.md` lê o arquivo-âncora do nicho (não mais «ex.: `meta/CONTEXT.md`»); o README do projeto novo sem a data e sem «zip»; o ritual das Instruções manda pedir a pasta-pai quando ela não está concedida; no canal pasta com o Code, o prompt de fecho e a nota do CEREBRO seguem o método do CEREBRO (no método C, o chat escreve por troca exata).
+- **A cópia do prompt:** com o campo vazio, o marcador do meio do corpo («SOBRE O PROJETO:» + «[Escreva tudo…]») sai junto com o rótulo, como o do fim já saía.
+- **Para projetos instalados:** no Pixel Art, as linhas novas do construtor e o `TECNICAS.md` chegam pelo update; o princípio 20 só muda para quem escolher «quem desenha»; em todo nicho com o Code, a linha do `CLAUDE.md`, a do ritual e as do fecho.
+- **`C145` novo** (145 → 146). **Origem:** a análise `261130-ANALISE-o-nicho-pixel-pela-familia.md` (`i-N121`), aprovada pelo dono, e a nota `261129-1431`. Harness **19/19 · 146/146**.
 
 ## v1.170.0 — O bloco que se cola sem olhar: o `git -C` em cada linha, só o que roda, sem o shell na 1ª linha; a data local (wo0220, D-212)
 - **O bloco de git:** cada linha com `git -C "<caminho completo do repositório>"` — `add`, `commit`, `push` —, no lugar do `cd` que abria o bloco. O `cd` que falha não para o bloco, e o resto commitava onde o terminal estava (em 27/11, um bloco da Camada Zero commitou no repositório do CDC, `i-N116`); com o `-C`, a pasta errada é erro em cada linha. Pasta sem `.git`: o primeiro bloco é o do `git init`. O bloco que não é de git segue abrindo com o `cd` (`D-208`).

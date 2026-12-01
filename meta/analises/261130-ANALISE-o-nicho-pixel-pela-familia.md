@@ -1,8 +1,8 @@
 # ANÁLISE — O nicho Pixel Art pela família: dezesseis projetos, os mesmos defeitos do pacote, e o que falta ao kit
 
-> **Status:** Em discussão
+> **Status:** Decidida (o dono aprovou B em 30/11; C fica como ideia)
 > **Data:** 261130 · **Base:** v1.170.0 (HEAD `7177498`)
-> **Vira:** a WO de kit v1.171.0, quando decidida · **Decisão:** —
+> **Vira:** wo0221 (v1.171.0) · **Decisão:** D-213
 
 ## Problema
 
