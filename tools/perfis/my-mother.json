@@ -1,0 +1,34 @@
+{
+  "projeto": "my-mother",
+  "pasta": "C:/Users/alexk/Historiador/- Novels/My mother is the final boss of a game",
+  "nicho": "narrative",
+  "code": true,
+  "fundido": null,
+  "enviado": "1.170.0",
+  "nota": "os pacotes v1.169.0 e v1.170.0 estão na pasta-pai sem fundir: confirmar pelo aviso de lido",
+  "perfil": {
+    "topbar": {
+      "project": "my-mother-is-the-final-boss-of-a-game",
+      "chapter": "Cap. 1 aprovado; Caps. 2–3 aguardando calibragem; Cap. 4 a reescrever (3ª rodada, DEC-E9)",
+      "phase": "Rascunho (draft)"
+    },
+    "builder": {
+      "g_nero": [
+        "fantasy"
+      ],
+      "formato": [
+        "webnovel"
+      ],
+      "colabora_o": [
+        "direct"
+      ],
+      "pessoa_narrativa": [
+        "thirdL"
+      ],
+      "tempo_verbal": [
+        "past"
+      ]
+    },
+    "os": "win-ps"
+  }
+}

@@ -14,6 +14,8 @@
 // --saida: a pasta do pacote; padrao, a pasta-pai do repo com o nome que o prompt do update cita. Pasta existente com
 // arquivos: recusa (nada e sobrescrito).
 "use strict";
+// a VM do chat roda em UTC: sem isto, a data da pasta e do carimbo sai do dia seguinte depois das 21h de Brasilia (i-N119 item 5)
+if(!process.env.TZ) process.env.TZ = "America/Sao_Paulo";
 const fs = require("fs"), path = require("path"), cp = require("child_process");
 
 const TETO = 400;
@@ -146,6 +148,8 @@ function renderDelta(d, o){
   d.itens.forEach(x => x.hunks.forEach(h => h.split("\n").forEach(l => { if(/^\+#{2,3} /.test(l)) novas.push("`" + l.slice(1) + "` em `" + x.real + "`"); })));
   L.push("> **O delta compara pacote com pacote:** o que os dois pacotes têm e o projeto nunca teve não aparece aqui (uma seção que o perfil liga, como «Ambiente (sistema operacional)», num projeto que nasceu sem ela). Antes de fechar, compare os títulos `##` do CEREBRO e das Instruções do pacote novo com os do vivo: título ausente no vivo é seção a acrescentar; título que o vivo já tem e o delta traz como novo é seção a **trocar**, não a duplicar.");
   if(novas.length) L.push("> **Seções novas neste delta:** " + novas.join(" · ") + ".");
+  // wo0223 (D-215, i-N119 item 1; aviso 05 da My Little Lady)
+  L.push("> **Trecho que «não bate» pode já existir com outras palavras.** Se o projeto já adotou a regra que o trecho traz (numa DEC, numa linha própria), reconheça e registre «já existia: <onde>», sem comparar linha a linha nem perguntar. E a seção que o delta lista como nova pode já estar no vivo: procure o título antes de inserir. **Linha de contexto vazia** pode chegar sem o espaço do diff: trate linha vazia dentro do trecho como contexto.");
   L.push("");
   L.push("| Arquivo | Natureza | Situação | Linhas |");
   L.push("|---|---|---|---|");
@@ -183,27 +187,30 @@ function commitDaVersao(repo, de){
   throw new Error("nenhum commit corta a v" + v + " (nem «" + alvo + "» no titulo, nem KIT_VERSION no index.html); passe o commit em --de");
 }
 
-function main(){
-  const o = args(process.argv.slice(2));
-  const raiz = path.join(__dirname, ".."), repo = o.repo || raiz;
+// wo0223 (D-215, i-N122 item 7): gerar() serve ao main e ao tools/leva.js; o.cache guarda os index.html ja carregados,
+// o.perfil pode vir como objeto (a leva) e o.saidaBase poe a pasta do pacote dentro de outra.
+function gerar(o){
+  const raiz = path.join(__dirname, ".."), repo = o.repo || raiz, C = o.cache || {};
   o.commit = commitDaVersao(repo, o.de);
-  if(o.perfil){ o.perfilNome = "`" + path.basename(o.perfil) + "`"; o.perfil = JSON.parse(fs.readFileSync(o.perfil, "utf8")); }
+  if(typeof o.perfil === "string"){ o.perfilNome = "`" + path.basename(o.perfil) + "`"; o.perfil = JSON.parse(fs.readFileSync(o.perfil, "utf8")); }
   let velho = null;
-  try { velho = pacote(carregar(git(repo, ["show", o.commit + ":index.html"])), o); }
+  try { velho = pacote(C[o.commit] || (C[o.commit] = carregar(git(repo, ["show", o.commit + ":index.html"]))), o); }
   catch(e){ if(!/nao gerava pacote de update/.test(e.message)) throw e; }
-  const novo = pacote(carregar(fs.readFileSync(path.join(raiz, "index.html"), "utf8")), o);
+  const novo = pacote(C.atual || (C.atual = carregar(fs.readFileSync(path.join(raiz, "index.html"), "utf8"))), o);
   const d = velho ? delta(velho, novo) : {de: "(anterior ao pacote de update)", para: novo.versao, itens: [], fusao: 0, acimaDoTeto: true, semBase: true};
-  const saida = o.saida || path.join(raiz, "..", novo.pasta);
+  const saida = o.saida || (o.saidaBase ? path.join(o.saidaBase, novo.pasta) : path.join(raiz, "..", novo.pasta));
   if(fs.existsSync(saida) && fs.readdirSync(saida).length) throw new Error("a pasta de saida ja tem arquivos, nada foi gravado: " + saida);
   fs.mkdirSync(saida, {recursive: true});
   novo.files.forEach(f => { const p = path.join(saida, f.flat); fs.mkdirSync(path.dirname(p), {recursive: true}); fs.writeFileSync(p, f.content); });
   fs.writeFileSync(path.join(saida, "_UPDATE-MANIFEST.md"), novo.manifest);
   if(novo.prompt) fs.writeFileSync(path.join(saida, "_UPDATE-PROMPT.md"), novo.prompt);
   fs.writeFileSync(path.join(saida, "_DELTA.md"), renderDelta(d, o));
-  if(d.semBase){ console.log("sem base (" + o.commit + ": anterior ao pacote de update) -> v" + d.para + " · " + o.nicho + " · " + novo.files.length + " arquivos · MERGE COMPLETO · " + saida); return; }
+  if(d.semBase) return "sem base (" + o.commit + ": anterior ao pacote de update) -> v" + d.para + " · " + o.nicho + " · " + novo.files.length + " arquivos · MERGE COMPLETO · " + saida;
   const mud = d.itens.filter(x => x.situacao !== "igual" && x.situacao !== "só o carimbo").length;
-  console.log("v" + d.de + " (" + o.commit + ") -> v" + d.para + " · " + o.nicho + " · " + d.itens.length + " arquivos, " + mud + " com mudanca · " + d.fusao + " linhas a fundir (teto " + TETO + (d.acimaDoTeto ? ": ACIMA, merge completo" : "") + ") · " + saida);
+  return ("v" + d.de + " (" + o.commit + ") -> v" + d.para + " · " + o.nicho + " · " + d.itens.length + " arquivos, " + mud + " com mudanca · " + d.fusao + " linhas a fundir (teto " + TETO + (d.acimaDoTeto ? ": ACIMA, merge completo" : "") + ") · " + saida);
 }
 
-module.exports = {carregar, pacote, diffLinhas, delta, renderDelta, TETO};
+function main(){ console.log(gerar(args(process.argv.slice(2)))); }
+
+module.exports = {carregar, pacote, diffLinhas, delta, renderDelta, gerar, args, TETO};
 if(require.main === module){ try { main(); } catch(e){ console.error("pacote-delta: " + e.message); process.exit(1); } }

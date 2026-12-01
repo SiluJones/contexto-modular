@@ -1,0 +1,13 @@
+{
+  "projeto": "mapsmith",
+  "pasta": "C:/Users/alexk/Creator/Coletor/Mapa Extrator",
+  "nicho": "dev",
+  "code": true,
+  "fundido": null,
+  "enviado": "1.171.1",
+  "nota": "merge v1.94.0 -> v1.171.1 em curso, com o pacote que o dono gerou na página (01/12); o perfil vem do aviso de lido",
+  "perfil": {
+    "topbar": {},
+    "builder": {}
+  }
+}

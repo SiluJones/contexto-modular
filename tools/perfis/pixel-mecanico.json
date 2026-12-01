@@ -1,0 +1,32 @@
+{
+  "projeto": "pixel-mecanico",
+  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-mecanico",
+  "nicho": "pixel",
+  "code": true,
+  "fundido": "1.171.1",
+  "enviado": "1.171.1",
+  "nota": "gerado na v1.171.1 em 01/12; sem repositório ainda",
+  "perfil": {
+    "topbar": {
+      "project": "pixel-mecanico",
+      "resSel": "Variável (por família/porte)",
+      "engineSel": "Aseprite",
+      "phase": "Arranque / pesquisa"
+    },
+    "builder": {
+      "era": "modern",
+      "usage": "game",
+      "techniques": [
+        "dither",
+        "aa",
+        "limitpal",
+        "rota",
+        "subpixel"
+      ],
+      "outline": "selout",
+      "drawer": "assistant",
+      "scene": "no"
+    },
+    "os": "win-both"
+  }
+}

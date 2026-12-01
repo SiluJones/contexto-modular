@@ -1,0 +1,37 @@
+{
+  "projeto": "my-little-lady",
+  "pasta": "C:/Users/alexk/Historiador/- Novels/My Little Lady",
+  "nicho": "narrative",
+  "code": true,
+  "fundido": "1.170.0",
+  "enviado": "1.170.0",
+  "nota": "fundido em 7ff1894 (aviso 05, 01/12)",
+  "perfil": {
+    "topbar": {
+      "project": "my-little-lady",
+      "chapter": "Caps. 0–6 aprovados; Caps. 7–8 escritos (Cap. 8 v3), à espera de aprovação",
+      "phase": "Rascunho (draft)"
+    },
+    "builder": {
+      "g_nero": [
+        "fantasy"
+      ],
+      "formato": [
+        "webnovel"
+      ],
+      "colabora_o": [
+        "direct"
+      ],
+      "pessoa_narrativa": [
+        "thirdL"
+      ],
+      "tempo_verbal": [
+        "past"
+      ],
+      "idioma_da_obra": [
+        "ptbr"
+      ]
+    },
+    "os": "win-both"
+  }
+}

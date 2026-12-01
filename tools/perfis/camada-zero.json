@@ -1,0 +1,27 @@
+{
+  "projeto": "camada-zero",
+  "pasta": "C:/Users/alexk/Estudante/- Negócios/Camada Zero",
+  "nicho": "business",
+  "code": true,
+  "fundido": "1.170.0",
+  "enviado": "1.171.1",
+  "nota": "a carta 03 (v1.171.1) espera o aviso de lido",
+  "perfil": {
+    "topbar": {
+      "company": "Camada Zero — impressão 3D",
+      "escopoSel": "Vários — liste no CONTEXT.md",
+      "langSel": "pt"
+    },
+    "builder": {
+      "sector": "ecommerce",
+      "outtype": "plan",
+      "lenses": [
+        "unit",
+        "canvas",
+        "abc",
+        "jtbd"
+      ]
+    },
+    "os": "win-both"
+  }
+}

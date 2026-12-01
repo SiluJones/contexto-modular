@@ -1,0 +1,27 @@
+{
+  "projeto": "farmeryan",
+  "pasta": "C:/Users/alexk/Game Design/Farmeryan",
+  "nicho": "game",
+  "code": true,
+  "fundido": null,
+  "enviado": "1.170.0",
+  "nota": "os pacotes v1.169.0 e v1.170.0 estão na pasta-pai sem fundir: confirmar a versão fundida pelo aviso de lido",
+  "perfil": {
+    "topbar": {
+      "project": "farmeryan",
+      "genreSel": "RPG, Simulação",
+      "engineSel": "Godot",
+      "phase": "Protótipo"
+    },
+    "builder": {
+      "scope": "medium",
+      "team": "solo",
+      "pillars": [
+        "mastery",
+        "progression",
+        "strategy"
+      ]
+    },
+    "os": "win-ps"
+  }
+}

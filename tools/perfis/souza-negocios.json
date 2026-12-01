@@ -1,0 +1,19 @@
+{
+  "projeto": "souza-negocios",
+  "pasta": "C:/Users/alexk/Suporte/SNeL",
+  "nicho": "business",
+  "code": true,
+  "fundido": "1.170.0",
+  "enviado": "1.170.0",
+  "nota": "fundido em c7ff662 (aviso 06, 30/11)",
+  "perfil": {
+    "topbar": {
+      "company": "souza-negocios_e_licitacao",
+      "langSel": "pt"
+    },
+    "builder": {
+      "sector": "b2g"
+    },
+    "os": "win-cmd"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "projeto": "vectorforge",
+  "pasta": "C:/Users/alexk/Tools/Vectorforge",
+  "nicho": "dev",
+  "code": true,
+  "fundido": "1.170.0",
+  "enviado": "1.170.0",
+  "perfil": {
+    "topbar": {
+      "project": "vectorforge"
+    },
+    "builder": {},
+    "os": "win-cmd"
+  }
+}

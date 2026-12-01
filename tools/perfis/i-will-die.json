@@ -1,0 +1,37 @@
+{
+  "projeto": "i-will-die",
+  "pasta": "C:/Users/alexk/Historiador/- Novels/I will die before the game story start",
+  "nicho": "narrative",
+  "code": true,
+  "fundido": null,
+  "enviado": "1.170.0",
+  "nota": "os pacotes v1.169.0 e v1.170.0 estão na pasta-pai sem fundir: confirmar pelo aviso de lido",
+  "perfil": {
+    "topbar": {
+      "project": "i-will-die-before-the-game-story-start",
+      "chapter": "Caps. 1–5 escritos; Cap. 5 instável; escrita pausada pela auditoria de worldbuilding",
+      "phase": "Rascunho (draft)"
+    },
+    "builder": {
+      "g_nero": [
+        "fantasy"
+      ],
+      "formato": [
+        "webnovel"
+      ],
+      "colabora_o": [
+        "direct"
+      ],
+      "pessoa_narrativa": [
+        "first"
+      ],
+      "tempo_verbal": [
+        "past"
+      ],
+      "idioma_da_obra": [
+        "ptbr"
+      ]
+    },
+    "os": "win-both"
+  }
+}

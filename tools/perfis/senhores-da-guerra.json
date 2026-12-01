@@ -1,0 +1,21 @@
+{
+  "projeto": "senhores-da-guerra",
+  "pasta": "C:/Users/alexk/Historiador/Senhores Da Guerra",
+  "nicho": "custom",
+  "code": true,
+  "fundido": null,
+  "enviado": "1.170.0",
+  "nota": "os pacotes v1.169.0 e v1.170.0 estão na pasta-pai sem fundir: confirmar pelo aviso de lido",
+  "perfil": {
+    "topbar": {
+      "langSel": "pt",
+      "project": "senhores-da-guerra"
+    },
+    "builder": {},
+    "os": "win-cmd",
+    "compor": [
+      "narrative",
+      "animation"
+    ]
+  }
+}

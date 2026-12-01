@@ -1,0 +1,27 @@
+{
+  "projeto": "bussola-2027",
+  "pasta": "C:/Users/alexk/Estudante/- Negócios/Bússola 2027",
+  "nicho": "brainstorm",
+  "code": true,
+  "fundido": "1.171.1",
+  "enviado": "1.171.1",
+  "nota": "gerado na v1.171.1 em 01/12; sem repositório ainda",
+  "perfil": {
+    "topbar": {
+      "theme": "Um negócio próprio para 2027 — renda extra ou principal, MEI",
+      "phaseSel": "Divergir (gerar)",
+      "natureSel": "Negócio/estratégia",
+      "langSel": "pt"
+    },
+    "builder": {
+      "mode": "explore",
+      "maturity": "seeds",
+      "tech": [
+        "firstprinciples",
+        "hmw",
+        "matrix"
+      ]
+    },
+    "os": "win-both"
+  }
+}

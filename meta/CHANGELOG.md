@@ -1,10 +1,18 @@
 # CHANGELOG — Kit de Contexto Universal
 
-> Histórico de versões. Versão atual: **v1.171.1**.
+> Histórico de versões. Versão atual: **v1.172.0**.
 > (v1.54–v1.66 reconstruídas a partir de `meta/DECISIONS.md`/`meta/STATUS.md` na spec0045 — i-N47.
 > **Não existe v1.64.0**: houve um salto real de numeração no histórico, de v1.63.0 para v1.65.0.
 > **v1.102–v1.119 reconstruídas na wo0178** (`i-N59`) a partir de `meta/DECISIONS.md` (`D-115` a `D-134`, uma decisão por versão) e das datas do `meta/STATUS.md`:
 > o CHANGELOG tinha parado de ser mantido depois da v1.101.0. Cada uma ganhou só o título, a data, o harness e o elo para a decisão — o detalhe segue lá.)
+
+## v1.172.0 — Os perfis versionados e a leva, a 1ª leva da E3, e os pedidos dos avisos de lido (wo0223, D-215)
+- **Os perfis dos vizinhos no repositório:** `tools/perfis/<projeto>.json` (30) com a pasta-pai, o nicho, o Code, a versão fundida e a enviada, e o perfil com que o pacote se gera; **`tools/leva.js`** gera a leva inteira (pacote + `_DELTA.md` por vizinho atrasado), pula quem tem a versão fundida a confirmar e, sem `--saida`, só lista. O `pacote-delta.js` exporta o `gerar()`, reaproveita o `index.html` já carregado e usa o fuso de Brasília por padrão.
+- **A E3 do enxugamento, 1ª leva:** o detalhe de duas regras longas de higiene (a anatomia do bloco gerado; a contrapartida e a falsa confirmação de «a sua cópia não é a fonte da verdade») vai para uma seção nova do GUIA, «Higiene — o detalhe das regras longas»; no CEREBRO ficam a regra e o ponteiro. A base do CEREBRO: 72.438 → 71.262 bytes (teto 72.500).
+- **O update:** o painel que já chega no contexto não se pede ao dono (o CDC, o SNeL, o PixelStudio e três dos de pixel); a mensagem que traz o pacote e outro pedido faz o merge antes; o grep do carimbo deixa as WOs de fora; o `_DELTA.md` avisa do trecho que já existe com outras palavras e da linha de contexto vazia sem o espaço; o GUIA pede a conferência independente do transplante.
+- **O método C:** o `/wrap` não escreve doc; a linha do `.claude/` sem o «muda por WO»; o molde de WO com o «estado de partida»; o `numstat` da VM com `core.autocrlf=true`; o teste de gravação da ponte (criar e apagar no mesmo lugar); o `CLAUDE.md` com «gera o build (se houver)».
+- **O bloco de terminal que não é de git** abre com `pushd "<pasta>"` no Windows (roda igual no CMD e no PowerShell e troca de drive). **O custom composto** acha o `CONTEXT.md` como âncora, e o compositor avisa do peso com três nichos ou mais.
+- **Para projetos instalados:** as linhas do CEREBRO (a higiene, o `.claude/`, o bloco de terminal), o GUIA (troca inteiro), as skills `wrap`, o molde e o `CLAUDE.md` chegam pelo update; o merge **não** transplanta de volta o detalhe que foi para o GUIA. **`C146` novo** (146 → 147); o `C33` e o check da anatomia acompanham. Harness **19/19 · 147/147**.
 
 ## v1.171.1 — A cópia dos prompts A, B e F sem o «---» solto (wo0222, D-214)
 - **O defeito da v1.171.0:** com o campo vazio, a regex nova do marcador do meio rodava antes da do fim, levava só o «[SUA SOLICITAÇÃO]» e deixava o «---» no fim da cópia — 57 de 203 cópias (os prompts A, B e F nos 19 nichos), medido pelo Code na conferência da wo0221. Agora o marcador do fim sai primeiro, com o «---», e o do meio depois.

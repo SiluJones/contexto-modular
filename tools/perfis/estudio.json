@@ -1,0 +1,21 @@
+{
+  "projeto": "estudio",
+  "pasta": "C:/Users/alexk/Game Design/- Estúdio",
+  "nicho": "custom",
+  "code": true,
+  "fundido": "1.171.1",
+  "enviado": "1.171.1",
+  "nota": "gerado na v1.171.1 em 01/12 (heyratslayer/estudio)",
+  "perfil": {
+    "topbar": {
+      "project": "estudio",
+      "langSel": "pt"
+    },
+    "os": "win-both",
+    "compor": [
+      "marketing",
+      "business"
+    ],
+    "label": "Estúdio (marketing + negócios dos jogos)"
+  }
+}

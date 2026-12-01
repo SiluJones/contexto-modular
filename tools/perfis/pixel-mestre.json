@@ -1,0 +1,19 @@
+{
+  "projeto": "pixel-mestre",
+  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-mestre",
+  "nicho": "pixel",
+  "code": true,
+  "fundido": "1.170.0",
+  "enviado": "1.171.1",
+  "nota": "a carta da v1.171.1 espera o aviso de lido",
+  "perfil": {
+    "topbar": {
+      "project": "pixel-mestre"
+    },
+    "builder": {
+      "drawer": "assistant",
+      "scene": "no"
+    },
+    "os": "win-both"
+  }
+}

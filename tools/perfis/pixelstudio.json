@@ -1,0 +1,16 @@
+{
+  "projeto": "pixelstudio",
+  "pasta": "C:/Users/alexk/Artista/- Ferramentas Pixel/PixelStudio",
+  "nicho": "dev",
+  "code": true,
+  "fundido": "1.169.0",
+  "enviado": "1.171.1",
+  "nota": "a carta 03 (v1.171.1) espera o aviso de lido",
+  "perfil": {
+    "topbar": {
+      "project": "pixelstudio"
+    },
+    "builder": {},
+    "os": "win-both"
+  }
+}

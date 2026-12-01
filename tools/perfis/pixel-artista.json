@@ -1,0 +1,18 @@
+{
+  "projeto": "pixel-artista",
+  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-artista",
+  "nicho": "pixel",
+  "code": true,
+  "fundido": "1.169.0",
+  "enviado": "1.171.1",
+  "nota": "a carta da v1.171.1 espera o aviso de lido",
+  "perfil": {
+    "topbar": {
+      "project": "pixel-artista"
+    },
+    "builder": {
+      "drawer": "assistant"
+    },
+    "os": "win-both"
+  }
+}

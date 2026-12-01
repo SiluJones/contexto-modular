@@ -2746,3 +2746,13 @@ Sete correções, cinco vindas de fora. **(1)** «Arquivar/Manter» ganha saída
 **Por que o harness não pegou:** o `C129` conferia o padrão «---\n[...]», que a regex nova desfazia pela metade, e o `C145` testava um corpo sem marcador de fim. **A lição:** check de texto gerado testa o resultado em todos os geradores, não num exemplo escrito à mão.
 
 **Números** `[medido na réplica do HEAD 84fe420]`: `index.html` 1.100.422 → 1.100.557 bytes; harness 146/146. Corta a **v1.171.1** (patch, `D-199`: só a tela).
+
+## D-215 — Os perfis dos vizinhos no repositório, a 1ª leva da E3 e os pedidos dos avisos de lido
+
+**Data:** 2026-12-01 · **WO:** 0223 · **Origem:** o pedido do dono em 01/12 («os perfis versionados, o E3 e os itens da i-N118, i-N119 e i-N122») `[relatado pelo dono]`; os avisos de lido do CDC (02), do PixelStudio (02), do SNeL (06) e da My Little Lady (05).
+
+**Decisão.** (1) **Os perfis moram no repositório:** `tools/perfis/<projeto>.json`, um por vizinho, com a pasta-pai, o nicho, o Code, a versão **fundida** (null = a confirmar pelo aviso de lido) e a **enviada**, e o perfil do `--perfil`; o chat atualiza as duas versões na conferência de volta de cada aviso. `tools/leva.js` gera a leva inteira com o `gerar()` do `pacote-delta.js`; o contador da carta não mora no perfil (é a maior carta existente + 1, lida na pasta). (2) **A E3, 1ª leva:** o detalhe de duas regras longas de higiene vai para o GUIA, como o «como» da Análise e do Refino na E2 (`D-204`): o texto muda de lugar, não de forma; o CEREBRO fica com a regra, as obrigações e o ponteiro. A regra da releitura da pasta, a terceira mais longa, ficou: a tabela `CANAL_PASTA` a reescreve por pares exatos, e mexer nela é outra leva. (3) **O update** não pede o painel que já chega no contexto, faz o merge antes de outro pedido, conta o carimbo sem as WOs, e o `_DELTA.md` avisa do trecho que já existe com outras palavras. (4) **O método C** completa a casa: o `/wrap` não escreve doc, a linha do `.claude/` e o molde de WO falam a língua dele. (5) **O bloco de terminal que não é de git abre com `pushd`** no Windows. (6) **O custom composto acha a âncora** nos arquivos que a composição trouxe.
+
+**Descartado:** o `zz notas-arquivadas/` como nome do kit (mudaria a pasta de todos os vizinhos).
+
+**Números** `[medido na réplica do HEAD 3bb16b9]`: a base do CEREBRO 72.438 → 71.262 bytes (teto 72.500); `index.html` 1.100.557 → 1.105.142 bytes; harness 147/147. Corta a **v1.172.0** (minor, `D-158`: o kit gera diferente).

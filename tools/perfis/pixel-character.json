@@ -1,0 +1,19 @@
+{
+  "projeto": "pixel-character",
+  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-character",
+  "nicho": "pixel",
+  "code": true,
+  "fundido": "1.170.0",
+  "enviado": "1.171.1",
+  "nota": "a carta da v1.171.1 espera o aviso de lido",
+  "perfil": {
+    "topbar": {
+      "project": "pixel-character"
+    },
+    "builder": {
+      "drawer": "assistant",
+      "scene": "no"
+    },
+    "os": "win-both"
+  }
+}

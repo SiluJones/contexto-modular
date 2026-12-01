@@ -8,7 +8,8 @@ const SHIM = 'window.__T = {OSENV, OS_CMDNOTE, INSTR_TETO_MODOS, MODO_ORCAMENTO,
   // wo0213 (D-206): nomes novos entram guardados, para o harness novo ainda carregar o index.html antigo (a prova negativa)
   + ' window.__T.OUT_TABS = typeof OUT_TABS !== "undefined" ? OUT_TABS : null; window.__T.outTabText = typeof outTabText !== "undefined" ? outTabText : null; window.__T.structuredReadme = structuredReadme; window.__T.OS_LABELS = OS_LABELS; window.__T.updatePreview = updatePreview;'
   // wo0221 (D-213): guardados como os de cima
-  + ' window.__T.faseDoProjetoNovo = typeof faseDoProjetoNovo !== "undefined" ? faseDoProjetoNovo : null; window.__T.docAncora = typeof docAncora !== "undefined" ? docAncora : null;';
+  + ' window.__T.faseDoProjetoNovo = typeof faseDoProjetoNovo !== "undefined" ? faseDoProjetoNovo : null; window.__T.docAncora = typeof docAncora !== "undefined" ? docAncora : null;'
+  + ' window.__T.composerSectionHTML = typeof composerSectionHTML !== "undefined" ? composerSectionHTML : null;';
 
 function loadT(htmlPath){
   const html = fs.readFileSync(htmlPath, "utf8");
@@ -1547,7 +1548,8 @@ check("C33 leitura antes do trabalho (wo0077): abertura de turno antes de qualqu
     assert(/Sem cópia achatada nem manifesto|\*\*Sem a pasta\*\*, vale a reserva/.test(cmd), id+": o passo de abertura nao degrada para projeto sem copia achatada");
     assert(/é de TURNO/.test(cmd), id+": CEREBRO nao distingue cerimonia de sessao de gatilho de turno");
     assert(/falsa confirmação/.test(cmd), id+": CEREBRO sem a regra da falsa confirmacao do sandbox");
-    assert(/Âncora que ainda casa prova que a sua cópia é velha/.test(cmd), id+": CEREBRO nao explica por que a ancora que casa engana");
+    // wo0223 (D-215, E3 1a leva): o porque da ancora que casa mora no GUIA; no CEREBRO, a regra da falsa confirmacao e o ponteiro
+    assert(/Âncora que ainda casa prova que a sua cópia é velha/.test(T.buildGuiaKit(n)), id+": o GUIA nao explica por que a ancora que casa engana");
     // wo0105 / i-N56 (3a ocorrencia na mesma leva): a regra deixou de SUPOR direcao e passou a MEDIR
     // (carta 04 do FlatDrop: o dono commita entre relatorios, e ai o manifesto e que lidera). A assercao
     // mira o efeito — «ha um criterio explicito de desempate entre os dois canais» — nao a frase antiga.
@@ -1570,8 +1572,10 @@ check("C32 anatomia do bloco gerado (wo0076): cinco regras + duas obrigacoes no 
   Object.keys(T.NICHES).forEach(id => {
     const n=T.normNiche(T.NICHES[id]);
     const cmd=T.buildClaudeMd(n);
-    assert(/Anatomia do bloco gerado/.test(cmd), id+": CEREBRO sem a anatomia do bloco gerado");
-    assert(/os marcadores não se citam em comentário/.test(cmd), id+": CEREBRO sem a quinta regra (a que se viola ao documentar a convencao)");
+    // wo0223 (D-215, E3 1a leva): a anatomia mora no GUIA; no CEREBRO, a regra, as duas obrigacoes e o ponteiro
+    const guia=T.buildGuiaKit(n);
+    assert(/Anatomia do bloco gerado/.test(guia), id+": o GUIA sem a anatomia do bloco gerado");
+    assert(/os marcadores não se citam em comentário/.test(guia), id+": o GUIA sem a quinta regra (a que se viola ao documentar a convencao)");
     assert(/recusar, não adivinhar/.test(cmd), id+": CEREBRO sem a obrigacao de recusar diante de ambiguidade");
     assert(/normalizar só o que é seu/.test(cmd), id+": CEREBRO sem a obrigacao de normalizar so o proprio bloco");
     assert(/precisa ficar como está/.test(cmd), id+": P11 sem a metade estrutural do rename (caminho, comando, identificador)");
@@ -3714,6 +3718,66 @@ check("C145 o nicho Pixel Art pela familia: a fase de arranque e o nome novo, qu
     S.builder = {};
     return "ok (a fase e o nome novo; a resolucao; quem desenha e o principio 20, nos dois valores; o contorno; o TILESET; TECNICAS, specs e SPRITES; o CLAUDE.md em 4 nichos; o README; a pasta-pai; o fecho no metodo C; o marcador do meio; " + copias + " copias sem «---» solto)";
   } finally { S.workmode = prev.w; S.niche = prev.n; S.topbar = prev.t; S.builder = prev.b; }
+});
+
+// wo0223 (D-215; i-N118 itens 3 a 6, i-N119, i-N122; a E3 do enxugamento, 1a leva; os avisos do SNeL e da My Little Lady)
+check("C146 a v1.172.0: os perfis e a leva, a E3 (1a leva), o painel no contexto, o merge antes, o autocrlf, o teste de gravacao, o transplante, o .claude e o /wrap no metodo C, o grep sem as WOs, o estado de partida, o pushd, o custom composto, o delta (wo0223, D-215)", () => {
+  const S = T.STATE, prev = {w: S.workmode, n: S.niche, t: S.topbar, b: S.builder, sc: S._sc};
+  const pth = require("path"), raiz = pth.resolve(pth.dirname(path));
+  try {
+    S.topbar = {}; S.builder = {};
+    // (1) E3: o detalhe no GUIA; a regra e o ponteiro no CEREBRO — 19 nichos x pasta/mount
+    [{mountMode:""}, {mountMode:"yes"}].forEach(w => Object.keys(T.NICHES).forEach(id => {
+      S.workmode = Object.assign({codeMode:"yes", groupMode:"no", asuMode:""}, w); S.niche = id;
+      const n = T.normNiche(T.NICHES[id]), C = T.buildClaudeMd(n), G = T.buildGuiaKit(n), tag = id + (w.mountMode ? "/mount" : "/pasta");
+      ["Anatomia do bloco gerado", "os marcadores não se citam em comentário", "Âncora que ainda casa prova que a sua cópia é velha", "A contrapartida, que evita o excesso oposto"].forEach(f =>
+        assert(G.indexOf(f) > -1 && C.indexOf(f) < 0, tag + ": «" + f + "» nao esta so no GUIA"));
+      assert(C.indexOf("recusar, não adivinhar") > -1 && C.indexOf("**carimbo de emissão**") > -1 && C.indexOf("**falsa confirmação**") > -1, tag + ": o CEREBRO perdeu a regra que fica");
+      assert((C.match(/«Higiene — o detalhe das regras longas»/g) || []).length >= 3 && G.indexOf("## Higiene — o detalhe das regras longas") > -1, tag + ": falta o ponteiro (duas regras e o indice) ou a secao do GUIA");
+    }));
+    // (2) o resto, no dev com o Code no canal pasta
+    S.workmode = {mountMode:"", codeMode:"yes", groupMode:"no", asuMode:""}; S.niche = "dev";
+    const dev = T.normNiche(T.NICHES.dev), C = T.buildClaudeMd(dev), G = T.buildGuiaKit(dev), up = T.buildUpdatePrompt(dev), pack = T.buildUpdatePack(dev), kit = T.buildCodeKitFiles(), wo = T.buildWoTemplate();
+    assert(up.indexOf("**so peca que eu cole aqui o texto do painel se ele nao vier**") > -1 && up.indexOf("**peca que eu cole aqui o texto do painel** e varra") < 0, "o prompt do update ainda pede o painel que ja chega no contexto (i-N118 item 4)");
+    assert(G.indexOf("só peça ao dono que o cole se ele não vier") > -1 && G.indexOf("peça ao dono o texto do painel e varra-o") < 0, "o GUIA ainda pede o painel que ja chega no contexto");
+    assert(up.indexOf("**Primeiro, a versao:**") < up.indexOf("o merge vem ANTES:**") && up.indexOf("o merge vem ANTES:**") < up.indexOf("**O painel tambem e superficie.**"), "o prompt nao poe o merge antes de outro pedido, entre a versao e o painel (i-N118 item 5)");
+    assert(G.indexOf("git -c core.autocrlf=true diff --numstat") > -1, "o GUIA nao manda medir o numstat com o autocrlf na VM (i-N118 item 3)");
+    assert(G.indexOf("crie e apague um arquivo ali mesmo, depois de pedir a permissão de exclusão") > -1, "o GUIA nao diz como testar se a ponte grava (aviso 06 do SNeL)");
+    assert(G.indexOf("**Confira o transplante contra uma fonte independente.**") > -1, "o GUIA nao pede a conferencia independente do transplante (aviso 02 do PixelStudio)");
+    assert(C.indexOf("muda por WO, como qualquer arquivo") < 0 && C.indexOf("no método C, o chat grava (se a ponte recusar") > -1, "a linha do .claude/ ainda manda a skill por WO no metodo C (i-N119 item 3)");
+    assert(C.indexOf("`pushd \"<pasta>\"` no Windows") > -1 && C.indexOf("a primeira linha é o `cd` da pasta certa") < 0, "o bloco de terminal ainda abre com o cd, que no CMD nao troca de drive (aviso 05 da My Little Lady)");
+    assert(/\*\*No método C\*\*[^\n]*\*\*você não os escreve\.\*\*/.test(kit.wrap) && kit.wrap.indexOf("**No método C**") < kit.wrap.indexOf("Encerre a tarefa:"), "o /wrap gerado ainda escreve doc no metodo C (i-N122 item 1)");
+    assert(kit.claudeMd.indexOf("gera o build (se houver)") > -1, "o CLAUDE.md gerado ainda supoe build no metodo C");
+    assert(pack.manifest.indexOf('grep -rh --exclude="*-wo[0-9]*" "Gerado pelo Kit" meta/ .claude/') > -1, "o grep do carimbo ainda conta as WOs (i-N122 item 2)");
+    assert(wo.indexOf("o estado de partida esperado") > -1 && wo.indexOf("(testes verdes, arvore limpa)") < 0, "o molde de WO ainda diz «arvore limpa» como estado de partida (i-N122 item 3)");
+    assert(fs.readFileSync(pth.join(raiz, "meta/workorders/_TEMPLATE.md"), "utf8").indexOf("o estado de partida esperado") > -1, "o molde da casa ficou atras do gerado");
+    assert(pack.manifest.indexOf("desde a v1.172.0, o detalhe de duas regras") > -1 && up.indexOf("desde a v1.172.0 o detalhe de duas regras de higiene") > -1, "o manifesto ou o prompt nao proibe o transplante de volta do detalhe que saiu (E3)");
+    // (3) o custom composto: a ancora e o aviso de peso
+    S.niche = "custom";
+    const comp = ids => T.mergeCustom(T.NICHES.custom, T.toPreset(T.composeFromNiches(ids.map(i => T.NICHES[i]), {}).cf, "c146"));
+    const est = comp(["marketing", "business"]);
+    assert(est.anchorDoc === "CONTEXT.md" && T.docAncora(est) === "CONTEXT.md", "o custom composto nao acha o CONTEXT.md como ancora (i-N122 item 6)");
+    assert(T.buildInstr(est).indexOf("`CONTEXT.md`") > -1, "as Instrucoes do custom composto nao leem o CONTEXT.md no ritual");
+    assert(T.docAncora(T.normNiche(T.NICHES.custom)) === null, "o custom sem composicao ganhou ancora");
+    if(T.composerSectionHTML){
+      S._sc = {selected:{marketing:true, business:true}, expanded:{}, pieces:{}};
+      assert(T.composerSectionHTML().indexOf('id="sc-peso"') < 0, "o aviso de peso aparece com dois nichos");
+      S._sc = {selected:{marketing:true, business:true, research:true}, expanded:{}, pieces:{}};
+      assert(T.composerSectionHTML().indexOf('id="sc-peso"') > -1, "o compositor nao avisa do peso com tres nichos (i-N122 item 5)");
+    } else assert(false, "composerSectionHTML fora do shim");
+    // (4) o delta e a leva
+    const PD = require(pth.join(raiz, "tools/pacote-delta.js")), LV = require(pth.join(raiz, "tools/leva.js"));
+    const src = fs.readFileSync(pth.join(raiz, "tools/pacote-delta.js"), "utf8");
+    assert(/if\(!process\.env\.TZ\) process\.env\.TZ = "America\/Sao_Paulo"/.test(src) && typeof PD.gerar === "function", "o pacote-delta.js sem o fuso do dono ou sem o gerar() exportado (i-N119 item 5)");
+    const dd = PD.renderDelta({de:"1.0.0", para:"1.0.1", itens:[], fusao:0, acimaDoTeto:false}, {nicho:"dev", code:true});
+    assert(dd.indexOf("pode já existir com outras palavras") > -1 && dd.indexOf("**Linha de contexto vazia**") > -1, "o _DELTA.md nao avisa do trecho que ja existe com outras palavras (i-N119 item 1)");
+    const ps = LV.lerPerfis(pth.join(raiz, "tools/perfis")), vistos = {};
+    assert(ps.length >= 30, "tools/perfis tem so " + ps.length + " perfis");
+    ps.forEach(p => { LV.validar(p, T.NICHES); assert(!vistos[p.projeto], "perfil repetido: " + p.projeto); vistos[p.projeto] = 1; });
+    let erro = ""; try { LV.validar(Object.defineProperty({projeto:"x", pasta:"p", nicho:"naoexiste", code:true, fundido:"1.0.0", enviado:"1.0.0", perfil:{}}, "_arquivo", {value:"x.json"}), T.NICHES); } catch(e){ erro = e.message; }
+    assert(/nao existe/.test(erro), "o validar da leva aceita nicho que nao existe");
+    return "ok (E3 nos 19 nichos x pasta/mount; o painel, o merge antes, o autocrlf, o teste de gravacao, o transplante, o .claude, o pushd, o /wrap, o build, o grep, o estado de partida; o custom composto; o delta; " + ps.length + " perfis validos)";
+  } finally { S.workmode = prev.w; S.niche = prev.n; S.topbar = prev.t; S.builder = prev.b; S._sc = prev.sc; }
 });
 
 // ============ SUMARIO ============

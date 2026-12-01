@@ -1,0 +1,32 @@
+{
+  "projeto": "artes-familia",
+  "pasta": "C:/Users/alexk/Estudante/- Designer/artes-familia",
+  "nicho": "design",
+  "code": true,
+  "fundido": "1.170.0",
+  "enviado": "1.170.0",
+  "perfil": {
+    "topbar": {
+      "project": "Familia",
+      "client": "Alexia",
+      "phase": "Criação"
+    },
+    "builder": {
+      "tipo_de_entreg_vel": [
+        "Material editorial",
+        "Social media",
+        "Apresentação"
+      ],
+      "m_dia_de_sa_da": [
+        "Impressão",
+        "Digital/tela",
+        "Ambos (print+digital)"
+      ],
+      "formato_de_arquivo": [
+        "PDF",
+        "PDF/X (print)",
+        "PNG"
+      ]
+    }
+  }
+}
