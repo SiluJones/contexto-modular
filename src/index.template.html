@@ -1368,7 +1368,7 @@ const INSTR_TETO = 6900;
 const INSTR_TETO_MODOS = 7600;
 const MODO_ORCAMENTO = { code: 550, asu: 400, compartilhado: 450, grupo: 250 };
 // Versao do kit (i-N10). Fonte unica: rodape da UI + carimbo dos downloads.
-const KIT_VERSION = "1.171.0";
+const KIT_VERSION = "1.171.1";
 // Linha de credito padrao dos artefatos gerados (README, manifestos).
 function kitStamp(){ return `Gerado pelo Kit de Contexto Universal v${KIT_VERSION} — ${today}.`; }
 const NICHES = {};
@@ -3562,8 +3562,9 @@ function promptCopyText(body, valor){
   if(String(valor || "").trim()) return b;
   // wo0221 (D-213, nota 261129-1431 do dono): o marcador do MEIO do corpo («SOBRE O PROJETO:» + «[Escreva tudo…]»)
   // tambem sai — a linha inteira entre colchetes e o rotulo «XXX:» logo acima dela, se houver
-  const semMeio = b.replace(/(^|\n)(?:[^\n\[\]]{2,60}:[ \t]*\n)?\[[^\[\]\n]{6,}\][ \t]*(?=\n|$)/g, "$1").replace(/\n{3,}/g, "\n\n");
-  return semMeio.replace(PROMPT_MARCADOR_FIM, "").replace(/\s+$/, "");
+  // wo0222 (D-214): o do fim sai PRIMEIRO, com o «---»; a regex do meio, se rodasse antes, levava so o «[...]» e deixava o «---»
+  const semFim = b.replace(PROMPT_MARCADOR_FIM, "");
+  return semFim.replace(/(^|\n)(?:[^\n\[\]]{2,60}:[ \t]*\n)?\[[^\[\]\n]{6,}\][ \t]*(?=\n|$)/g, "$1").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "");
 }
 /* wo0192 (D-193, analise 261119 da interface, WO B): o prompt recolhido — a letra, o titulo, a linha «quando usar»,
    o copiar e o campo a vista; o corpo abre no clique. O campo cresce ate PFILL_MAX_LINHAS e entao rola por dentro.

@@ -2736,3 +2736,13 @@ Sete correções, cinco vindas de fora. **(1)** «Arquivar/Manter» ganha saída
 **O contra:** o nome que muda repõe a fase também quando o dono só corrige um erro de digitação no nome; é um clique para voltar, e o aviso de lido dos vizinhos dirá se incomoda.
 
 **Números** `[medido na réplica do HEAD 91c6493]`: `index.html` 1.092.161 → 1.100.422 bytes; `C28` sem mudança nos máximos (padrão 5.985/6.900, +Code 545/550, combo+SO 7.371/7.600); a base do CEREBRO 72.438/72.500; harness 145/145 → 146/146. Corta a **v1.171.0** (`D-158`).
+
+## D-214 — A cópia do prompt tira o marcador do fim antes do do meio
+
+**Data:** 2026-12-01 · **WO:** 0222 · **Origem:** o relatório da wo0221 (`../notas-arquivadas/261201-0622-code-kcm-apply-wo0221.txt`, item 5.1): com o campo vazio, 57 de 203 cópias terminavam em «---» (os prompts A, B e F nos 19 nichos) `[medido pelo Code]`.
+
+**Decisão.** O `promptCopyText` tira primeiro o marcador do fim (o «---» com o «[SUA SOLICITAÇÃO]»), e só depois a linha entre colchetes do meio com o rótulo dela. O `C145` confere a cópia de todo prompt com campo nos 19 nichos (nenhuma termina em «---» nem no marcador) e passa a exercitar o «Os dois» do «Quem desenha», cuja troca é por texto exato.
+
+**Por que o harness não pegou:** o `C129` conferia o padrão «---\n[...]», que a regex nova desfazia pela metade, e o `C145` testava um corpo sem marcador de fim. **A lição:** check de texto gerado testa o resultado em todos os geradores, não num exemplo escrito à mão.
+
+**Números** `[medido na réplica do HEAD 84fe420]`: `index.html` 1.100.422 → 1.100.557 bytes; harness 146/146. Corta a **v1.171.1** (patch, `D-199`: só a tela).

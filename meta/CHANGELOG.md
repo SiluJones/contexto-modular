@@ -1,10 +1,15 @@
 # CHANGELOG — Kit de Contexto Universal
 
-> Histórico de versões. Versão atual: **v1.171.0**.
+> Histórico de versões. Versão atual: **v1.171.1**.
 > (v1.54–v1.66 reconstruídas a partir de `meta/DECISIONS.md`/`meta/STATUS.md` na spec0045 — i-N47.
 > **Não existe v1.64.0**: houve um salto real de numeração no histórico, de v1.63.0 para v1.65.0.
 > **v1.102–v1.119 reconstruídas na wo0178** (`i-N59`) a partir de `meta/DECISIONS.md` (`D-115` a `D-134`, uma decisão por versão) e das datas do `meta/STATUS.md`:
 > o CHANGELOG tinha parado de ser mantido depois da v1.101.0. Cada uma ganhou só o título, a data, o harness e o elo para a decisão — o detalhe segue lá.)
+
+## v1.171.1 — A cópia dos prompts A, B e F sem o «---» solto (wo0222, D-214)
+- **O defeito da v1.171.0:** com o campo vazio, a regex nova do marcador do meio rodava antes da do fim, levava só o «[SUA SOLICITAÇÃO]» e deixava o «---» no fim da cópia — 57 de 203 cópias (os prompts A, B e F nos 19 nichos), medido pelo Code na conferência da wo0221. Agora o marcador do fim sai primeiro, com o «---», e o do meio depois.
+- **O `C145` passa a conferir a cópia de todo prompt com campo, nos 19 nichos** (nenhuma termina em «---» nem no marcador), e o «Os dois» do «Quem desenha».
+- **Para projetos instalados, nada muda** (só a tela do KCM; `D-199`). Harness **19/19 · 146/146**.
 
 ## v1.171.0 — O nicho Pixel Art pela família: a fase de arranque, quem desenha, o contorno único, o cenário opcional, o marcador fora da cópia (wo0221, D-213)
 - **O formulário separa o campo do projeto do campo do dono:** o nome novo repõe a fase no começo (a fase do Pixel Art ganha «Arranque / pesquisa» como primeira opção); o sistema operacional escolhido vale para todo nicho, não só para o que estava aberto.

@@ -3698,7 +3698,21 @@ check("C145 o nicho Pixel Art pela familia: a fase de arranque e o nome novo, qu
     assert(T.promptCopyText(corpo, "") === "Vou iniciar.\n\nAO FINAL, gere." && T.promptCopyText(corpo, "x") === corpo, "o marcador do meio do corpo ainda vai na copia (ou o corpo cheio perdeu texto)");
     const C1 = T.PROMPTS_BASE.find(x => x.id === "C"), cb = T.promptCopyText(C1.body({}, n), "");
     assert(cb.indexOf("[Escreva tudo") < 0 && cb.indexOf("SOBRE O PROJETO:") < 0 && cb.indexOf("AO FINAL") > -1, "a copia do prompt C com o campo vazio ainda leva o marcador");
-    return "ok (a fase e o nome novo; a resolucao; quem desenha e o principio 20; o contorno; o TILESET; TECNICAS, specs e SPRITES; o CLAUDE.md em 4 nichos; o README; a pasta-pai; o fecho no metodo C; o marcador do meio)";
+    // wo0222 (D-214): a copia de TODO prompt com campo, nos 19 nichos, nao termina em «---» nem deixa marcador — a regressao da wo0221 (A, B e F)
+    let copias = 0;
+    Object.keys(T.NICHES).forEach(id => {
+      const nn = T.normNiche(T.NICHES[id]);
+      [...T.PROMPTS_BASE, ...(nn.promptsExtra || [])].filter(pr => pr.fill).forEach(pr => {
+        const cp = T.promptCopyText(pr.body({}, nn), ""); copias++;
+        assert(!/(^|\n)-{3}\s*$/.test(cp) && !/\n\[[^\[\]\n]{6,}\]\s*$/.test(cp), id + "/" + pr.id + ": a copia com o campo vazio termina em «---» ou no marcador");
+      });
+    });
+    // o «Os dois» tambem troca o principio 20 e a convencao (a troca e por texto exato: se a frase mudar, isto acusa)
+    S.builder = {drawer:"both"};
+    const nb = T.nicheEfetivo(raw), Cb = T.buildClaudeMd(nb);
+    assert(Cb.indexOf("artista executa") < 0 && Cb.indexOf("### 20. Os dois desenham; o dono decide") > -1 && Cb.indexOf("os dois desenham, o assistente critica — o dono decide") > -1, "com os dois desenhando, o principio 20 ou a convencao nao trocaram");
+    S.builder = {};
+    return "ok (a fase e o nome novo; a resolucao; quem desenha e o principio 20, nos dois valores; o contorno; o TILESET; TECNICAS, specs e SPRITES; o CLAUDE.md em 4 nichos; o README; a pasta-pai; o fecho no metodo C; o marcador do meio; " + copias + " copias sem «---» solto)";
   } finally { S.workmode = prev.w; S.niche = prev.n; S.topbar = prev.t; S.builder = prev.b; }
 });
 
