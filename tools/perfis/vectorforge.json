@@ -3,13 +3,14 @@
   "pasta": "C:/Users/alexk/Tools/Vectorforge",
   "nicho": "dev",
   "code": true,
-  "fundido": "1.170.0",
-  "enviado": "1.172.0",
+  "fundido": "1.172.0",
+  "enviado": "1.173.1",
   "perfil": {
     "topbar": {
       "project": "vectorforge"
     },
     "builder": {},
     "os": "win-cmd"
-  }
+  },
+  "nota": "fundido em 8ab1264 (carta 05, 01/12; fusao de tres vias, 0 conflitos); a ponte gravou em .claude/"
 }
