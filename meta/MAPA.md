@@ -40,10 +40,10 @@
 
 ---
 
-## Eixos para olhar os 19 nichos
+## Eixos para olhar os 20 nichos
 
 ### Eixo 1 — Profissional ↔ Criativo
-- **Profissional:** dev, design, client, marketing, research, product, business — trabalhos com cliente, decisão, prazo.
+- **Profissional:** dev, design, client, marketing, research, product, business, career, hardware — trabalhos com cliente, decisão, prazo.
 - **Criativo:** narrative, game, pixel, music, rpg, cuisine, animation, comics — obra autoral, descoberta.
 - **Híbridos:** brainstorm (vale para os dois), custom (qualquer um).
 

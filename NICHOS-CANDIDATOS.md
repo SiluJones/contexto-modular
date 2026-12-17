@@ -3,7 +3,7 @@
 > Recuperado dos PLANNING-PART1/PART2. O planejamento mapeou **22 nichos candidatos**; o kit lançou **17 de conteúdo + custom**. Este arquivo guarda o que entrou, o que ficou de fora e por quê — para não se perder de novo.
 
 ## ✅ Os 17 que entraram (padrão de ouro)
-dev, client, design, narrative, research, product, marketing, business (os 8 "sérios") + **career** (Carreira & Trabalho, 18º nicho — spec0041) + game, pixel, music, rpg, cuisine, animation, comics, brainstorm (os 8 criativos). Mais `custom` (gerador).
+dev, client, design, narrative, research, product, marketing, business (os 8 "sérios") + **career** (Carreira & Trabalho, 18º nicho — spec0041) + **hardware** (Hardware & Bancada, 20º — wo0226, `D-218`; o «Hardware & Eletrônica» do planejamento, pelo campo) + game, pixel, music, rpg, cuisine, animation, comics, brainstorm (os 8 criativos). Mais `custom` (gerador).
 
 > Nota: alguns candidatos do planejamento foram FUNDIDOS, não cortados. "Solo Dev Studio (jogo completo)" foi absorvido por game+pixel+music; "User Research" foi parcialmente absorvido por product (personas/jornadas); "Filosofia & Pensamento Crítico" foi parcialmente absorvido por brainstorm; "Desenvolvimento Pessoal & Coaching" foi parcialmente absorvido por `career` (evidência/decisão de carreira; a parte emocional/wellbeing fica de fora, por ser área sensível).
 

@@ -30,7 +30,7 @@
 
 ## O que é este projeto (resumo de 30 segundos)
 
-O **Kit de Contexto Universal** é um único `index.html` autossuficiente (vanilla JS, sem build, sem dependências exceto JSZip via CDN) que ajuda usuários a manter contexto entre conversas com o Claude. Ele tem 18 nichos de conteúdo + 1 construtor (`custom`, unificado: compõe a partir dos prontos OU monta do zero); cada nicho gera Instruções de Projeto, um CEREBRO.md (o "cérebro"; antes chamado CLAUDE.md), e templates `.md` para baixar.
+O **Kit de Contexto Universal** é um único `index.html` autossuficiente (vanilla JS, sem build, sem dependências exceto JSZip via CDN) que ajuda usuários a manter contexto entre conversas com o Claude. Ele tem 19 nichos de conteúdo + 1 construtor (`custom`, unificado: compõe a partir dos prontos OU monta do zero); cada nicho gera Instruções de Projeto, um CEREBRO.md (o "cérebro"; antes chamado CLAUDE.md), e templates `.md` para baixar.
 
 O projeto está em **refinamento área por área** após o MVP: a fundação (regras universais) e os nichos vão sendo aprofundados um a um, cada um com pesquisa do domínio + feedback de uso real.
 
@@ -223,7 +223,7 @@ Todo arquivo entregue para baixar usa o **nome real do repo**, nunca o nome **ac
 2. **Projetar**: cruzar feedback + pesquisa + o padrão de ouro do dev v2. Definir arquivos (núcleo enxuto + opcionais), behaviors específicos, prompts G+, gatilhos próprios.
 3. **Construir** o objeto do nicho como arquivo isolado primeiro; validar a sintaxe em Node isoladamente.
 4. **Editar** o módulo do nicho em `src/niches/<id>.js` (estrutura modular v1.33+; antes era splice por marcadores no `index.html`).
-5. **Validar**: `node build.js` (remonta o `index.html`) + `node validate.js index.html` — harness dos 19 nichos + checagens transversais (0 erros) + inspeção visual do nicho.
+5. **Validar**: `node build.js` (remonta o `index.html`) + `node validate.js index.html` — harness dos 20 nichos + checagens transversais (0 erros) + inspeção visual do nicho.
 6. **Publicar** o `index.html` remontado + atualizar `meta/CHANGELOG.md` (nova versão) e `meta/STATUS.md`.
 
 ### Padrão de qualidade de um nicho aprofundado
@@ -274,11 +274,11 @@ A medição delegada responde a pergunta que alguém já soube fazer. Quando nin
 # 1. Remontar o index.html a partir do casco + 18 modulos
 node build.js          # gera o index.html (na raiz; caminho de saida em build-manifest.json)
 
-# 2. Harness: sintaxe (new Function) + teste DOM (jsdom) dos 19 nichos + checagens transversais
+# 2. Harness: sintaxe (new Function) + teste DOM (jsdom) dos 20 nichos + checagens transversais
 #    (se faltar a lib: npm install jsdom  — uma vez, na pasta do repo)
 node validate.js index.html
 ```
-Nunca publicar sem o harness passar em **19/19 nichos + todas as checagens, 0 erros**. (O harness chama `buildClaudeMd`/`buildInstr` direto via shim, trocando o `boot()`; o "Boot failed: DOMException" do boot real não é usado aqui.) O `build.js` é ferramenta **do lado do dev** — o usuário final continua recebendo **um `index.html` único**, sem build (decisão D-001).
+Nunca publicar sem o harness passar em **20/20 nichos + todas as checagens, 0 erros**. (O harness chama `buildClaudeMd`/`buildInstr` direto via shim, trocando o `boot()`; o "Boot failed: DOMException" do boot real não é usado aqui.) O `build.js` é ferramenta **do lado do dev** — o usuário final continua recebendo **um `index.html` único**, sem build (decisão D-001).
 
 **Corte de versão (D-158).** WO que muda o que o kit **gera** (`src/`, e por isso o `index.html`) corta **minor** na mesma WO: `KIT_VERSION` no template, entrada nova no topo do `meta/CHANGELOG.md` e «Versão atual» no cabeçalho do `meta/STATUS.md` — o `C54` exige os três iguais. WO que só mexe na casa (`meta/`, skills, harness sem mudar o gerado) não corta. **Desde a `D-199` (2026-11-21):** WO que muda só a tela do KCM e deixa o gerado idêntico corta **patch**, com «Para projetos instalados, nada muda» no CHANGELOG; minor fica para o que o kit gera. É regra, não preferência: o número é o que diz a um projeto instalado que ele está atrás, e a v1.122.0 atravessou 23 WOs que mudaram o gerado sem que nenhum instalado pudesse saber.
 

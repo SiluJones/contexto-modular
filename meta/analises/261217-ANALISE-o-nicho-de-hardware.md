@@ -1,8 +1,8 @@
 # ANÁLISE — O nicho de hardware: o Notebook, o hardware-souza e o desktop novo, lidos juntos
 
-> **Status:** Em discussão
+> **Status:** Decidida (2026-12-17: opção A, o nome «Hardware & Bancada», o desktop num projeto pessoal com o notebook `[relatado pelo dono]`)
 > **Data:** 261217 · **Base:** KCM v1.173.1, commit `75cc9ba` · o projeto do Notebook (`Documents\Notebook`, nicho Pesquisa, sem versão no rodapé, parado em 29/06) e o hardware-souza (`Suporte\hardware-souza\hardware-souza`, cópia do ZIP de 17/12 do repo `STI-STAI/hardware-souza`, nicho `dev` adaptado, kit v1.172.0), lidos neste dia
-> **Vira:** a WO do nicho, se o dono decidir pela opção A · **Decisão:** —
+> **Vira:** wo0226 (v1.174.0) · **Decisão:** `D-218`
 > **Origem:** a `i-N97` (o gatilho disparou em 17/12) e o pedido do dono em 17/12: «criar o nicho de hardware (ou coisa do tipo), atualizar e aprimorar o projeto do notebook para diagnóstico e manutenção, e pesquisar e planejar a compra de um PC desktop de alta performance para geração com IA ou dev de games».
 
 ---

@@ -17,9 +17,9 @@ O kit te entrega o **andaime** para fazer essa separação no domínio que impor
 
 ---
 
-## 19 nichos
+## 20 nichos
 
-### Core (8) — trabalho profissional
+### Core (10) — trabalho profissional
 | Nicho | Para |
 |---|---|
 | **Desenvolvimento** | Dev solo ou pequena equipe — múltiplas stacks, decisões registradas. |
@@ -30,6 +30,8 @@ O kit te entrega o **andaime** para fazer essa separação no domínio que impor
 | **Pesquisa** | Acadêmicos, jornalistas — fontes catalogadas, hipóteses, citação rigorosa. |
 | **Produto/UX** | PMs/POs/UX — discovery, especificação, decisões com racional. |
 | **Negócios** | Empreendedores/consultores — análise, plano, sem chavão de MBA. |
+| **Carreira & Trabalho** | Quem procura trabalho ou cresce nele — currículo, candidaturas, conversas difíceis. |
+| **Hardware & Bancada** | Quem conserta, monta e compra máquinas — evidência medida, a bancada real, segurança antes do passo. |
 
 ### Criativo & Mídia (9) — exploração, jogos, narrativa
 | Nicho | Para |

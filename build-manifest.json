@@ -76,6 +76,10 @@
       "file": "src/niches/comics.js"
     },
     {
+      "marker": "//__KCU_NICHE:hardware__//",
+      "file": "src/niches/hardware.js"
+    },
+    {
       "marker": "//__KCU_NICHE:custom__//",
       "file": "src/niches/custom.js"
     }

@@ -2776,3 +2776,13 @@ Sete correções, cinco vindas de fora. **(1)** «Arquivar/Manter» ganha saída
 **Por que a `D-216` errou:** a carta 12 do Mapoteca e as medidas de outubro foram lidas sem os avisos de dezembro, que estavam nas pastas-pai dos vizinhos e não na do KCM; a linha do tempo «todas as gravações antes de todas as recusas» só valia para o que o KCM tinha visto.
 
 **Números** `[medido na réplica do HEAD c76514f]`: ver o CHANGELOG v1.173.1. Corta a **v1.173.1** (patch: corrige texto gerado da v1.173.0, como a `D-214`).
+
+## D-218 — O nicho Hardware & Bancada, o 20º
+
+**Data:** 2026-12-17 · **WO:** 0226 · **Origem:** a análise `meta/analises/261217-ANALISE-o-nicho-de-hardware.md` e a decisão do dono em 17/12: «Opção A, nome Hardware & Bancada, o desktop num projeto pessoal com o notebook; escreva a WO do nicho» `[relatado pelo dono]`.
+
+**Decisão.** (1) **O nicho `hardware`** entra no kit a partir do `hardware.js` de 03/09 (a WO 0065 que o hardware-souza descartou em 15/09, DEC-002 dele), revisto contra o campo: a linha de base vira parte do comportamento «uma variável por vez»; «a tomada não se mede» entra no comportamento de segurança e nas convenções; quatro convenções novas (a linha de base, o log de sensor em CSV, a coleta com a máquina boa, a tomada); `DECISOES.md` vira `DECISIONS.md` (o nome da camada universal); entram `STATUS.md`, `GLOSSARY.md` e `LOG-TEMPLATE.md`; a âncora é o `BANCADA.md`; um chip de compra no bloco do nicho. (2) **O teto:** papéis curtos em todos os arquivos e dez convenções só no CEREBRO (`conventionsSoCerebro`). (3) **Os projetos:** o hardware-souza (de `dev`) e o Notebook (de `research`) migram por pacote com troca de nicho, merge completo, cada um na conversa dele; o desktop nasce num projeto pessoal junto com o notebook. (4) **`C149`**; o `G1` e o check do shim contam 20.
+
+**Descartado:** a variante do Pesquisa (não cobre bancada nem compra), o `custom` composto (nenhum nicho traz medição ou segurança física) e nada (a tradução dev → oficina a cada leva; o protocolo de multímetro do Notebook que mede na tomada).
+
+**Números** `[medido na réplica do HEAD fa8c71a]`: as Instruções do `hardware` no padrão abaixo de 5.985 (o pior do kit, que não muda); `C28` ok em 320 configurações; a base do CEREBRO 71.208/72.500 (sem mudança: o teto é dos nichos antigos); `index.html` sem CR 1.099.639 → 1.149.749 bytes; harness 20/20 · 151/151. Corta a **v1.174.0** (minor, `D-158`).

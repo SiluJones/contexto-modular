@@ -49,9 +49,9 @@ const ids = Object.keys(T.NICHES);
 function CG(n){ return T.buildClaudeMd(n) + "\n" + T.buildGuiaKit(n); }
 
 // ============ GLOBAIS ============
-check("G1 shim/__T populado, 14 chaves, 19 nichos", () => {
+check("G1 shim/__T populado, 14 chaves, 20 nichos", () => {
   assert(T && Object.keys(T).length >= 12, "poucas chaves no shim");
-  assert(ids.length === 19, "esperado 19 nichos, achou " + ids.length);
+  assert(ids.length === 20, "esperado 20 nichos, achou " + ids.length);
   return ids.length + " nichos";
 });
 
@@ -2498,7 +2498,7 @@ check("C11 universais leva C (spec0049): pedido composto + genero em rename + si
   assert(/Pedido composto/.test(md),"cadence sem 'pedido composto'");
   assert(/concordância \(gênero\/número\)/.test(md),"consistency sem regra de genero no rename");
   assert(/Sincronia com o CEREBRO/.test(T.buildGuiaKit(T.normNiche(T.NICHES.dev))),"refino (no GUIA, desde a wo0210) sem regra de sincronia Instr<->CEREBRO");
-  assert(T.NICHES && Object.keys(T.NICHES).length===19,"nichos != 19");
+  assert(T.NICHES && Object.keys(T.NICHES).length===20,"nichos != 20");
   return "ok";
 });
 
@@ -3828,8 +3828,29 @@ check("C148 a v1.173.1: a ponte ora grava, ora recusa .claude/ (o executor nunca
     const PD = require(pth.join(raiz, "tools/pacote-delta.js"));
     const dd = PD.renderDelta({de:"1.0.0", para:"1.0.1", itens:[], fusao:0, acimaDoTeto:false}, {nicho:"dev", code:true});
     assert(dd.indexOf("Compare também a **ordem** dos `##`") > -1, "o _DELTA.md nao manda comparar a ordem das secoes (i-N125 item 2)");
-    assert(T.KIT_VERSION === "1.173.1", "KIT_VERSION nao e 1.173.1");
     return "ok (o prompt, o GUIA e o delta)";
+  } finally { S.workmode = prev.w; S.niche = prev.n; S.topbar = prev.t; S.builder = prev.b; }
+});
+
+check("C149 o nicho Hardware & Bancada (wo0226, D-218): a tomada nao se mede, a linha de base, os arquivos da bancada, as convencoes do campo so no CEREBRO", () => {
+  const S = T.STATE, prev = {w: S.workmode, n: S.niche, t: S.topbar, b: S.builder};
+  try {
+    const h = T.NICHES.hardware;
+    assert(h && h.label === "Hardware & Bancada" && h.anchorDoc === "BANCADA.md", "o nicho hardware falta, ou sem o nome ou a ancora BANCADA.md");
+    const nomes = h.contextFiles.map(f => f.name);
+    ["BANCADA.md", "PARQUE.md", "FICHA.md", "SESSAO.md", "COMPRAS.md", "DECISIONS.md", "STATUS.md"].forEach(f => assert(nomes.includes(f), "o hardware perdeu o " + f));
+    assert(!nomes.includes("DECISOES.md"), "o hardware voltou a ter DECISOES.md: a camada universal fala em DECISIONS.md");
+    let n = 0;
+    [{mountMode:""}, {mountMode:"yes"}].forEach(w => [{codeMode:""}, {codeMode:"yes"}].forEach(c => {
+      S.workmode = Object.assign({groupMode:"no", asuMode:""}, w, c); S.niche = "hardware"; S.topbar = {}; S.builder = {};
+      const nn = T.normNiche(h), C = T.buildClaudeMd(nn), I = T.buildInstr(nn), tag = (w.mountMode ? "mount" : "pasta") + (c.codeMode ? "+Code" : "");
+      assert(C.indexOf("a tomada não se mede com multímetro") > -1 && I.indexOf("a tomada não se mede") > -1, tag + ": a seguranca da tomada saiu do CEREBRO ou das Instrucoes (L-009 do hardware-souza)");
+      assert(C.indexOf("sem linha de base, tudo parece defeito") > -1, tag + ": a linha de base saiu do CEREBRO (F-001 e L-005 do hardware-souza)");
+      assert(C.indexOf("cp1252") > -1 && I.indexOf("cp1252") < 0, tag + ": a convencao do log de sensor nao esta so no CEREBRO");
+      n++;
+    }));
+    assert(T.KIT_VERSION === "1.174.0", "KIT_VERSION nao e 1.174.0");
+    return "ok (hardware em " + n + " configuracoes: a tomada, a linha de base, os arquivos, o cp1252 so no CEREBRO)";
   } finally { S.workmode = prev.w; S.niche = prev.n; S.topbar = prev.t; S.builder = prev.b; }
 });
 
