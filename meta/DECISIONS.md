@@ -2766,3 +2766,13 @@ Sete correções, cinco vindas de fora. **(1)** «Arquivar/Manter» ganha saída
 **Descartado:** pedir ao dono que libere `.claude/` nas permissões (não libera: medido nos relatos públicos); fazer o executor instalar as skills (também barrado). **Fica fora do repositório:** a pergunta «a ponte recusou?» na próxima carta de leva — as cartas saem de um script do chat (`$HOME/kcmtools/cartas172.py`), não do `tools/leva.js`.
 
 **Números** `[medido na réplica do HEAD 490d89e]`: a base do CEREBRO 71.262 → 71.142 bytes (teto 72.500); o pior caso narrative/mount+Code 92.267 → 92.147 (teto 94.000); as Instruções sem mudança (+Code 545/550); `index.html` sem CR 1.099.187 → 1.099.407 bytes; harness 148/148. Prova negativa: com o `pacote-delta.js` do HEAD, o `C147` fica vermelho («o trecho so de insercao nao diz a ancora»). Corta a **v1.173.0** (minor, `D-158`: o kit gera diferente).
+
+## D-217 — A ponte do chat ora grava, ora recusa `.claude/`: corrige a `D-216`
+
+**Data:** 2026-12-17 · **WO:** 0225 · **Origem:** os avisos de lido da leva v1.172.0 de treze projetos de pixel, achados na pasta-pai de cada um em 17/12 (`i-N125`) `[relatado pelos vizinhos]`; o pedido do dono em 17/12 («Opção A: escreva a WO v1.173.1 com a correção do `.claude/` e os itens 1 e 2 da i-N125»).
+
+**Decisão.** (1) **A `D-216` errou na ponte:** a recusa em `.claude/` não é regra nem mudança no tempo — entre 01 e 12/12 a ponte gravou em oito projetos e recusou em três. A linha do CEREBRO e o prompt do update voltam a «tente gravar no lugar e releia; recusou, pasta-pai + a cópia do dono, sem contornar». **Fica da `D-216`:** o executor nunca grava em `.claude/` (proteção do produto) e a WO do merge não instala as skills. (2) **O GUIA:** a ponte pode recusar sobrescrever arquivo que a conversa não leu por ela (`device_stage_files` antes, `expectedMtimeMs` na gravação). (3) **O `_DELTA.md`:** compara-se também a ordem das seções `##`. (4) **`C148`**; o `C140`, o `C146` e o `C147` com a frase corrigida. A carta 14 ao Mapoteca corrige a 13.
+
+**Por que a `D-216` errou:** a carta 12 do Mapoteca e as medidas de outubro foram lidas sem os avisos de dezembro, que estavam nas pastas-pai dos vizinhos e não na do KCM; a linha do tempo «todas as gravações antes de todas as recusas» só valia para o que o KCM tinha visto.
+
+**Números** `[medido na réplica do HEAD c76514f]`: ver o CHANGELOG v1.173.1. Corta a **v1.173.1** (patch: corrige texto gerado da v1.173.0, como a `D-214`).

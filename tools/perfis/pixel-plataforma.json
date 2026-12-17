@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-plataforma",
   "nicho": "pixel",
   "code": true,
-  "fundido": "1.170.0",
+  "fundido": "1.172.0",
   "enviado": "1.172.0",
-  "nota": "a carta da v1.172.0 (01/12) espera o aviso de lido",
+  "nota": "sem aviso de lido; o carimbo do CEREBRO no HEAD 486f038 diz v1.172.0",
   "perfil": {
     "topbar": {
       "project": "pixel-plataforma"
