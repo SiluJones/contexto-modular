@@ -3,12 +3,13 @@
   "pasta": "C:/Users/alexk/Arquiteturas/CDC",
   "nicho": "dev",
   "code": true,
-  "fundido": "1.170.0",
+  "fundido": "1.172.0",
   "enviado": "1.172.0",
   "perfil": {
     "topbar": {
       "project": "coletor-de-contexto"
     },
     "os": "win-both"
-  }
+  },
+  "nota": "fundido em 179b7d5 (aviso 04, 03/12; 15 de 15 trechos)"
 }

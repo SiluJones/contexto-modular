@@ -1,0 +1,13 @@
+{
+  "projeto": "hardware-souza",
+  "pasta": "C:/Users/alexk/Suporte/hardware-souza",
+  "nicho": "dev",
+  "code": true,
+  "fundido": "1.172.0",
+  "enviado": "1.172.0",
+  "nota": "oficina de hardware fora do kit (DEC-002 dele); fundiu o pacote dev v1.172.0 em 11/12 adaptado a oficina (analises/261211-merge-kcm-v1172.md, WO-0009); trazido para Suporte em 17/12, a copia sem .git",
+  "perfil": {
+    "topbar": {},
+    "builder": {}
+  }
+}

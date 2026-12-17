@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Creator/Coletor/Mapa Extrator",
   "nicho": "dev",
   "code": true,
-  "fundido": null,
-  "enviado": "1.171.1",
-  "nota": "merge v1.94.0 -> v1.171.1 em curso, com o pacote que o dono gerou na página (01/12); o perfil vem do aviso de lido",
+  "fundido": "1.172.0",
+  "enviado": "1.172.0",
+  "nota": "fundido em 6c566f9 (wo0183 deles, 10/12), com o pacote dev v1.172.0 que o dono gerou na pagina; sem aviso de lido, lido no carimbo do CEREBRO no HEAD b168c66",
   "perfil": {
     "topbar": {},
     "builder": {}
