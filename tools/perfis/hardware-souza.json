@@ -1,11 +1,11 @@
 {
   "projeto": "hardware-souza",
   "pasta": "C:/Users/alexk/Suporte/hardware-souza",
-  "nicho": "dev",
+  "nicho": "hardware",
   "code": true,
-  "fundido": "1.172.0",
-  "enviado": "1.173.1",
-  "nota": "oficina de hardware fora do kit (DEC-002 dele); fundiu o pacote dev v1.172.0 em 11/12 adaptado a oficina (analises/261211-merge-kcm-v1172.md, WO-0009); remote STI-STAI/hardware-souza (privado); a copia de 17/12 em Suporte e o ZIP, sem .git",
+  "fundido": null,
+  "enviado": "1.174.0",
+  "nota": "troca de nicho dev -> hardware em 17/12 (carta 02, pacote v1.174.0, merge completo); fundido a confirmar pelo aviso de lido. Remote STI-STAI/hardware-souza (privado); a copia em Suporte e o ZIP, sem .git",
   "perfil": {
     "topbar": {},
     "builder": {}
