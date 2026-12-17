@@ -2756,3 +2756,13 @@ Sete correções, cinco vindas de fora. **(1)** «Arquivar/Manter» ganha saída
 **Descartado:** o `zz notas-arquivadas/` como nome do kit (mudaria a pasta de todos os vizinhos).
 
 **Números** `[medido na réplica do HEAD 3bb16b9]`: a base do CEREBRO 72.438 → 71.262 bytes (teto 72.500); `index.html` 1.100.557 → 1.105.142 bytes; harness 147/147. Corta a **v1.172.0** (minor, `D-158`: o kit gera diferente).
+
+## D-216 — A recusa em `.claude/` é o padrão do kit, o painel se lê pela ferramenta do Projeto e o `_DELTA.md` diz a âncora da inserção pura
+
+**Data:** 2026-12-17 · **WO:** 0224 · **Origem:** a carta 12 do Mapoteca (20/11), respondida pela carta 13 do KCM (17/12); os avisos de lido da leva v1.172.0 — SNeL (08), pixel-character (04 e 05), CDC (04) — `[relatado pelos vizinhos]`; o pedido do dono em 17/12 («escreva a WO de kit com a i-N123 e a i-N124»).
+
+**Decisão.** (1) **`.claude/`:** a ponte do chat e o Claude Code recusam gravar ali de propósito — proteção da configuração que governa as permissões do agente (as issues públicas 36155, 38806 e 39068 do Claude Code; a ponte descreve as pastas de dados do Claude como fora de alcance). O padrão do kit passa a ser a pasta-pai + a cópia do dono + a WO que confere o `sha1`; gravar no lugar é exceção, uma tentativa por conversa, sem contornar. O prompt do update não manda mais a WO do merge instalar as skills. Substitui a parte do `.claude/` da `D-173` e da `D-215`. (2) **O painel:** quando a conversa tiver a ferramenta do Projeto (`project_info`), o painel se lê por ela. (3) **O `_DELTA.md`:** o trecho sem linha «-» traz no cabeçalho `@@` a linha-âncora (a última linha de contexto não vazia antes do primeiro «+», e quantas vazias a seguem); nas seções que o perfil liga, a seção inteira se compara. (4) **`C147`**; o `C140` e o `C146` trocam a frase velha pela nova, mantendo o que conferem.
+
+**Descartado:** pedir ao dono que libere `.claude/` nas permissões (não libera: medido nos relatos públicos); fazer o executor instalar as skills (também barrado). **Fica fora do repositório:** a pergunta «a ponte recusou?» na próxima carta de leva — as cartas saem de um script do chat (`$HOME/kcmtools/cartas172.py`), não do `tools/leva.js`.
+
+**Números** `[medido na réplica do HEAD 490d89e]`: a base do CEREBRO 71.262 → 71.142 bytes (teto 72.500); o pior caso narrative/mount+Code 92.267 → 92.147 (teto 94.000); as Instruções sem mudança (+Code 545/550); `index.html` sem CR 1.099.187 → 1.099.407 bytes; harness 148/148. Prova negativa: com o `pacote-delta.js` do HEAD, o `C147` fica vermelho («o trecho so de insercao nao diz a ancora»). Corta a **v1.173.0** (minor, `D-158`: o kit gera diferente).

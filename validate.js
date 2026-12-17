@@ -3517,7 +3517,8 @@ check("C140 as sobras do update: painel no STATUS, citacoes conferidas, terminal
     const up = T.buildUpdatePrompt(nar);
     assert(up.indexOf("a pendencia «colar as Instrucoes no painel» vai para o STATUS**") > -1, "o prompt nao manda a pendencia do painel para o STATUS (i-N109 item 2)");
     assert(up.indexOf("**Antes de fechar, confira as citacoes:**") > -1 && up.indexOf("**nasce agora, pela WO do merge, ou a citacao sai**") > -1, "o prompt nao confere as secoes citadas (i-N109 item 1)");
-    assert(up.indexOf("**Se a ponte desta conversa recusar gravar em `.claude/`**") > up.indexOf("ANTES de aplicar qualquer WO"), "o prompt com o Code nao da a saida para a ponte que nao grava em .claude/ (i-N110 item 1)");
+    // wo0224 (D-216): a saida continua; a frase mudou porque a recusa virou o padrao (i-N124)
+    assert(up.indexOf("**A ponte e o Code recusam gravar em `.claude/`, de proposito**") > up.indexOf("ANTES de aplicar qualquer WO"), "o prompt com o Code nao da a saida para a ponte que nao grava em .claude/ (i-N110 item 1)");
     S.workmode = {mountMode:"", codeMode:"", groupMode:"no", asuMode:""};
     assert(T.buildUpdatePrompt(nar).indexOf("recusar gravar em `.claude/`") < 0, "sem o Code, o prompt fala da ponte e do .claude/");
     // (3) o GUIA: as mesmas duas regras, mais o zip sem manifesto
@@ -3744,7 +3745,8 @@ check("C146 a v1.172.0: os perfis e a leva, a E3 (1a leva), o painel no contexto
     assert(G.indexOf("git -c core.autocrlf=true diff --numstat") > -1, "o GUIA nao manda medir o numstat com o autocrlf na VM (i-N118 item 3)");
     assert(G.indexOf("crie e apague um arquivo ali mesmo, depois de pedir a permissão de exclusão") > -1, "o GUIA nao diz como testar se a ponte grava (aviso 06 do SNeL)");
     assert(G.indexOf("**Confira o transplante contra uma fonte independente.**") > -1, "o GUIA nao pede a conferencia independente do transplante (aviso 02 do PixelStudio)");
-    assert(C.indexOf("muda por WO, como qualquer arquivo") < 0 && C.indexOf("no método C, o chat grava (se a ponte recusar") > -1, "a linha do .claude/ ainda manda a skill por WO no metodo C (i-N119 item 3)");
+    // wo0224 (D-216): a regra do .claude/ mudou — a recusa e o padrao; a frase daqui saiu, o C147 confere a nova
+    assert(C.indexOf("muda por WO, como qualquer arquivo") < 0 && C.indexOf("a ponte do chat e o executor recusam gravar ali, de propósito") > -1, "a linha do .claude/ ainda manda a skill por WO no metodo C (i-N119 item 3)");
     assert(C.indexOf("`pushd \"<pasta>\"` no Windows") > -1 && C.indexOf("a primeira linha é o `cd` da pasta certa") < 0, "o bloco de terminal ainda abre com o cd, que no CMD nao troca de drive (aviso 05 da My Little Lady)");
     assert(/\*\*No método C\*\*[^\n]*\*\*você não os escreve\.\*\*/.test(kit.wrap) && kit.wrap.indexOf("**No método C**") < kit.wrap.indexOf("Encerre a tarefa:"), "o /wrap gerado ainda escreve doc no metodo C (i-N122 item 1)");
     assert(kit.claudeMd.indexOf("gera o build (se houver)") > -1, "o CLAUDE.md gerado ainda supoe build no metodo C");
@@ -3778,6 +3780,41 @@ check("C146 a v1.172.0: os perfis e a leva, a E3 (1a leva), o painel no contexto
     assert(/nao existe/.test(erro), "o validar da leva aceita nicho que nao existe");
     return "ok (E3 nos 19 nichos x pasta/mount; o painel, o merge antes, o autocrlf, o teste de gravacao, o transplante, o .claude, o pushd, o /wrap, o build, o grep, o estado de partida; o custom composto; o delta; " + ps.length + " perfis validos)";
   } finally { S.workmode = prev.w; S.niche = prev.n; S.topbar = prev.t; S.builder = prev.b; S._sc = prev.sc; }
+});
+
+check("C147 a v1.173.0: o .claude/ que a ponte e o Code recusam de proposito, o painel pela ferramenta do Projeto, a ancora da insercao pura no _DELTA.md e a secao inteira que o perfil liga (wo0224, D-216)", () => {
+  const S = T.STATE, prev = {w: S.workmode, n: S.niche, t: S.topbar, b: S.builder};
+  const pth = require("path"), raiz = pth.resolve(pth.dirname(path));
+  try {
+    S.topbar = {}; S.builder = {};
+    // (1) i-N124: a recusa e o padrao, nos 19 nichos x pasta/mount, com o Code
+    let n19 = 0;
+    [{mountMode:""}, {mountMode:"yes"}].forEach(w => Object.keys(T.NICHES).forEach(id => {
+      S.workmode = Object.assign({codeMode:"yes", groupMode:"no", asuMode:""}, w); S.niche = id;
+      const C = T.buildClaudeMd(T.normNiche(T.NICHES[id])), tag = id + (w.mountMode ? "/mount" : "/pasta");
+      assert(C.indexOf("a ponte do chat e o executor recusam gravar ali, de propósito") > -1 && C.indexOf("um agente não reescreve a configuração que governa as próprias permissões") > -1, tag + ": o CEREBRO nao diz que a recusa em .claude/ e de proposito (i-N124)");
+      assert(C.indexOf("tres projetos mediram que ela grava") < 0 && C.indexOf("gravado no lugar quando a ponte grava") < 0, tag + ": o CEREBRO ainda trata gravar em .claude/ como o padrao");
+      n19++;
+    }));
+    S.workmode = {mountMode:"", codeMode:"yes", groupMode:"no", asuMode:""}; S.niche = "dev";
+    const dev = T.normNiche(T.NICHES.dev), G = T.buildGuiaKit(dev), up = T.buildUpdatePrompt(dev);
+    assert(up.indexOf("primeira edicao da WO do merge") < 0 && up.indexOf("me de um `copy /Y` por arquivo") > -1 && up.indexOf("instale as skills do pacote (`.claude/skills/*`) ANTES de aplicar qualquer WO") > -1, "o prompt do update ainda manda a WO instalar as skills, que o Code nao grava (i-N124 item 2)");
+    // (2) i-N123 item 4: o painel pela ferramenta do Projeto
+    assert(up.indexOf("leia o painel por ela") > -1 && up.indexOf("a mensagem seguinte ja traz o texto novo") < 0, "o prompt do update ainda confia na mensagem seguinte para confirmar o painel (i-N123 item 4)");
+    assert(G.indexOf("`project_info`, leia o painel por ela") > -1, "o GUIA nao manda ler o painel pela ferramenta do Projeto");
+    // (3) i-N123 itens 1 e 2: o _DELTA.md
+    const PD = require(pth.join(raiz, "tools/pacote-delta.js"));
+    const ins = PD.diffLinhas(["# T", "a", "b", "", "c", "d"], ["# T", "a", "b", "", "novo", "c", "d"]).hunks.join("\n");
+    assert(ins.indexOf("insercao: entra logo depois da linha «b» e de 1 linha(s) vazia(s)") > -1, "o trecho so de insercao nao diz a ancora: " + ins.split("\n")[0]);
+    const topo = PD.diffLinhas(["a", "b"], ["novo", "a", "b"]).hunks.join("\n");
+    assert(topo.indexOf("insercao: entra no comeco do arquivo") > -1, "a insercao no comeco do arquivo nao se diz");
+    const tro = PD.diffLinhas(["a", "b", "c"], ["a", "B", "c"]).hunks.join("\n");
+    assert(tro.indexOf("insercao") < 0, "trecho de troca ganhou ancora de insercao");
+    const dd = PD.renderDelta({de:"1.0.0", para:"1.0.1", itens:[], fusao:0, acimaDoTeto:false}, {nicho:"dev", code:true});
+    assert(dd.indexOf("**Trecho só de inserção**") > -1 && dd.indexOf("compare a seção inteira do pacote com a do vivo") > -1, "o _DELTA.md nao explica a ancora da insercao ou a secao inteira que o perfil liga (i-N123 itens 1 e 2)");
+    assert(T.KIT_VERSION === "1.173.0", "KIT_VERSION nao e 1.173.0");
+    return "ok (o .claude/ em " + n19 + " CEREBROs; o prompt e o GUIA com o painel pela ferramenta; o delta com a ancora da insercao)";
+  } finally { S.workmode = prev.w; S.niche = prev.n; S.topbar = prev.t; S.builder = prev.b; }
 });
 
 // ============ SUMARIO ============

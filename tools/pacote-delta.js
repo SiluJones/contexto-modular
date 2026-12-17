@@ -103,7 +103,16 @@ function diffLinhas(a, b, ctx){
       e = prox + 1;
     }
     const h = ops.slice(s, e);
-    hunks.push("@@ -" + (h[0][2] + 1) + " +" + (h[0][3] + 1) + " @@\n" + h.map(x => x[0] + x[1]).join("\n"));
+    // wo0224 (D-216, i-N123 item 1): trecho so de insercao nao tem linha «-» para casar; o cabecalho diz a ancora —
+    // a ultima linha de contexto nao vazia antes do primeiro «+» (SNeL carta 08, CDC aviso 04)
+    let ancora = "";
+    if(!h.some(x => x[0] === "-")){
+      const p = h.findIndex(x => x[0] === "+");
+      let q = p - 1, vazias = 0; while(q >= 0 && h[q][1].trim() === ""){ vazias++; q--; }
+      ancora = q >= 0 ? " insercao: entra logo depois da linha «" + h[q][1].slice(0, 90) + (h[q][1].length > 90 ? "…" : "") + "»" + (vazias ? " e de " + vazias + " linha(s) vazia(s)" : "")
+                      : " insercao: entra no comeco do arquivo";
+    }
+    hunks.push("@@ -" + (h[0][2] + 1) + " +" + (h[0][3] + 1) + " @@" + ancora + "\n" + h.map(x => x[0] + x[1]).join("\n"));
     k = e;
   }
   return {mudadas, hunks};
@@ -146,10 +155,10 @@ function renderDelta(d, o){
   // wo0220 (i-N117 item 1, i-N118): o delta nao ve o que os dois pacotes tem e o vivo nunca teve, nem a secao que o vivo ja transplantou
   const novas = [];
   d.itens.forEach(x => x.hunks.forEach(h => h.split("\n").forEach(l => { if(/^\+#{2,3} /.test(l)) novas.push("`" + l.slice(1) + "` em `" + x.real + "`"); })));
-  L.push("> **O delta compara pacote com pacote:** o que os dois pacotes têm e o projeto nunca teve não aparece aqui (uma seção que o perfil liga, como «Ambiente (sistema operacional)», num projeto que nasceu sem ela). Antes de fechar, compare os títulos `##` do CEREBRO e das Instruções do pacote novo com os do vivo: título ausente no vivo é seção a acrescentar; título que o vivo já tem e o delta traz como novo é seção a **trocar**, não a duplicar.");
+  L.push("> **O delta compara pacote com pacote:** o que os dois pacotes têm e o projeto nunca teve não aparece aqui (uma seção que o perfil liga, como «Ambiente (sistema operacional)», num projeto que nasceu sem ela). Antes de fechar, compare os títulos `##` do CEREBRO e das Instruções do pacote novo com os do vivo: título ausente no vivo é seção a acrescentar; título que o vivo já tem e o delta traz como novo é seção a **trocar**, não a duplicar. Nas seções que o perfil liga («Ambiente (sistema operacional)», o bloco do nicho), compare a seção inteira do pacote com a do vivo, não só o título: uma linha solta que o projeto nunca teve também não aparece aqui.");
   if(novas.length) L.push("> **Seções novas neste delta:** " + novas.join(" · ") + ".");
   // wo0223 (D-215, i-N119 item 1; aviso 05 da My Little Lady)
-  L.push("> **Trecho que «não bate» pode já existir com outras palavras.** Se o projeto já adotou a regra que o trecho traz (numa DEC, numa linha própria), reconheça e registre «já existia: <onde>», sem comparar linha a linha nem perguntar. E a seção que o delta lista como nova pode já estar no vivo: procure o título antes de inserir. **Linha de contexto vazia** pode chegar sem o espaço do diff: trate linha vazia dentro do trecho como contexto.");
+  L.push("> **Trecho que «não bate» pode já existir com outras palavras.** Se o projeto já adotou a regra que o trecho traz (numa DEC, numa linha própria), reconheça e registre «já existia: <onde>», sem comparar linha a linha nem perguntar. E a seção que o delta lista como nova pode já estar no vivo: procure o título antes de inserir. **Linha de contexto vazia** pode chegar sem o espaço do diff: trate linha vazia dentro do trecho como contexto. **Trecho só de inserção** (sem linha «-»): o cabeçalho `@@` diz depois de qual linha ele entra; ancore nela, não num par «-/+».");
   L.push("");
   L.push("| Arquivo | Natureza | Situação | Linhas |");
   L.push("|---|---|---|---|");
