@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-arquiteto",
   "nicho": "pixel",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.172.0 pelo delta (carta 04, 02/12; DEC-024 deles); HEAD 685d8b2 com o carimbo v1.172.0",
+  "nota": "fundiu a v1.173.1 em d12463c (carta 06, 17/12; DEC-046); em .claude/, o device_bash gravou",
   "perfil": {
     "topbar": {
       "project": "pixel-arquiteto"

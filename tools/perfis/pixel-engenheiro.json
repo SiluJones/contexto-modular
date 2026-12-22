@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-engenheiro",
   "nicho": "pixel",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.172.0 pelo delta (carta 04, 02/12; 0 perguntas); a ponte gravou em .claude/",
+  "nota": "fundiu a v1.173.1 em 13a5703 (carta 06, 19/12; DEC-033); em .claude/, o device_commit_files RECUSOU",
   "perfil": {
     "topbar": {
       "project": "pixel-engenheiro"

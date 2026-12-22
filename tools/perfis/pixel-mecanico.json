@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-mecanico",
   "nicho": "pixel",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "gerado de novo na v1.172.0 em 01/12, com as emendas do KCM; sem repositório ainda",
+  "nota": "fundiu a v1.173.1 em 2d98ad1 (carta 02, 19/12); em .claude/, o device_bash gravou",
   "perfil": {
     "topbar": {
       "project": "pixel-mecanico",

@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Estudante/- Comprar/Notebook",
   "nicho": "hardware",
   "code": false,
-  "fundido": null,
+  "fundido": "1.174.0",
   "enviado": "1.174.0",
-  "nota": "o antigo projeto do Notebook (nicho research, sem carimbo, parado em 29/06), que vira o projeto pessoal de hardware: o notebook Arge e o desktop novo (D-218). Troca de nicho em 17/12 (carta 01, pacote v1.174.0, merge completo); sem git; a pasta do pacote e a do proprio projeto. Movido pelo dono para Estudante/- Comprar/Notebook ate 18/12 (Documents/Notebook nao existe mais; a nova pasta vista so pelo nome, conteudo nao conferido)",
+  "nota": "o projeto pessoal de hardware: o notebook Arge e o desktop novo (D-218), antigo projeto do Notebook (nicho research). Fundiu a troca de nicho em 18/12, sem aviso: lido no carimbo v1.174.0 do CEREBRO em 22/12. Sem git; os documentos moram em Notebook/notebook/, as sondas em Notebook/ferramentas/",
   "perfil": {
     "topbar": {
       "machine": "Arge (Acer Aspire A315-54) e o desktop novo"

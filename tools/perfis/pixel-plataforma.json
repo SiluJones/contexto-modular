@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-plataforma",
   "nicho": "pixel",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "sem aviso de lido; o carimbo do CEREBRO no HEAD 486f038 diz v1.172.0",
+  "nota": "fundiu a v1.173.1 em e09f052 (carta 07, 18/12; DEC-102); em .claude/, o device_bash gravou",
   "perfil": {
     "topbar": {
       "project": "pixel-plataforma"

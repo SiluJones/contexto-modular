@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-desenhista",
   "nicho": "pixel",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundido em 4b81a28 (carta 06, 01/12; DEC-038); a ponte gravou em .claude/",
+  "nota": "fundiu a v1.173.1 em 5dbf33b (carta 08, 17/12; DEC-101); em .claude/, o device_bash gravou",
   "perfil": {
     "topbar": {
       "project": "pixel-desenhista"

@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-duble",
   "nicho": "pixel",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.172.0 pelo delta (carta 04, 02/12; 0 perguntas)",
+  "nota": "fundiu a v1.173.1 em 3eddeac (carta 06, 18/12; DEC-026); em .claude/, o device_bash gravou",
   "perfil": {
     "topbar": {
       "project": "pixel-duble"

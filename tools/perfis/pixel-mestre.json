@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-mestre",
   "nicho": "pixel",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundido em 20ccd7b (carta 04, 07/12); a ponte gravou em .claude/",
+  "nota": "fundiu a v1.173.1 em a9c35ad (carta 06, 17/12); em .claude/, o device_bash gravou",
   "perfil": {
     "topbar": {
       "project": "pixel-mestre"

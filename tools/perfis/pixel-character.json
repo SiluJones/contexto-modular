@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-character",
   "nicho": "pixel",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundido em 89563fd (carta 04, 02/12; painel fechado na carta 05, 07/12)",
+  "nota": "fundiu a v1.173.1 em 3e23434 (carta 07, 17/12; DEC-026); em .claude/, o device_bash gravou",
   "perfil": {
     "topbar": {
       "project": "pixel-character"

@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Pixel Artista/pixel-top-down",
   "nicho": "pixel",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundido em 761bb82 (carta 04, 02/12)",
+  "nota": "fundiu a v1.173.1 em cbe3c31 (carta 06, 18/12); em .claude/, o device_bash gravou",
   "perfil": {
     "topbar": {
       "project": "pixel-top-down"
