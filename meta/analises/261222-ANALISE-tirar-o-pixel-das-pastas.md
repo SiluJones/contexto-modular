@@ -1,8 +1,8 @@
 # ANÁLISE — tirar o `pixel-` das pastas da família Pixel Art
 
-> **Status:** Em discussão
+> **Status:** Implementada (22/12, opção B)
 > **Data:** 261222 · **Base:** v1.174.0 (`0668e48`)
-> **Vira:** — · **Decisão:** —
+> **Vira:** — · **Decisão:** `D-219`
 
 ## Problema
 O dono quer o `pixel-` só no repositório do GitHub, não no nome da pasta `[relatado pelo dono, 22/12]`. O `metroidvania` já nasce assim (DEC-125 do Cinzeiro). Faltam 15 projetos em `C:\Users\alexk\Artista\- Pixel Artista\`.

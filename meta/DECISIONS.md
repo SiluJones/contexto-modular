@@ -2786,3 +2786,13 @@ Sete correções, cinco vindas de fora. **(1)** «Arquivar/Manter» ganha saída
 **Descartado:** a variante do Pesquisa (não cobre bancada nem compra), o `custom` composto (nenhum nicho traz medição ou segurança física) e nada (a tradução dev → oficina a cada leva; o protocolo de multímetro do Notebook que mede na tomada).
 
 **Números** `[medido na réplica do HEAD fa8c71a]`: as Instruções do `hardware` no padrão abaixo de 5.985 (o pior do kit, que não muda); `C28` ok em 320 configurações; a base do CEREBRO 71.208/72.500 (sem mudança: o teto é dos nichos antigos); `index.html` sem CR 1.099.639 → 1.149.749 bytes; harness 20/20 · 151/151. Corta a **v1.174.0** (minor, `D-158`).
+
+## D-219 — As pastas da família Pixel Art sem o `pixel-`; o prefixo só no GitHub
+
+**Data:** 2026-12-22 · **WO:** nenhuma · **Origem:** o pedido do dono e a análise `meta/analises/261222-ANALISE-tirar-o-pixel-das-pastas.md`: «Aprovo renomear as 15 pastas de uma vez […] O faça» `[relatado pelo dono]`.
+
+**Decisão.** (1) Os 15 projetos de `C:\Users\alexk\Artista\- Pixel Artista\` passam de `pixel-<nome>\pixel-<nome>` para `<nome>\<nome>`; o `metroidvania` já nasceu assim. (2) O repositório do GitHub continua `pixel-<nome>`, e o nome do Projeto no Claude fica a critério do dono. (3) Os perfis em `tools/perfis/` mantêm o nome de arquivo e o campo `projeto` com o prefixo, porque o pacote compara com o que o projeto recebeu; só o campo `pasta` muda. (4) Cada projeto conserta os seus caminhos, pela carta do KCM; cartas, logs e decisões antigas não se reescrevem.
+
+**Como foi feito** `[medido]`: o chat renomeou pela ponte, com as 15 árvores sem mudança pendente e empurradas. Conferido em cada um: o HEAD igual e a mesma lista de arquivos nos dois níveis. 15 cartas, uma em cada pasta-pai.
+
+**Descartado:** só os novos sem prefixo (dois padrões para sempre); um por vez (quatro projetos leem dos irmãos); só a pasta de fora.
