@@ -1,11 +1,11 @@
 {
-  "projeto": "pixel-projetista",
-  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/projetista",
+  "projeto": "itens",
+  "pasta": "C:/Users/alexk/Artista/itens",
   "nicho": "pixel",
   "code": true,
   "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.173.1 em cd751b1 (carta 07, 18/12; DEC-104); em .claude/, o device_bash gravou",
+  "nota": "fundiu a v1.173.1 em cd751b1 (carta 07, 18/12; DEC-104); em .claude/, o device_bash gravou; chamava-se pixel-projetista até 22/12 (D-220)",
   "perfil": {
     "topbar": {
       "project": "pixel-projetista"

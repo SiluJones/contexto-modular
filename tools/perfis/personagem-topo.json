@@ -1,11 +1,11 @@
 {
-  "projeto": "pixel-character",
-  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/character",
+  "projeto": "personagem-topo",
+  "pasta": "C:/Users/alexk/Artista/personagem-topo",
   "nicho": "pixel",
   "code": true,
   "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.173.1 em 3e23434 (carta 07, 17/12; DEC-026); em .claude/, o device_bash gravou",
+  "nota": "fundiu a v1.173.1 em 3e23434 (carta 07, 17/12; DEC-026); em .claude/, o device_bash gravou; chamava-se pixel-character até 22/12 (D-220)",
   "perfil": {
     "topbar": {
       "project": "pixel-character"

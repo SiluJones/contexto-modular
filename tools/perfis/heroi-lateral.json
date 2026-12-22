@@ -1,11 +1,11 @@
 {
-  "projeto": "pixel-desenhista",
-  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/desenhista",
+  "projeto": "heroi-lateral",
+  "pasta": "C:/Users/alexk/Artista/heroi-lateral",
   "nicho": "pixel",
   "code": true,
   "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.173.1 em 5dbf33b (carta 08, 17/12; DEC-101); em .claude/, o device_bash gravou",
+  "nota": "fundiu a v1.173.1 em 5dbf33b (carta 08, 17/12; DEC-101); em .claude/, o device_bash gravou; chamava-se pixel-desenhista até 22/12 (D-220)",
   "perfil": {
     "topbar": {
       "project": "pixel-desenhista"

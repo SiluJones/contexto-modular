@@ -1,11 +1,11 @@
 {
-  "projeto": "pixel-arquiteto",
-  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/arquiteto",
+  "projeto": "cenario-topo",
+  "pasta": "C:/Users/alexk/Artista/cenario-topo",
   "nicho": "pixel",
   "code": true,
   "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.173.1 em d12463c (carta 06, 17/12; DEC-046); em .claude/, o device_bash gravou",
+  "nota": "fundiu a v1.173.1 em d12463c (carta 06, 17/12; DEC-046); em .claude/, o device_bash gravou; chamava-se pixel-arquiteto até 22/12 (D-220)",
   "perfil": {
     "topbar": {
       "project": "pixel-arquiteto"

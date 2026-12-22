@@ -1,11 +1,11 @@
 {
-  "projeto": "pixel-duble",
-  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/duble",
+  "projeto": "efeitos",
+  "pasta": "C:/Users/alexk/Artista/efeitos",
   "nicho": "pixel",
   "code": true,
   "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.173.1 em 3eddeac (carta 06, 18/12; DEC-026); em .claude/, o device_bash gravou",
+  "nota": "fundiu a v1.173.1 em 3eddeac (carta 06, 18/12; DEC-026); em .claude/, o device_bash gravou; chamava-se pixel-duble até 22/12 (D-220)",
   "perfil": {
     "topbar": {
       "project": "pixel-duble"

@@ -1,8 +1,8 @@
 # ANÁLISE — nomes que digam o que cada projeto de pixel art faz
 
-> **Status:** Em discussão
+> **Status:** Implementada (22/12, opção C)
 > **Data:** 261222 · **Base:** v1.174.0 (`080c1ba`)
-> **Vira:** — · **Decisão:** —
+> **Vira:** — · **Decisão:** `D-220`
 
 ## Problema
 Os nomes de profissão (mestre, duble, projetista, engenheiro) não dizem o que o projeto faz nem a vista em que trabalha. O dono quer nomes que identifiquem o trabalho `[relatado pelo dono, 22/12]`.

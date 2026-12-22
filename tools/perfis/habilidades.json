@@ -1,11 +1,11 @@
 {
-  "projeto": "pixel-mestre",
-  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/mestre",
+  "projeto": "habilidades",
+  "pasta": "C:/Users/alexk/Artista/habilidades",
   "nicho": "pixel",
   "code": true,
   "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.173.1 em a9c35ad (carta 06, 17/12); em .claude/, o device_bash gravou",
+  "nota": "fundiu a v1.173.1 em a9c35ad (carta 06, 17/12); em .claude/, o device_bash gravou; chamava-se pixel-mestre até 22/12 (D-220)",
   "perfil": {
     "topbar": {
       "project": "pixel-mestre"

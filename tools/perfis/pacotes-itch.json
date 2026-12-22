@@ -1,0 +1,18 @@
+{
+  "projeto": "pacotes-itch",
+  "pasta": "C:/Users/alexk/Artista/pacotes-itch",
+  "nicho": "pixel",
+  "code": true,
+  "fundido": "1.173.1",
+  "enviado": "1.173.1",
+  "nota": "fundiu a v1.173.1 (carta 07, 21/12; commit do dono a confirmar); em .claude/, o device_bash gravou; chamava-se pixel-artista até 22/12 (D-220)",
+  "perfil": {
+    "topbar": {
+      "project": "pixel-artista"
+    },
+    "builder": {
+      "drawer": "assistant"
+    },
+    "os": "win-both"
+  }
+}

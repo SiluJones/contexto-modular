@@ -2796,3 +2796,11 @@ Sete correções, cinco vindas de fora. **(1)** «Arquivar/Manter» ganha saída
 **Como foi feito** `[medido]`: o chat renomeou pela ponte, com as 15 árvores sem mudança pendente e empurradas. Conferido em cada um: o HEAD igual e a mesma lista de arquivos nos dois níveis. 15 cartas, uma em cada pasta-pai.
 
 **Descartado:** só os novos sem prefixo (dois padrões para sempre); um por vez (quatro projetos leem dos irmãos); só a pasta de fora.
+
+## D-220 — A família Pixel Art com nomes pelo trabalho, direto em `Artista\`
+
+**Data:** 2026-12-22 · **WO:** nenhuma · **Origem:** a análise `meta/analises/261222-ANALISE-nomes-dos-projetos-de-pixel-art.md` e o dono: «Aprovo os 12 nomes e o GitHub acompanha», com o pedido de levar os projetos para `Artista\` e reorganizar as extensões antigas `[relatado pelo dono]`. Substitui a parte de lugar e de nome no GitHub da `D-219`.
+
+**Decisão.** (1) **Nomes:** arquiteto → `cenario-topo`; engenheiro → `cenario-lateral`; character → `personagem-topo`; personal → `personagem-lateral`; monsters → `criaturas-topo`; enemies → `criaturas-lateral`; desenhista → `heroi-lateral`; projetista → `itens`; duble → `efeitos`; mestre → `habilidades`; mecanico → `maquinas`; artista → `pacotes-itch`. Ficam `interface`, `plataforma`, `top-down` e `metroidvania`. (2) **Lugar:** os 16 e o PixelStudio direto em `C:\Users\alexk\Artista\`. (3) **GitHub:** `pixel-<nome novo>`, renomeado pelo dono. (4) **As antigas:** oito extensões e as especificações em `- aseprite\`, com `LEIA-ME.md`; imagens e pacotes de terceiros em `- referencias\`. (5) **`- Pixel Tools\aseprite-mcp` não se move:** é o servidor em uso, configurado pelo caminho. (6) O nome antigo em citações vale como apelido; caminho se conserta, pela carta. (7) Nos perfis, o arquivo e o campo `projeto` ganham o nome novo; o `topbar.project` segue o antigo até o projeto trocar o título das Instruções.
+
+**Medido.** HEAD e lista de arquivos iguais nos 16 depois de mover.

@@ -1,11 +1,11 @@
 {
-  "projeto": "pixel-monsters",
-  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/monsters",
+  "projeto": "criaturas-topo",
+  "pasta": "C:/Users/alexk/Artista/criaturas-topo",
   "nicho": "pixel",
   "code": true,
   "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.173.1 em 89280d3 (carta 06, 18/12; DEC-038); em .claude/, o device_bash gravou",
+  "nota": "fundiu a v1.173.1 em 89280d3 (carta 06, 18/12; DEC-038); em .claude/, o device_bash gravou; chamava-se pixel-monsters até 22/12 (D-220)",
   "perfil": {
     "topbar": {
       "project": "pixel-monsters"
