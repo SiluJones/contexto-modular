@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Estudante/- Negócios/Camada Zero",
   "nicho": "business",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.172.0 pelo delta (carta 05, 01/12; DEC-004 deles); a ponte gravou em .claude/",
+  "nota": "fundiu a v1.173.1 em e87b606 (carta 07, 17/12); o device_bash gravou em .claude/",
   "perfil": {
     "topbar": {
       "company": "Camada Zero — impressão 3D",

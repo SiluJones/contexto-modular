@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Artista/- Ferramentas Pixel/PixelStudio",
   "nicho": "dev",
   "code": true,
-  "fundido": "1.169.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "a carta da v1.172.0 (01/12) espera o aviso de lido",
+  "nota": "fundiu a v1.173.1 em dbcb057 (carta 06, 22/12; DEC-017); a ponte RECUSOU .claude/ (gravação com expectedMtimeMs)",
   "perfil": {
     "topbar": {
       "project": "pixelstudio"

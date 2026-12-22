@@ -1,0 +1,29 @@
+{
+  "projeto": "metroidvania",
+  "pasta": "C:/Users/alexk/Artista/- Pixel Artista/metroidvania",
+  "nicho": "pixel",
+  "code": true,
+  "fundido": "1.174.0",
+  "enviado": "1.174.0",
+  "nota": "ateliê de arte do Cinzeiro (DEC-125 deles, 22/12); gerado pelo KCM em 22/12, no lugar do pacote em branco v1.173.0; no GitHub, pixel-metroidvania; sem repositório ainda",
+  "perfil": {
+    "topbar": {
+      "project": "metroidvania",
+      "resSel": "Variável (por família/porte)",
+      "engineSel": "Aseprite",
+      "phase": "Arranque / pesquisa"
+    },
+    "builder": {
+      "era": "16bit",
+      "usage": "game",
+      "techniques": [
+        "dither",
+        "aa"
+      ],
+      "outline": "selout",
+      "drawer": "assistant",
+      "scene": "yes"
+    },
+    "os": "win-both"
+  }
+}

@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Game Design/- Estúdio",
   "nicho": "custom",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.172.0 pelo delta (carta 02, 02/12; 28 trechos, 0 perguntas); a ponte gravou em .claude/",
+  "nota": "fundiu a v1.173.1 em e355e26 (carta 04, 18/12); o device_bash gravou em .claude/",
   "perfil": {
     "topbar": {
       "project": "estudio",

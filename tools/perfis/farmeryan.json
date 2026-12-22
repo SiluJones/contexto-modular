@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Game Design/Farmeryan",
   "nicho": "game",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundiu a v1.172.0 em 5e966cf (wo0004 deles, 01/12), sem aviso de lido; lido no carimbo do CEREBRO no HEAD",
+  "nota": "fundiu a v1.173.1 em d1dc3a3 (sem aviso de lido, pelo carimbo do CEREBRO e pelo git log; DEC-010)",
   "perfil": {
     "topbar": {
       "project": "farmeryan",

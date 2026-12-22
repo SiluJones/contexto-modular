@@ -3,7 +3,7 @@
   "pasta": "C:/Users/alexk/Tools/Vectorforge",
   "nicho": "dev",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
   "perfil": {
     "topbar": {
@@ -12,5 +12,5 @@
     "builder": {},
     "os": "win-cmd"
   },
-  "nota": "fundido em 8ab1264 (carta 05, 01/12; fusao de tres vias, 0 conflitos); a ponte gravou em .claude/"
+  "nota": "fundiu a v1.173.1 em 057098f (carta 07, 22/12); o device_bash gravou em .claude/"
 }
