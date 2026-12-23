@@ -1,0 +1,24 @@
+{
+  "projeto": "botsu-route",
+  "pasta": "C:/Users/alexk/Novelista/Botsu Route",
+  "nicho": "narrative",
+  "code": false,
+  "fundido": "1.119.0",
+  "enviado": "1.174.0",
+  "nota": "obra saída da incubadora, em concepção desde 20/08, sem Code e sem repositório; CEREBRO e Instruções iguais ao molde da v1.119.0, medido em 23/12 (carta 01)",
+  "perfil": {
+    "topbar": {
+      "project": "botsu-route",
+      "phase": "Concepção"
+    },
+    "builder": {
+      "colabora_o": [
+        "direct"
+      ],
+      "idioma_da_obra": [
+        "ptbr"
+      ]
+    },
+    "os": "win-both"
+  }
+}
