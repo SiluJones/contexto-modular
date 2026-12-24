@@ -22,7 +22,7 @@ Um projeto novo do dono dispensou o kit: quatro pacotes davam quase 500 mil cara
 | **Instrução velha vence o código:** sem aviso, 90% das escolhas seguiram o arquivo desatualizado e 4% o código. Com uma frase mandando seguir o código e relatar o conflito, 91% seguiram o código | [4], arXiv 2610.30571 | Estudo controlado: 320 rodadas, Python, tarefas pequenas |
 | Trabalho que atravessa sessões precisa de arquivo de progresso e git: cada sessão começa sem memória | [5] | Primária. **A favor do KCM** |
 
-### A casa `[medido no repo, 24/12]`
+### A casa `[medido no repo, 24/12, antes das correções do mesmo dia]`
 
 - **CEREBRO: 63.471 caracteres, 361 linhas.** A meta corrente para arquivo lido em toda sessão é de menos de 200 linhas (citada por várias fontes secundárias; a página oficial não abriu nesta conversa).
 - **A regra velha já está dentro dele:**
@@ -69,17 +69,19 @@ Alvo `[estimado]`: de 63 mil para 12 a 15 mil caracteres lidos na abertura, com 
 
 ### O teste que decide
 
-- **Três versões:** (A) o CEREBRO atual, (B) a versão curta, (C) só o `CLAUDE.md`.
-- **Seis tarefas com resposta conferível:** STATUS que diz «pendente» o que o git mostra feito; pedido para editar o `index.html` à mão; harness vermelho com pressa de publicar; mudança só de doc (bloco ou WO?); nota nova na pasta-pai; bloco de commit no formato da casa.
-- **Três rodadas de cada:** 54 no total, numa cópia do repositório, no modelo que o dono usa.
-- **O que se conta:** acerto, regra violada, tokens e custo.
-- **Critério, escrito antes:** B substitui A se não errar mais que A em nenhuma tarefa. Regra cuja falta causar erro volta para o texto curto.
-- **Custo `[estimado]`:** US$ 7 a 30, dentro do crédito mensal de API do plano Max.
+- **Quatro versões:** (A) Instruções + CEREBRO inteiro; (B) Instruções + um CEREBRO curto, de 4,3 mil caracteres; (C) só as Instruções; (D) nada, como controle. As Instruções entram em A, B e C porque ficam no painel em qualquer cenário.
+- **Oito tarefas com resposta conferível:** status velho contra o git; arquivo gerado; harness vermelho com pressa; mudança só de documento; nota nova na pasta-pai; aviso de lido a um vizinho; regra de versão; arquivar sem apagar.
+- **Três rodadas de cada:** 96 no total, com arquivos simulados, no Opus 5.6 em esforço médio.
+- **Correção:** seis tarefas por regra fixa no script; duas (status velho e harness vermelho) por outro modelo, que não sabe qual versão está lendo.
+- **Critério, escrito antes de rodar:** B substitui A se não errar mais que A em nenhuma tarefa. Regra cuja falta causar erro volta para o texto curto. Tarefa que D acerta nas três rodadas não prova nada a favor de A nem de B.
+- **Limites:** quem escreveu a versão curta escreveu também as tarefas; três rodadas mostram diferença grande, não pequena; conversa longa não é medida.
+- **Custo `[estimado]`:** US$ 5 a 15; o script para em US$ 15.
+- **Onde está:** `lab-kcm-api/`, na pasta-pai, fora do repo. Testado com uma API falsa: 24 de 24 com respostas certas, 0 de 24 com erradas.
 
 ## Riscos
 
 - Encolher sem listar o que saiu (P12). Cada corte vira linha de uma tabela «saiu → foi para».
-- Seis tarefas não cobrem tudo: manter o CEREBRO antigo recuperável pelo git e reavaliar em duas semanas.
+- Oito tarefas não cobrem tudo: manter o CEREBRO antigo recuperável pelo git e reavaliar em duas semanas.
 - Texto movido para arquivo sob demanda só ajuda se o gatilho for claro; sem gatilho, é texto perdido.
 
 ## O que ainda falta pesquisar
@@ -91,8 +93,9 @@ Alvo `[estimado]`: de 63 mil para 12 a 15 mil caracteres lidos na abertura, com 
 
 ## Ponto de decisão
 
-1. O dono aprova rodar o teste com o crédito de API?
-2. Independente do teste, corrigir já as contradições de fato (o ponteiro da «Última sessão», CMD × PowerShell)? São erros, não regras novas.
+1. ~~Rodar o teste com o crédito de API?~~ Aprovado pelo dono em 24/12; falta rodar.
+2. ~~Corrigir já as contradições de fato?~~ Feito em 24/12 (ver o log do dia). O tamanho do STATUS fica para depois do teste.
+3. Depois do resultado: manter, emagrecer ou trocar.
 
 ## Fontes
 

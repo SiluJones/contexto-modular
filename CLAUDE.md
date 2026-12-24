@@ -11,7 +11,7 @@ O `index.html` é **gerado** a partir de `src/` — **não editar o `index.html`
 
 ## Estrutura
 - `src/index.template.html` — casco (UI + lógica, sem os dados dos nichos)
-- `src/niches/<id>.js` — os 18 módulos de nicho (os dados)
+- `src/niches/<id>.js` — os 20 módulos de nicho (os dados)
 - `build.js` + `build-manifest.json` — remontam o `index.html` na raiz
 - `validate.js` — harness (20 nichos + checagens transversais)
 - `meta/` — docs: `CEREBRO.md` (cérebro), `STATUS`, `DECISIONS`, `CHANGELOG`, `ROADMAP`, `IDEAS`, `CONTEXT`…
