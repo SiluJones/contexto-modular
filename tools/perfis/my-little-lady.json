@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Historiador/My Little Lady",
   "nicho": "narrative",
   "code": true,
-  "fundido": "1.172.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "fundido em 6a0f376 (carta 07, 01/12; wo0054, DEC-084 deles); a ponte gravou em .claude/",
+  "nota": "fundiu a v1.173.1 em 954eb7e (carta 09, 24/12; wo0055, DEC-091 deles); em .claude/, o device_bash gravou 3 skills",
   "perfil": {
     "topbar": {
       "project": "my-little-lady",
