@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Novelista/Incubadora Otome Mobs",
   "nicho": "narrative",
   "code": false,
-  "fundido": "1.119.0",
+  "fundido": "1.174.0",
   "enviado": "1.174.0",
-  "nota": "incubadora de premissas (DEC-001 deles), sem Code, canal pasta; CEREBRO e Instruções iguais ao molde da v1.119.0, medido em 23/12; GitHub shenukiyo/incubadora-otome-mobs, criado vazio em 23/12; retomado pelo dono em 23/12 (carta 01)",
+  "nota": "incubadora de premissas (DEC-001 deles), sem Code, canal pasta; fundiu a v1.174.0 em f4d9525 (carta 02, 23/12), falta colar o painel; as skills moram em skills/, não em .claude/; GitHub shenukiyo/incubadora-otome-mobs, criado vazio em 23/12; retomado pelo dono em 23/12 (carta 01)",
   "perfil": {
     "topbar": {
       "project": "incubadora-otome-mobs",
