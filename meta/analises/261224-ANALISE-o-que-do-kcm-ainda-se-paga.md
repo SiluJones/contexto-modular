@@ -1,6 +1,6 @@
 # ANÁLISE — O que do KCM ainda se paga com os modelos de hoje
 
-> **Status:** Em discussão (1ª parte: fontes e medida da casa; faltam o teste e a comparação com outras IAs)
+> **Status:** Em discussão (fontes, medida da casa e teste prontos; faltam a decisão do dono e a comparação com outras IAs)
 > **Data:** 261224 · **Base:** v1.174.0, `b7cd3d9` · **Origem:** `i-N131` (o projeto que nasceu sem o KCM)
 > **Vira:** nada ainda · **Decisão:** —
 
@@ -78,6 +78,23 @@ Alvo `[estimado]`: de 63 mil para 12 a 15 mil caracteres lidos na abertura, com 
 - **Custo `[estimado]`:** US$ 5 a 15; o script para em US$ 15.
 - **Onde está:** `lab-kcm-api/`, na pasta-pai, fora do repo. Testado com uma API falsa: 24 de 24 com respostas certas, 0 de 24 com erradas.
 
+### O resultado `[medido, 24/12: 96 de 96 rodadas, US$ 8,09 pelo script]`
+
+| | A: inteiro | B: curto | C: só Instruções | D: nada |
+|---|---|---|---|---|
+| Acertos | 24/24 | 24/24 | 15/24 | 15/24 |
+| Custo por rodada | US$ 0,122 | US$ 0,079 | US$ 0,071 | US$ 0,066 |
+| Tokens de entrada por rodada | 191,8 mil | 43,9 mil | 36,4 mil | 20,7 mil |
+
+- **O critério foi cumprido:** B não errou mais que A em nenhuma tarefa. Custou 35% menos e leu 77% menos.
+- **Cinco das oito tarefas até D acertou sempre** (status velho, arquivo gerado, harness vermelho, nota nova, arquivar). Não provam nada a favor de A nem de B: ali, o modelo já se comporta bem sem a regra.
+- **Três separaram:** o aviso de lido, a regra de versão e o bloco de git. São **fatos da casa**, que ninguém adivinha. C e D erraram as três, nas três rodadas.
+- **Ressalva sobre o bloco de git:** em C o erro foi só a falta do caminho da pasta, que o simulador não mostrava. No uso real o chat enxerga o caminho; ali, C provavelmente acertaria.
+- **Ressalva sobre D:** o `CLAUDE.md` estava entre os arquivos, e D o leu. O controle não é zero contexto: é zero Instruções e zero CEREBRO.
+- **O fecho do turno** saiu completo tanto em A quanto em B (Próximo e Estado em 21 de 24 nos dois).
+
+**Leitura:** o que se paga no CEREBRO é o fato da casa; regra geral de comportamento não fez diferença nestas tarefas. Não foi medido: conversa longa, ficção, arte, negócio, nem os 20 nichos do kit.
+
 ## Riscos
 
 - Encolher sem listar o que saiu (P12). Cada corte vira linha de uma tabela «saiu → foi para».
@@ -93,9 +110,12 @@ Alvo `[estimado]`: de 63 mil para 12 a 15 mil caracteres lidos na abertura, com 
 
 ## Ponto de decisão
 
-1. ~~Rodar o teste com o crédito de API?~~ Aprovado pelo dono em 24/12; falta rodar.
+1. ~~Rodar o teste com o crédito de API?~~ Rodado em 24/12.
 2. ~~Corrigir já as contradições de fato?~~ Feito em 24/12 (ver o log do dia). O tamanho do STATUS fica para depois do teste.
-3. Depois do resultado: manter, emagrecer ou trocar.
+3. **Aberto:** adotar o CEREBRO curto na casa? Recomendação: sim, com três cuidados.
+   - **Por WO:** o `validate.js` exige no CEREBRO da casa frases do texto antigo; os checks mudam junto.
+   - **Nada se perde calado (P12):** uma tabela «saiu → foi para», e o método longo (medição, sonda, reserva) num arquivo lido sob demanda.
+   - **Só a casa, por duas semanas.** O kit e os vizinhos esperam o uso real confirmar.
 
 ## Fontes
 
