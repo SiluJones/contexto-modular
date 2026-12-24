@@ -319,7 +319,7 @@ git push
 
 ## Forma «conferencia» — WO do metodo C (piloto, D-170)
 
-> Da wo0144 a wo0153. O chat JA GRAVOU tudo na arvore (troca exata, no fim de linha do arquivo) e ja rodou build + harness numa replica do HEAD com os arquivos dele por cima. Esta forma nao traz ancora nem texto novo: o diff e o registro. Quem aplica CONFERE e PUBLICA; nao reescreve e nao escreve em doc. Falhou, PARE e relate: o chat corrige na arvore e atualiza esta mesma WO. Protocolo: `meta/CEREBRO.md`, «Metodo C — piloto na casa».
+> Da wo0144 a wo0153. O chat JA GRAVOU tudo na arvore (troca exata, no fim de linha do arquivo) e ja rodou build + harness numa replica do HEAD com os arquivos dele por cima. Esta forma nao traz ancora nem texto novo: o diff e o registro. Quem aplica CONFERE e PUBLICA; nao reescreve e nao escreve em doc. Falhou, PARE e relate: o chat corrige na arvore e atualiza esta mesma WO. Protocolo: `meta/CEREBRO-DETALHE.md`, «Metodo C».
 
 **Cabecalho**
 

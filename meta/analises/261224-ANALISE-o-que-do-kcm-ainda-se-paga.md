@@ -1,8 +1,8 @@
 # ANÁLISE — O que do KCM ainda se paga com os modelos de hoje
 
-> **Status:** Em discussão (fontes, medida da casa e teste prontos; faltam a decisão do dono e a comparação com outras IAs)
+> **Status:** Decidida para a casa (faltam a comparação com outras IAs e a decisão sobre o kit)
 > **Data:** 261224 · **Base:** v1.174.0, `b7cd3d9` · **Origem:** `i-N131` (o projeto que nasceu sem o KCM)
-> **Vira:** nada ainda · **Decisão:** —
+> **Vira:** wo0227 · **Decisão:** `D-221`
 
 ## Problema
 
@@ -112,7 +112,7 @@ Alvo `[estimado]`: de 63 mil para 12 a 15 mil caracteres lidos na abertura, com 
 
 1. ~~Rodar o teste com o crédito de API?~~ Rodado em 24/12.
 2. ~~Corrigir já as contradições de fato?~~ Feito em 24/12 (ver o log do dia). O tamanho do STATUS fica para depois do teste.
-3. **Aberto:** adotar o CEREBRO curto na casa? Recomendação: sim, com três cuidados.
+3. ~~Adotar o CEREBRO curto na casa?~~ Decidido pelo dono em 24/12: sim (`D-221`, wo0227), com três cuidados:
    - **Por WO:** o `validate.js` exige no CEREBRO da casa frases do texto antigo; os checks mudam junto.
    - **Nada se perde calado (P12):** uma tabela «saiu → foi para», e o método longo (medição, sonda, reserva) num arquivo lido sob demanda.
    - **Só a casa, por duas semanas.** O kit e os vizinhos esperam o uso real confirmar.

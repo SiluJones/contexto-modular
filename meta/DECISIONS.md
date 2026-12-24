@@ -2804,3 +2804,19 @@ Sete correções, cinco vindas de fora. **(1)** «Arquivar/Manter» ganha saída
 **Decisão.** (1) **Nomes:** arquiteto → `cenario-topo`; engenheiro → `cenario-lateral`; character → `personagem-topo`; personal → `personagem-lateral`; monsters → `criaturas-topo`; enemies → `criaturas-lateral`; desenhista → `heroi-lateral`; projetista → `itens`; duble → `efeitos`; mestre → `habilidades`; mecanico → `maquinas`; artista → `pacotes-itch`. Ficam `interface`, `plataforma`, `top-down` e `metroidvania`. (2) **Lugar:** os 16 e o PixelStudio direto em `C:\Users\alexk\Artista\`. (3) **GitHub:** `pixel-<nome novo>`, renomeado pelo dono. (4) **As antigas:** oito extensões e as especificações em `- aseprite\`, com `LEIA-ME.md`; imagens e pacotes de terceiros em `- referencias\`. (5) **`- Pixel Tools\aseprite-mcp` não se move:** é o servidor em uso, configurado pelo caminho. (6) O nome antigo em citações vale como apelido; caminho se conserta, pela carta. (7) Nos perfis, o arquivo e o campo `projeto` ganham o nome novo; o `topbar.project` segue o antigo até o projeto trocar o título das Instruções.
 
 **Medido.** HEAD e lista de arquivos iguais nos 16 depois de mover.
+
+## D-221 — O CEREBRO da casa fica curto; o método longo se lê sob demanda
+
+**Data:** 2026-12-24 · **WO:** wo0227 · **Origem:** a `i-N131` (o KCM ainda se paga?), a análise `meta/analises/261224-ANALISE-o-que-do-kcm-ainda-se-paga.md` e o dono: «Adote o CEREBRO curto no KCM e escreva a WO». **Status:** ativa, em prova até 2027-01-07.
+
+**Contexto.** O CEREBRO tinha 63,8 mil caracteres, lidos em toda abertura, com regras que se contradiziam. Num teste de 96 rodadas `[medido, 24/12]`, uma versão de 4,3 mil acertou o mesmo que ele (24/24), 35% mais barata; sem CEREBRO, 15/24, sempre errando fato da casa.
+
+**Decisão.** (1) `meta/CEREBRO.md` passa a ter só o fato da casa cuja falta faria errar, com teto de 8 mil caracteres (5.353 na adoção). (2) O texto antigo vai, sem reescrever, para `meta/CEREBRO-DETALHE.md`, que não se lê na abertura; a tabela «Quando abrir o detalhe» diz a hora de cada seção. Divergiu, vale o curto. (3) `C150` guarda o teto, seis fatos e as seções citadas; as cláusulas do `C43` valem nos dois arquivos somados. (4) Nota de revisão não volta ao CEREBRO: a história mora aqui e no git. (5) Só a casa: o kit e os vizinhos esperam o fim da prova.
+
+**O que saiu → onde está.** Onze notas de revisão (v1.27.0 à wo0064) → DECISIONS, CHANGELOG e git. O resumo do projeto e o ritual de abertura → reescritos no curto. «Confirma em uma frase o que entendeu antes de executar» → saiu. O resto → `meta/CEREBRO-DETALHE.md`.
+
+**Limites.** O texto adotado tem mil caracteres a mais que o testado (a tabela do detalhe e o teto) e não foi testado de novo. O teste não mediu conversa longa.
+
+**A prova.** Erro que o texto antigo teria evitado se anota no STATUS, com a regra que faltou, e a regra volta ao curto. Em 07/01/2027: sem erro grave, segue para o kit, com análise própria; com erro que se repete, o dono decide se volta. Desfazer é um `git revert`.
+
+**Descartado:** cortar e apagar o texto longo; transformar cada seção em skill (`.claude/` é mais difícil de gravar, e o chat já lê arquivo por pedido); levar já ao kit.

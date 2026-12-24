@@ -1147,12 +1147,13 @@ check("C43 o instalado nao fica atras do gerado (wo0087, generalizado na wo0116 
   // ponteiro curto e adaptado de proposito) e sim o `meta/CEREBRO.md` — e ele nunca foi comparado
   // com nada. Entra com as duas clausulas desta leva, nao com as antigas: comparar retroativamente
   // transformaria adaptacao legitima em falha, que e o erro que o comentario acima ja evitou uma vez.
-  const instCerebro = lerRepo("meta/CEREBRO.md");
+  // wo0227 (D-221): o CEREBRO da casa ficou curto e o metodo longo foi para o CEREBRO-DETALHE; a clausula vale nos dois somados.
+  const instCerebro = lerRepo("meta/CEREBRO.md") + "\n" + lerRepo("meta/CEREBRO-DETALHE.md");
   const gerado = { wrap: kit.wrap, applyWo: kit.applyWo, woTemplate: kit.woTemplate, claudeMd: kit.claudeMd, cerebro: CG(T.normNiche(T.NICHES.dev)) };
   const instalado = { wrap: instWrap, applyWo: instApply, woTemplate: instTpl, claudeMd: instClaude, cerebro: instCerebro };
   const CAMINHO = {
     wrap: ".claude/skills/wrap/SKILL.md", applyWo: ".claude/skills/apply-wo/SKILL.md",
-    woTemplate: "meta/workorders/_TEMPLATE.md", claudeMd: "CLAUDE.md", cerebro: "meta/CEREBRO.md"
+    woTemplate: "meta/workorders/_TEMPLATE.md", claudeMd: "CLAUDE.md", cerebro: "meta/CEREBRO.md (ou CEREBRO-DETALHE.md)"
   };
   CLAUSULAS.forEach(([nome, re, alvos]) => {
     alvos.forEach(alvo => {
@@ -3852,6 +3853,27 @@ check("C149 o nicho Hardware & Bancada (wo0226, D-218): a tomada nao se mede, a 
     assert(T.KIT_VERSION === "1.174.0", "KIT_VERSION nao e 1.174.0");
     return "ok (hardware em " + n + " configuracoes: a tomada, a linha de base, os arquivos, o cp1252 so no CEREBRO)";
   } finally { S.workmode = prev.w; S.niche = prev.n; S.topbar = prev.t; S.builder = prev.b; }
+});
+
+/* C150 (wo0227, D-221) — O CEREBRO da casa e curto e continua curto. O teste de 24/12 (96 rodadas) mediu que o
+   curto acerta o mesmo que o de 63 mil caracteres, e que o que faz falta e o FATO da casa. Este check guarda as
+   duas pontas: o teto, e os fatos que o teste mostrou que ninguem adivinha. */
+check("C150 o CEREBRO da casa e curto, guarda os fatos da casa e aponta para secoes que existem no detalhe (wo0227, D-221)", () => {
+  const pth = require("path"), raiz = pth.dirname(pth.resolve(path)), le = r => fs.readFileSync(pth.join(raiz, r), "utf8").replace(/\r\n/g, "\n");
+  const cur = le("meta/CEREBRO.md"), det = le("meta/CEREBRO-DETALHE.md"), TETO = 8000;
+  assert(cur.length <= TETO, "o meta/CEREBRO.md da casa tem " + cur.length + " caracteres (teto " + TETO + "): o que nao for fato da casa vai para o CEREBRO-DETALHE.md");
+  [["a versao que o kit gera corta minor", "muda o que o kit **gera** → minor"],
+   ["o aviso de lido ao vizinho", "AAMMDD-kcm-leu-<NN>.md"],
+   ["o STATUS se le no fim", "no **fim** do arquivo"],
+   ["arquivar e mover", "**Arquivar é mover**"],
+   ["o index.html e gerado", "O `index.html` é **gerado**"],
+   ["a WO so com motivo", "quando há pelo menos um motivo"]].forEach(([nome, frase]) => assert(cur.indexOf(frase) > -1, "o CEREBRO curto perdeu um fato da casa: " + nome));
+  assert(cur.indexOf("Mudanças nesta revisão") < 0, "nota de revisao voltou ao CEREBRO: a historia mora no DECISIONS e no git");
+  const tab = cur.slice(cur.indexOf("## Quando abrir o detalhe"), cur.indexOf("## Documentos"));
+  const secoes = det.split("\n").filter(l => /^## /.test(l)), cit = (tab.match(/«[^»]+»/g) || []).map(s => s.slice(1, -1));
+  assert(cit.length >= 9, "a tabela «Quando abrir o detalhe» encolheu: " + cit.length + " secoes citadas");
+  cit.forEach(c => assert(secoes.some(l => l.indexOf(c) > -1), "o CEREBRO aponta para a secao «" + c + "», que nao existe no CEREBRO-DETALHE.md"));
+  return "ok (curto com " + cur.length + " caracteres; " + cit.length + " secoes citadas existem)";
 });
 
 // ============ SUMARIO ============

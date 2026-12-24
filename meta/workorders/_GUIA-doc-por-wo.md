@@ -2,7 +2,7 @@
 
 > **Referência** (não é uma tarefa datada). Como o **chat** (planejamento) e o **Claude Code** (execução)
 > dividem a atualização dos `meta/`. Decisão registrada em `DECISIONS.md` (D-030); regra resumida no
-> `CEREBRO.md` §«🤝 Fluxo Chat ↔ Claude Code». Este guia é o **passo a passo completo** — e a **semente**
+> `CEREBRO-DETALHE.md` §«🤝 Fluxo Chat ↔ Claude Code». Este guia é o **passo a passo completo** — e a **semente**
 > do que o switch «Modo Code» gera para outros projetos.
 >
 > **Vocabulário (D-086/wo0053):** o artefato descrito aqui é uma **WO (Work Order)** — instrução de

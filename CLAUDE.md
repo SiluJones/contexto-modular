@@ -14,7 +14,7 @@ O `index.html` é **gerado** a partir de `src/` — **não editar o `index.html`
 - `src/niches/<id>.js` — os 20 módulos de nicho (os dados)
 - `build.js` + `build-manifest.json` — remontam o `index.html` na raiz
 - `validate.js` — harness (20 nichos + checagens transversais)
-- `meta/` — docs: `CEREBRO.md` (cérebro), `STATUS`, `DECISIONS`, `CHANGELOG`, `ROADMAP`, `IDEAS`, `CONTEXT`…
+- `meta/` — docs: `CEREBRO.md` (cérebro, curto), `CEREBRO-DETALHE.md` (o método longo, sob demanda), `STATUS`, `DECISIONS`, `CHANGELOG`, `ROADMAP`, `IDEAS`, `CONTEXT`…
 - `meta/workorders/` — WOs (instrução de aplicação Chat→Code), `AAMMDD-woNNNN-desc.md`
 - `meta/analises/` — análise antes do compromisso, `AAMMDD-ANALISE-<assunto>.md` (só mudança não-trivial)
 
@@ -44,9 +44,9 @@ Grave o MESMO relatório também em `../AAMMDD-HHMM-code-kcm-<ato>-<alvo>.txt` (
 ## Fluxo com o chat (planejamento)
 O chat (Claude web) cuida de design/curadoria e entrega os `meta/` **inteiros**; o Code
 implementa e **só acrescenta** em `STATUS`/`DECISIONS`/`logs/`/`ROADMAP` (append-only, não
-reescreve). Protocolo completo em `meta/CEREBRO.md` › «🤝 Fluxo Chat ↔ Claude Code».
+reescreve). Vale só para WO na forma «edições»; o normal da casa é o Método C, abaixo. Protocolo completo em `meta/CEREBRO-DETALHE.md` › «🤝 Fluxo Chat ↔ Claude Code».
 
-**Método C (D-170, D-174, D-209):** a WO de conferência traz o que o chat já gravou na árvore, inclusive STATUS, DECISIONS e o log, e a primeira linha dela diz por que ela se paga (código, git arriscado, lote grande ou `.claude/`); mudança só de doc o dono versiona pelo bloco do chat, sem WO. Você confere (inventário, `sha1sum`, diff), roda build e harness, commita e empurra; não reescreve, não escreve em doc (o achado vai no relatório) e não roda `/wrap`. Protocolo: `meta/CEREBRO.md` › «🧪 Método C — a forma da casa».
+**Método C (D-170, D-174, D-209):** a WO de conferência traz o que o chat já gravou na árvore, inclusive STATUS, DECISIONS e o log, e a primeira linha dela diz por que ela se paga (código, git arriscado, lote grande ou `.claude/`); mudança só de doc o dono versiona pelo bloco do chat, sem WO. Você confere (inventário, `sha1sum`, diff), roda build e harness, commita e empurra; não reescreve, não escreve em doc (o achado vai no relatório) e não roda `/wrap`. Protocolo: `meta/CEREBRO-DETALHE.md` › «🧪 Método C — a forma da casa».
 
 ## Não faça sem pedir
 - Não editar o `index.html` à mão (é gerado por `build.js`).
