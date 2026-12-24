@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Historiador/I will die before the game story start",
   "nicho": "narrative",
   "code": true,
-  "fundido": "1.161.0",
-  "enviado": "1.173.1",
-  "nota": "o carimbo do CEREBRO no HEAD diz v1.161.0 (lido em 01/12); os pacotes v1.169.0 e v1.170.0 ficaram sem fundir; a carta da v1.172.0 (01/12) os substitui e espera o aviso de lido",
+  "fundido": "1.174.0",
+  "enviado": "1.174.0",
+  "nota": "fundiu a v1.174.0 em f3da7b5 (carta 07, 23/12; DEC-14 deles, com o método C); em .claude/, o device_bash gravou",
   "perfil": {
     "topbar": {
       "project": "i-will-die-before-the-game-story-start",

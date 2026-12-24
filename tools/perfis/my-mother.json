@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Historiador/My mother is the final boss of a game",
   "nicho": "narrative",
   "code": true,
-  "fundido": null,
-  "enviado": "1.172.0",
-  "nota": "o CEREBRO no HEAD é anterior ao carimbo de versão: merge completo; a carta da v1.172.0 (01/12) espera o aviso de lido",
+  "fundido": "1.174.0",
+  "enviado": "1.174.0",
+  "nota": "fundiu a v1.174.0 em beafeb6 (carta 06, 23/12; DEC-009 deles, com o método C e sem o ASU); a ponte gravou em .claude/ (via não dita)",
   "perfil": {
     "topbar": {
       "project": "my-mother-is-the-final-boss-of-a-game",
