@@ -18,7 +18,7 @@ Em todo turno, antes de responder: `git log -3 --oneline`, `git status --short` 
 - **O dono** publica mudança só de documento, colando o bloco de git do chat.
 
 ## Método C — quando há WO
-- **O Claude Code** entra por WO (ordem de trabalho, `meta/workorders/AAMMDD-woNNNN-desc.md`) quando há pelo menos um motivo: mudança em `src/`, `validate.js` ou `build.js`; git arriscado; lote grande; ou `.claude/`. O motivo vai na 1ª linha da WO. Ela lista cada arquivo com o `sha1sum`; o Code confere, valida, publica e relata, sem reescrever. Entregue junto a linha `/apply-wo <arquivo>`, num bloco só dela.
+- **O Claude Code** entra por WO (ordem de trabalho, `meta/workorders/AAMMDD-woNNNN-desc.md`) quando há pelo menos um motivo: mudança em `src/`, `validate.js` ou `build.js`; git arriscado; lote grande; ou `.claude/`, quando a ponte do chat recusa gravar lá. O motivo vai na 1ª linha da WO. Ela lista cada arquivo com o `sha1sum`; o Code confere, valida, publica e relata, sem reescrever. Entregue junto a linha `/apply-wo <arquivo>`, num bloco só dela.
 - Um erro que chegue ao commit, ou duas WOs seguidas paradas por conteúdo, suspende esse método até o dono decidir.
 
 ## Validar e versionar

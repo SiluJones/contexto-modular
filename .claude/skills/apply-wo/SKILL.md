@@ -30,8 +30,8 @@ Regras de aplicação:
   PULE o item e diga no relatório — não duplique.
 - Não toque em nada fora das edições nomeadas na WO.
 - WO só de doc (`meta/`) NÃO precisa de build. WO que toca `src/` (template ou nicho) precisa de
-  `node build.js` e depois `node validate.js index.html` — regra de ouro **19/19 nichos, 0 erros**
-  (o total de checagens sobe a cada check novo; o que não muda é 19/19 e 0 erros).
+  `node build.js` e depois `node validate.js index.html` — regra de ouro **20/20 nichos, 0 erros**
+  (o total de checagens sobe a cada check novo; o que não muda é 20/20 e 0 erros).
 - Nunca edite o `index.html` direto: ele é **gerado**. Edite `src/` e rode o build.
 - Ao terminar, rode `git diff` e confira que bate com a forma esperada (aditivo + as substituições
   previstas; sem remoção acidental) ANTES de commitar.

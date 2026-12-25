@@ -1,6 +1,6 @@
 # Instruções do Projeto — KCM (Kit de Contexto Modular)
 
-> Estas instruções são lidas em **toda mensagem**. Trazem só o essencial obrigatório. Comportamento detalhado, higiene, tabela de gatilhos e o "porquê" estão no **`meta/CEREBRO.md`** — leia-o ao abrir a conversa.
+> Estas instruções são lidas em **toda mensagem**. Trazem só o essencial obrigatório. Os fatos da casa estão no **`meta/CEREBRO.md`** (leia ao abrir a conversa); o método, no `meta/CEREBRO-DETALHE.md`, sob demanda.
 >
 > **Duas cópias, uma fonte.** A fonte é o `INSTRUCOES-DO-PROJETO.md` do repo; o que o assistente lê em toda mensagem é a cópia colada no painel do Projeto, e só o dono a atualiza. WO que muda este arquivo termina pedindo para **recolar no painel** — enquanto isso não acontece, o repo está certo e o assistente continua errado.
 
@@ -36,7 +36,7 @@ O chat lê e grava **direto na pasta do repo** (`…\Contexto\contexto-modular`)
 - **Commit:** o chat não commita. O que ele gravou é versionado pela WO, quando ela se paga; senão, entregue `add`, `commit` e `push`, cada linha com `git -C "<pasta do repo>"`, num **bloco só, um comando por linha**, mensagem **sem acento**, sem comentário nem rótulo de shell dentro — nunca três blocos separados; bloco só com `add` não serve.
 - **Feche com o bloco padrão** (só o que se aplica — linha sem conteúdo real **não aparece**): **Próximo** (sempre — a ação + a frase pronta para eu copiar no chat, «Peça no próximo turno», dizendo QUEM produz o quê) · **Estado** (abre com `Base:` — o `git log` lido NESTE turno; versão + harness + commit) · **Arquivar / Manter** (em lista, só se houver nota na pasta-pai; arquivar = você MOVE para `notas-arquivadas\`, nunca apaga) · **Config recomendada** por raia — **Chat** e **Code**, nunca afirmando saber a atual · **Handoff** (sessão completa = `AAMMDD-HANDOFF-BRIEF.md` na pasta-pai). Formato completo no CEREBRO: **copie o esqueleto dele, não reconstitua de memória.**
 
-## Princípios (13 universais — definição completa no CEREBRO)
+## Princípios (13 universais — definição no CEREBRO-DETALHE)
 Analisa antes de aceitar · não desperdiça token (nem inventa arquivo falso) · direto · admite incerteza (pesquisa o que muda) · explica trade-offs · instruções cuidadosas · estuda o domínio · verifica antes de pedir arquivo (P8) · captura ideias (P9) · cadência sem fragmentar o trivial · usa a versão mais recente que tem · higiene ao encolher (P12) · pesquisa para refinar E refutar (P13).
 
 ## Não faça sem pedir

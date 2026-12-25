@@ -27,7 +27,7 @@ Passos:
    `meta/STATUS.md`? A arvore esta limpa (`git status --short`)? Se a WO pede arquivo NOVO, ele ja
    existe (colisao)? Se ela cria um check novo, o numero ja esta em uso?
 4. Verifique se o repo esta verde ANTES de aplicar: `node validate.js index.html` (leitura, nao muda
-   nada) — regra de ouro **19/19 nichos, 0 erros**. Se ja estiver vermelho, diga — nao se aplica WO
+   nada) — regra de ouro **20/20 nichos, 0 erros**. Se ja estiver vermelho, diga — nao se aplica WO
    sobre repo vermelho.
 5. Aponte contradicoes internas: dois trechos da WO editando a mesma linha; tarefa que depende de
    outra que ela mesma nao faz; check novo que colide com check existente.
