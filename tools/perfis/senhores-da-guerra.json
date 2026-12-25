@@ -3,9 +3,9 @@
   "pasta": "C:/Users/alexk/Historiador/Senhores Da Guerra",
   "nicho": "custom",
   "code": true,
-  "fundido": "1.74.0",
+  "fundido": "1.173.1",
   "enviado": "1.173.1",
-  "nota": "o carimbo do CEREBRO no HEAD diz v1.74.0 (lido em 01/12): sem base de comparação, merge completo",
+  "nota": "merge completo da v1.173.1 em `ffe28e0` (carta 07, 25/12)",
   "perfil": {
     "topbar": {
       "langSel": "pt",

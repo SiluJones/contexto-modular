@@ -579,22 +579,28 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
-## i-N133 — O passo manual do dono vem com o comando que o deixa na porta — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`)
+## i-N133 — Entrega ao dono: chat primeiro, comando por último — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`)
 
-**2026-12-25 (KCM 37), pedido do dono:** «colar o INSTRUCOES no painel» devia vir com um comando que abre ou copia o arquivo, como já se faz com o git, sem procurar pasta. Três práticas que já nasceram nos projetos `[relatado pelo dono]`:
+**2026-12-25 (KCM 37), pedido do dono:** «colar o INSTRUCOES no painel» devia vir com um comando, como já se faz com o git. **A primeira versão errou por excesso:** a circular para 40 projetos mandou dar comando para tudo, e o dono corrigiu quatro pontos no mesmo dia, em quatro projetos:
 
-| Caso | O que o assistente entrega | Onde já existe |
+| Caso | Como fica | Quem trouxe a correção |
 |---|---|---|
-| Colar um arquivo em outro lugar (painel, formulário) | o comando que copia o conteúdo e o que abre a página de destino | falta em quase todos |
-| Abrir arquivo ou pasta | `notepad "<caminho>"`, `explorer "<caminho>"` | alguns projetos |
-| Testar uma cena ou tela que exige passos na interface | um comando que abre direto no ponto do teste | Hey Mother |
-| Ler um rascunho ainda não aprovado | o texto no chat, inteiro; só depois do ok ele vai para o arquivo e o registro | My mother is the final boss of a game |
+| Imagem e GIF | direto no chat, sem comando | plataforma, carta 09 |
+| Página HTML (visor, prancha) | direto no chat, sem comando | efeitos, carta 08 |
+| Rascunho de texto | arquivo `.md` enviado no chat; não colado na resposta | My mother, circular |
+| Carta entre projetos | gravada na pasta-pai do destino; o dono não leva nem cola | metroidvania, carta 01 |
+| Colar as Instruções no painel | comando que copia o texto; testado pelo dono | a origem da ideia |
+| Testar uma cena no Godot | comando que abre a cena; testado pelo dono com o Farmeryan | Hey Mother |
 
-**Na casa:** já vale, no CEREBRO. O comando que copia foi testado pelo dono em 25/12, com os acentos certos. **Nos projetos ativos (25/12, a pedido do dono):** circular `261225-kcm-circular-comando-no-passo-manual.md` na pasta-pai de 40, com os caminhos de cada um; os de escrita levam o rascunho no chat, e os de Godot, o comando da cena. **Prova a favor:** o Hey Mother tinha essa lição só no log de 18/12, o erro voltou, e virou regra no CEREBRO deles em 25/12. **No kit, a decidir:** o CEREBRO gerado ganha a regra em uma linha; o nicho de jogo, o comando de teste por cena; os de escrita, o rascunho no chat. O gerador não sabe o caminho da pasta: quem o preenche é o assistente, no canal pasta. **Cuidado:** executável entre aspas roda no CMD e não no PowerShell, que pede `&`; para isso, um `.bat` no projeto, chamado por `cmd /c "<caminho>"`, ou a forma `powershell -NoProfile -Command "& '<programa>' <argumentos>"`, que serve nos dois (não testada com o Godot).
+**A regra (a do CEREBRO da casa):** o que ele vai ver vai no chat; o que o assistente consegue gravar, ele grava; comando só para o que depende da mão do dono. **Circular corrigida** (`261225-kcm-circular-entrega-no-chat-corrige-a-anterior.md`) na pasta-pai de 28 projetos; 15 ateliês de pixel já tinham as quatro emendas e não receberam de novo.
+
+**No kit, a decidir:** a regra no CEREBRO gerado; no GUIA, «Correspondência entre projetos», quem põe a carta lá; o comando da cena no nicho de jogo; o rascunho como arquivo nos de escrita. O gerador não sabe o caminho da pasta: quem o preenche é o assistente. **Lição do Anima para o Godot:** depois de criar uma `class_name`, o `--import` vem antes de abrir o jogo pelo terminal.
+
+**A lição para nós:** a circular saiu para 40 sem ler antes como cada um já entregava. O que se quer é somar o que falta, não trocar o que funciona.
 
 ## i-N132 — O gerador não avisa quando o sistema operacional fica em branco — ABERTA, gatilho: a próxima WO de kit
 
-**2026-12-24 (KCM 37)** `[relatado pela Incubadora Otome Mobs, carta 02]`. Um projeto novo, o Tobashita, saiu do gerador sem a linha do sistema nas Instruções e sem a seção «Ambiente» no CEREBRO, porque o campo estava vazio, e nada avisou. Proposta dela: avisar na tela ao gerar com esse campo em branco. **Da mesma carta, uma correção:** a nota `260823-1304.txt`, que a nossa carta 01 dizia «nunca absorvida», tinha sido, em 23/08, numa entrega por download que não chegou ao repositório; é o segundo download perdido daquele projeto, mais um caso a favor do canal pasta.
+**2026-12-24 (KCM 37)** `[relatado pela Incubadora Otome Mobs, carta 02]`. Um projeto novo, o Tobashita, saiu do gerador sem a linha do sistema nas Instruções e sem a seção «Ambiente» no CEREBRO, porque o campo estava vazio, e nada avisou. Proposta dela: avisar na tela ao gerar com esse campo em branco. **Da mesma carta, uma correção:** a nota `260823-1304.txt`, que a nossa carta 01 dizia «nunca absorvida», tinha sido, em 23/08, numa entrega por download que não chegou ao repositório; é o segundo download perdido daquele projeto, mais um caso a favor do canal pasta. **Da carta 07 do Senhores da Guerra (25/12), mais três do gerador:** convenção que cita a seção «A obra» quando ela não veio, porque o bloco saiu vazio; o LOG-TEMPLATE do custom só com o molde de Narrativa; e falta a opção «Windows (CMD e PowerShell)» no terminal.
 
 ## i-N131 — O KCM ainda se paga? O projeto que nasceu sem ele, e a pesquisa do método de hoje — ABERTA, gatilho: 07/01/2027, o fim da prova do CEREBRO curto (`D-221`)
 

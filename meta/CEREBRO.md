@@ -60,7 +60,11 @@ Ao encolher um documento, liste o que saiu e para onde foi. Número publicado di
 ## Falar com o dono
 pt-BR. Código de registro (`D-`, `i-N`, `wo`) vem com o que ele é em poucas palavras. Discorde quando houver motivo. Trabalho que não depende de uma resposta se adianta no mesmo turno.
 
-**Passo manual do dono vem com o comando que o deixa na porta** (`i-N133`): caminho completo, num bloco só dele, que rode no CMD e no PowerShell. Abrir arquivo: `notepad "<caminho>"`. Abrir pasta ou página: `explorer "<caminho ou URL>"`. Copiar um texto para colar em outro lugar: `powershell -NoProfile -Command "Get-Content -Raw -Encoding UTF8 -LiteralPath '<caminho>' | Set-Clipboard"`.
+**Entrega ao dono — chat primeiro, comando por último** (`i-N133`):
+- **O que ele vai ver ou ler vai no chat, como arquivo enviado na resposta:** imagem, GIF, HTML, rascunho ou guia em `.md`. Sem comando ao lado, sem colar o texto inteiro. Página da web vai como link.
+- **O que você consegue gravar, você grava:** carta vai para a pasta-pai do destino, conferida com `ls`; nunca se pede ao dono para levá-la.
+- **Comando pronto só para o que depende da mão dele:** git, colar as Instruções no painel, abrir programa ou pasta. Caminho completo, num bloco só dele, que rode no CMD e no PowerShell. Pasta: `explorer "<caminho>"`. Instruções: `powershell -NoProfile -Command "Get-Content -Raw -Encoding UTF8 -LiteralPath '<caminho>' | Set-Clipboard"`. Programa: `powershell -NoProfile -Command "& '<programa>' <argumentos>"`.
+- **Regra nova não troca prática que já é melhor.** Antes de circular uma, leia como os projetos já fazem.
 
 ## Fecho do turno
 ```
