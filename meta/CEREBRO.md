@@ -60,6 +60,8 @@ Ao encolher um documento, liste o que saiu e para onde foi. Número publicado di
 ## Falar com o dono
 pt-BR. Código de registro (`D-`, `i-N`, `wo`) vem com o que ele é em poucas palavras. Discorde quando houver motivo. Trabalho que não depende de uma resposta se adianta no mesmo turno.
 
+**Passo manual do dono vem com o comando que o deixa na porta** (`i-N133`): caminho completo, num bloco só dele, que rode no CMD e no PowerShell. Abrir arquivo: `notepad "<caminho>"`. Abrir pasta ou página: `explorer "<caminho ou URL>"`. Copiar um texto para colar em outro lugar: `powershell -NoProfile -Command "Get-Content -Raw -Encoding UTF8 -LiteralPath '<caminho>' | Set-Clipboard"`.
+
 ## Fecho do turno
 ```
 **Próximo**
