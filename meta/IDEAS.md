@@ -579,6 +579,15 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
+## i-N136 — Cada conversa apaga a própria sobra na VM — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`), ou menos de 1 GB livre
+
+**2026-12-26 (KCM 38), pergunta do dono:** vai ser preciso limpar a VM de novo? Os projetos podem limpar sozinhos? Medido 4 dias depois de recriada: em `/`, 1,7 GB livres de 9,5; em `/sessions`, 6,7 GB livres de 9,8, com perto de 208 pastas de conversa `[medido]`. No ritmo atual, `/sessions` enche em cerca de 10 dias `[estimado]`.
+
+- **O que cada conversa pode fazer:** apagar, pelo nome, a pasta que ela criou no `/tmp` ou no `$HOME`. O `criaturas-lateral` já faz.
+- **O que não pode:** apagar a pasta de outra conversa em `/sessions`. Essa parte continua do dono, pelo menu Ajuda > Solução de problemas > «Liberar espaço em disco do Cowork…».
+- **O que rende mais:** fazer a conta pesada no contêiner do chat, que não gasta esse disco.
+- Sugerido em 26/12 nas cartas às duas `criaturas` e aos dois `personagem`. Não é regra do kit.
+
 ## i-N135 — Os ateliês de pixel art: variedade, projetos novos, resolução e custo — EM CURSO, gatilho: o que o `itens` e o `maquinas` fizerem com as cartas; a parte do kit, 07/01/2027 (`D-221`)
 
 **2026-12-26 (KCM 38), pedido do dono:** ler cada projeto de pixel art para refinar o nicho; dizer se seguem a premissa modular; se vale abrir herói top-down, Anima e mechas; se algum pede resolução maior; e incluir animação e efeito. Estudo em `meta/analises/261226-ANALISE-atelies-de-pixel-art.md`.
@@ -590,6 +599,8 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **O dono disse sim aos três pontos (26/12):** carta 09 ao `itens`, com protótipo medido; carta 04 ao `maquinas`, com o CEREBRO curto pronto (7,4 mil caracteres, não testado); briefing de mechas na pasta-pai, com a prova em 96 px.
 - **Três projetos gerados (26/12, tarde):** `mechas`, `armas` e `heroi-topo`, em `Artista\`, na v1.174.0 e com o CEREBRO curto, cada um com o seu briefing. A espera pelo `heroi-lateral` caiu: ele separou o herói em 10 camadas e tirou dele um segundo herói no mesmo dia (DEC-171 a DEC-173 de lá). A espera pelo `itens` também: numa cópia do motor dele, em 64 px, 12 peças deram 120 cabeças de machado, todas com silhueta diferente `[medido]`.
 - **Para o kit:** projeto que nasce com o CEREBRO curto recebe update de outro jeito: o pacote se compara com o `CEREBRO-DETALHE.md`. A decidir em 07/01/2027.
+- **Cartas às `criaturas` e aos `personagem` (26/12, 13h):** pausa em animação nova, sorteio de cor e de peça, cabelos e roupas. O `criaturas-lateral` já tinha feito quatro variantes de cor (DEC-093 de lá).
+- **Ideias do dono, 26/12, com a proposta do assistente, sem resposta:** (1) **veículos grandes** (nave, avião, navio, carro, trem, dirigível, tanque, moto voadora): um projeto só, por famílias, depois que a fase 2 do `mechas` convencer; o `maquinas` fica com a escala de mapa. (2) **Exotraje e robô compacto** no `mechas`; **armadura e traje de voo do tamanho da pessoa** no `heroi-topo`. (3) **Robô não pilotado:** sem projeto próprio; com forma de gente no `personagem-topo`, com forma de bicho ou drone no `criaturas-topo`. (4) **Móveis e props:** sem projeto próprio e sem resolução maior; o interior de casa cabe como bioma do `cenario-topo` (i-034 de lá), na régua do tile de 32.
 - **Lição para o nicho:** contar combinações não mede variedade; medir quantas se distinguem, e olhar a imagem.
 - **No kit, a decidir:** o nicho Pixel Art não fala de sistema de peças (lugar, receita, variedade, catálogo por família).
 
