@@ -588,6 +588,8 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **Projetos novos:** mechas em 96 primeiro; herói top-down de 48 a 56 px em segundo; Anima ainda não (protótipo cinza).
 - **Custo:** de 74% a 97% do CEREBRO de cada ateliê é texto comum do kit `[medido por linha igual]`. Proposto: piloto do curto no `maquinas`.
 - **O dono disse sim aos três pontos (26/12):** carta 09 ao `itens`, com protótipo medido; carta 04 ao `maquinas`, com o CEREBRO curto pronto (7,4 mil caracteres, não testado); briefing de mechas na pasta-pai, com a prova em 96 px.
+- **Três projetos gerados (26/12, tarde):** `mechas`, `armas` e `heroi-topo`, em `Artista\`, na v1.174.0 e com o CEREBRO curto, cada um com o seu briefing. A espera pelo `heroi-lateral` caiu: ele separou o herói em 10 camadas e tirou dele um segundo herói no mesmo dia (DEC-171 a DEC-173 de lá). A espera pelo `itens` também: numa cópia do motor dele, em 64 px, 12 peças deram 120 cabeças de machado, todas com silhueta diferente `[medido]`.
+- **Para o kit:** projeto que nasce com o CEREBRO curto recebe update de outro jeito: o pacote se compara com o `CEREBRO-DETALHE.md`. A decidir em 07/01/2027.
 - **Lição para o nicho:** contar combinações não mede variedade; medir quantas se distinguem, e olhar a imagem.
 - **No kit, a decidir:** o nicho Pixel Art não fala de sistema de peças (lugar, receita, variedade, catálogo por família).
 

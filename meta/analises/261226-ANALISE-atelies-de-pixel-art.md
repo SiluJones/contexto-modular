@@ -8,6 +8,8 @@
 
 - **Achado 1, medido no motor do `itens`:** a lista dentro do nome leva a haste de 28 para 513 formas válidas, sem arte nova. **Mas aos olhos o ganho é moderado:** em 28 sorteios, as cabeças diferentes vão de 18,1 para 20,3. Quem resolve a queixa do dono é dividir a cabeça (Achado 2). Três das 22 cabeças ficam parecidas demais com outro nome.
 - **Achado 4, medido no motor do `maquinas`:** a célula de 96 roda sem mudança, com nove lugares: 384 mechas com 17 peças. As cores couberam (17 de 20), ao contrário do que o Achado 4 supunha. O que falta é o tiro com duas armas e o tempo (19 s por máquina, contra 3 s).
+- **Armas em 64, medido no motor do `itens`:** sem mudança no motor, 12 peças dão 120 cabeças, todas com silhueta diferente. Não foi preciso esperar os Achados 1 e 2.
+- **Herói top-down:** a condição (o `heroi-lateral` separar as camadas) foi cumprida no mesmo dia. Os três projetos foram gerados; a recomendação de **abrir um por vez** continua.
 - **A condição para abrir o de mechas** (a Q3 do `maquinas`) foi cumprida no mesmo dia (DEC-058 deles).
 
 ## Problema

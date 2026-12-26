@@ -1,0 +1,31 @@
+{
+  "projeto": "mechas",
+  "pasta": "C:/Users/alexk/Artista/Mechas",
+  "nicho": "pixel",
+  "code": true,
+  "fundido": "1.174.0",
+  "enviado": "1.174.0",
+  "nota": "gerado pelo KCM em 26/12 (i-N135), pelo caminho do botão ↓; NASCEU COM O CEREBRO CURTO: o do kit está em meta/CEREBRO-DETALHE.md, e um pacote de update compara com ele, não com o CEREBRO.md; no GitHub, pixel-mechas",
+  "perfil": {
+    "topbar": {
+      "project": "mechas",
+      "resSel": "Variável (por família/porte)",
+      "engineSel": "Aseprite",
+      "phase": "Arranque / pesquisa"
+    },
+    "builder": {
+      "era": "modern",
+      "usage": "game",
+      "techniques": [
+        "dither",
+        "aa",
+        "limitpal",
+        "rota"
+      ],
+      "outline": "selout",
+      "drawer": "assistant",
+      "scene": "no"
+    },
+    "os": "win-both"
+  }
+}
