@@ -579,6 +579,18 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
+## i-N134 — Teste longo prende o turno — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`)
+
+**2026-12-25 (KCM 37), pedido do dono:** «alguns projetos estão demorando demais». **Medido:** as seis capturas são de um projeto só, o pixel-personagem-topo, num turno de mais de 3 horas. A causa é o teste de todas as combinações de peças: 26.880 conjuntos em 396 quadros, de 21 a 33 minutos por corpo, quatro corpos, repetido depois de conserto e esperado dentro do turno.
+
+**O conserto proposto** (carta 09 a ele): a cada mudança, só os 38 conjuntos em que toda dupla de peças aparece junta; o completo, uma vez, no fecho, por comando para o dono. Medido numa cópia: 2 min 2 s no corpo atual; com um defeito real devolvido ao código, os pares o acharam em 11 s. **O limite:** defeito que pede três peças juntas pode escapar.
+
+**O que não é a causa:** `git status` pela ponte custa de 1 a 16 s por vez (cerca de 5 ms por arquivo); os CEREBROs dos ateliês têm de 84 a 107 mil caracteres, caro em uso, não em horas. A VM ligada à pasta é uma só para todas as conversas (4 processadores, 3 GB): conversas pesadas ao mesmo tempo se atrasam.
+
+**Quem já resolveu:** o pixel-itens tem suíte rápida por família e cheia em paralelo (uns 20 min → 11,5 min).
+
+**No kit, a decidir:** «teste que passa de 5 minutos não roda dentro do turno; a cada mudança, o curto; o completo, no fecho».
+
 ## i-N133 — Entrega ao dono: chat primeiro, comando por último — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`)
 
 **2026-12-25 (KCM 37), pedido do dono:** «colar o INSTRUCOES no painel» devia vir com um comando, como já se faz com o git. **A primeira versão errou por excesso:** a circular para 40 projetos mandou dar comando para tudo, e o dono corrigiu quatro pontos no mesmo dia, em quatro projetos:
