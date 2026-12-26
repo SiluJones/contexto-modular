@@ -1,0 +1,31 @@
+{
+  "projeto": "veiculos",
+  "pasta": "C:/Users/alexk/Artista/Veiculos",
+  "nicho": "pixel",
+  "code": true,
+  "fundido": "1.174.0",
+  "enviado": "1.174.0",
+  "nota": "criado pelo KCM em 26/12 (i-N135) a partir dos 23 arquivos iniciais do mechas (mesma v1.174.0, mesmo perfil), com os nomes e quatro linhas do CEREBRO trocados; NASCEU COM O CEREBRO CURTO: o do kit está em meta/CEREBRO-DETALHE.md, e um pacote de update compara com ele, não com o CEREBRO.md; no GitHub, pixel-veiculos",
+  "perfil": {
+    "topbar": {
+      "project": "veiculos",
+      "resSel": "Variável (por família/porte)",
+      "engineSel": "Aseprite",
+      "phase": "Arranque / pesquisa"
+    },
+    "builder": {
+      "era": "modern",
+      "usage": "game",
+      "techniques": [
+        "dither",
+        "aa",
+        "limitpal",
+        "rota"
+      ],
+      "outline": "selout",
+      "drawer": "assistant",
+      "scene": "no"
+    },
+    "os": "win-both"
+  }
+}
