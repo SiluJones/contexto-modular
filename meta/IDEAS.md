@@ -585,11 +585,19 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 
 **O conserto proposto** (carta 09 a ele): a cada mudança, só os 38 conjuntos em que toda dupla de peças aparece junta; o completo, uma vez, no fecho, por comando para o dono. Medido numa cópia: 2 min 2 s no corpo atual; com um defeito real devolvido ao código, os pares o acharam em 11 s. **O limite:** defeito que pede três peças juntas pode escapar.
 
-**O que não é a causa:** `git status` pela ponte custa de 1 a 16 s por vez (cerca de 5 ms por arquivo); os CEREBROs dos ateliês têm de 84 a 107 mil caracteres, caro em uso, não em horas. A VM ligada à pasta é uma só para todas as conversas (4 processadores, 3 GB): conversas pesadas ao mesmo tempo se atrasam.
+**Correção de 26/12:** a primeira leitura estava curta. O dono apontou o pixel-interface, e a medição em todos achou uma causa comum, que o texto de ontem tratava como secundária:
+
+- **Todas as conversas dividem uma VM só,** no notebook do dono (4 processadores, 3 GB), e ele escreve para uns 16 ateliês em poucos minutos: os commits de 26/12 caem quase todos entre 02:45 e 02:55. `[medido no git e na VM]`
+- **A VM é lenta para conta:** o mesmo cálculo leva 0,72 s nela e 0,34 s no contêiner do chat; com quatro processos, 2,3 s contra 0,7 s. `[medido]`
+- **A pasta conectada é lenta para arquivo:** 13 ms por arquivo lido, contra 0,1 ms no disco da VM. O `git status` inteiro do itens levou de 30 a 70 s, e o da plataforma, de 17 a 38 s; só em `meta/` e `logs/`, 0,7 s. `[medido, com a VM carregada]`
+- **Testes que cresceram sem ninguém medir:** no interface, `test_motor` 3 min 41 s e `test_web` perto de 6 min. Um teste em 69 ocupava mais da metade do primeiro. Com uma função reescrita (igual em 6.000 máscaras) e os testes em paralelo: 1 min 13 s. No itens, a suíte cheia levou de 16 a 26 min em cinco levas do dia 25.
+- **Não é a causa:** o tamanho dos CEREBROs (84 a 107 mil caracteres), caro em uso, não em horas.
+
+**Entregue em 26/12:** carta 08 ao interface, com o código medido, e circular aos 17 ateliês (`261226-kcm-circular-por-que-demora-e-o-que-fazer.md`). **Ao dono:** escrever para 4 ou 5 projetos por vez `[proposto; o ganho não foi medido]`.
 
 **Quem já resolveu:** o pixel-itens tem suíte rápida por família e cheia em paralelo (uns 20 min → 11,5 min).
 
-**No kit, a decidir:** «teste que passa de 5 minutos não roda dentro do turno; a cada mudança, o curto; o completo, no fecho».
+**No kit, a decidir:** «teste que passa de 5 minutos não roda dentro do turno; a cada mudança, o curto; o completo, no fecho»; trabalho pesado no contêiner do chat, não na VM; o `git status` do turno só em `meta/` e `logs/`, e o completo na abertura e antes do commit; medir qual parte do teste pesa antes de aceitar que ele é lento.
 
 ## i-N133 — Entrega ao dono: chat primeiro, comando por último — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`)
 
