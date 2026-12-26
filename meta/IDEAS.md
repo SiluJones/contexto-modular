@@ -586,6 +586,7 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **Confirmado no disco:** 18 criaturas prontas no `criaturas-topo` e 3 lugares de módulo; nenhum plano de variação por família.
 - **Prova** no motor do `criaturas-topo`, numa cópia: 13 verbos e 9 lobos, em 63 quadros cada, sem desenho novo por quadro; 0 pixels fora da célula, no teto de 24 cores `[medido]`. Fracos: a asa de lado, o chifre de frente, o espinho de costas. Não testado no `criaturas-lateral`.
 - **Cartas 09** às duas, com a prova ao lado: estudo, plano por família, prancha do lobo, e só depois o sorteio.
+- **26/12, 14h53:** o `criaturas-topo` leu e registrou (i-028 a i-030 de lá); a frente que o dono escolheu antes, o slime gigante que se parte (i-024 de lá), vem primeiro. O `criaturas-lateral` ainda não leu; está no ataque do caranguejo.
 - **Serve a outros:** «verbos com plano» é candidato à parte do nicho Pixel Art que fala de sistema de peças (`i-N135`), depois de 07/01/2027.
 
 ## i-N137 — O estilo dos moradores: seguir a lógica de Mistria, Stardew e Chef RPG — ADIADA pelo dono em 26/12, gatilho: ele querer um jogo nesse traço, ou os moradores do `personagem-topo` prontos
@@ -619,6 +620,7 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **Para o kit:** projeto que nasce com o CEREBRO curto recebe update de outro jeito: o pacote se compara com o `CEREBRO-DETALHE.md`. A decidir em 07/01/2027.
 - **Cartas às `criaturas` e aos `personagem` (26/12, 13h):** pausa em animação nova, sorteio de cor e de peça, cabelos e roupas. O `criaturas-lateral` já tinha feito quatro variantes de cor (DEC-093 de lá).
 - **Ideias do dono, 26/12, com a proposta do assistente, sem resposta:** (1) **veículos grandes** (nave, avião, navio, carro, trem, dirigível, tanque, moto voadora): um projeto só, por famílias, depois que a fase 2 do `mechas` convencer; o `maquinas` fica com a escala de mapa. (2) **Exotraje e robô compacto** no `mechas`; **armadura e traje de voo do tamanho da pessoa** no `heroi-topo`. (3) **Robô não pilotado:** sem projeto próprio; com forma de gente no `personagem-topo`, com forma de bicho ou drone no `criaturas-topo`. (4) **Móveis e props:** sem projeto próprio e sem resolução maior; o interior de casa cabe como bioma do `cenario-topo` (i-034 de lá), na régua do tile de 32.
+- **26/12, 14h53 (KCM 39), o dono pediu a lista e a recomendação.** Ordem proposta: (1) julgar o `militar-01` do `mechas`; (2) o compacto, como quarta linhagem, depois da fase 3 de lá; (3) os veículos grandes, projeto próprio, depois que o mecha convencer, com a **nave** na primeira família (o `maquinas` já tem a de escolta, em 64); (4) o interior de casa, no `cenario-topo`; (5) traje no `heroi-topo`, depois da peça folgada; robôs, depois da variação nas `criaturas`. Sem resposta ainda.
 - **Lição para o nicho:** contar combinações não mede variedade; medir quantas se distinguem, e olhar a imagem.
 - **No kit, a decidir:** o nicho Pixel Art não fala de sistema de peças (lugar, receita, variedade, catálogo por família).
 
