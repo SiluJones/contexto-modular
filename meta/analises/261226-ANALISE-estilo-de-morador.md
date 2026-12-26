@@ -1,8 +1,15 @@
 # ANÁLISE — O estilo dos moradores: o que copiar é a lógica, não o desenho
 
-> **Status:** Em discussão
+> **Status:** Decidida (o dono, 26/12, 14h08): nada muda agora; o estilo vira escolha futura
 > **Data:** 261226 · **Base:** v1.174.0, `d8fa0f2` · **Origem:** pedido do dono, KCM 39 (`i-N137`)
 > **Vira:** carta ao `personagem-topo` e ao `heroi-topo`, ou um projeto novo
+
+## A decisão (26/12)
+
+O dono: não impor nem alterar o que os ateliês já decidiram; seguir com o que há. **No futuro,** poder escolher o estilo do desenho, como uma família dentro do `personagem-topo`, por exemplo. Com isso:
+- **Os passos 1 e 3 da recomendação caem:** os seis cabelos seguem no corpo de hoje, e o `heroi-topo` fica com 4 cabeças.
+- **O passo 4 é o que fica** (um estilo é um conjunto de dados), com a prova do corpo de 2 cabeças para quando a ideia for aberta. O projeto próprio, `moradores`, continua sendo a saída se o motor não aceitar.
+- Cartas: `personagem-topo` 12 e `heroi-topo` 02.
 
 ## Problema
 

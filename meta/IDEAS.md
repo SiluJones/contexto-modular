@@ -579,14 +579,23 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
-## i-N137 — O estilo dos moradores: seguir a lógica de Mistria, Stardew e Chef RPG — ABERTA, gatilho: o dono responder aos dois pontos da análise
+## i-N138 — Variar uma criatura dentro da família, com plano — EM CURSO, gatilho: o que as duas `criaturas` fizerem com a carta 09
+
+**2026-12-26 (KCM 39), pedido do dono:** que os ateliês de criaturas pesquisem e aprendam a variar uma mesma família: acrescentar, engrossar, pôr chifre (um, dois, vários), espinho, asa, outro olho, tirar, aumentar. «Queria que fosse bem pensado e planejado.»
+
+- **Confirmado no disco:** 18 criaturas prontas no `criaturas-topo` e 3 lugares de módulo; nenhum plano de variação por família.
+- **Prova** no motor do `criaturas-topo`, numa cópia: 13 verbos e 9 lobos, em 63 quadros cada, sem desenho novo por quadro; 0 pixels fora da célula, no teto de 24 cores `[medido]`. Fracos: a asa de lado, o chifre de frente, o espinho de costas. Não testado no `criaturas-lateral`.
+- **Cartas 09** às duas, com a prova ao lado: estudo, plano por família, prancha do lobo, e só depois o sorteio.
+- **Serve a outros:** «verbos com plano» é candidato à parte do nicho Pixel Art que fala de sistema de peças (`i-N135`), depois de 07/01/2027.
+
+## i-N137 — O estilo dos moradores: seguir a lógica de Mistria, Stardew e Chef RPG — ADIADA pelo dono em 26/12, gatilho: ele querer um jogo nesse traço, ou os moradores do `personagem-topo` prontos
 
 **2026-12-26 (KCM 39), pedido do dono:** criar um projeto, ou usar um dos que existem, para desenvolver arte na linha de raciocínio desses jogos (tamanho, partes do corpo, cor por personagem, o que distingue gênero, idade e raça), sem copiar personagem. Referências: três capturas na pasta-pai e a lista de 25 jogos em `Artista\261224-0012.txt`. Estudo em `meta/analises/261226-ANALISE-estilo-de-morador.md`; a prova, na pasta-pai (`261226-prova-estilo-de-morador.png` e `.py`).
 
 - **Achado:** a diferença não é a resolução. Nos nossos dois ateliês de gente vista de cima, o ombro é mais largo que a cabeça e o braço desce reto; nas referências, a cabeça manda (2,0 a 2,8 cabeças) `[medido na imagem]`.
 - **O que distingue:** gênero, por roupa e cabelo, depois tronco; idade, por proporção; origem, pela textura do cabelo com a rampa da pele, e não pela cor sozinha `[medido na prova, só de frente]`.
 - **Proposta:** não abrir projeto agora. Prova de um corpo de 2 cabeças no `personagem-topo`, antes dos seis cabelos; se o motor não aceitar, abre-se o `moradores`. No `heroi-topo`, comparar 4 cabeças com 2,8 antes de julgar o est-003.
-- **Nenhuma carta escrita:** o destino delas é a decisão.
+- **Decisão do dono (26/12, 14h08):** não alterar o que os ateliês decidiram; no futuro, o estilo do desenho como escolha, uma família dentro do `personagem-topo`, por exemplo. A proposta acima cai para agora. Cartas `personagem-topo` 12 e `heroi-topo` 02, só para registro.
 
 ## i-N136 — Cada conversa apaga a própria sobra na VM — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`), ou menos de 1 GB livre
 
