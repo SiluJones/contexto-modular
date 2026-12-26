@@ -1,8 +1,14 @@
 # ANÁLISE — Os ateliês de pixel art: variedade, projetos novos, resolução e custo
 
-> **Status:** Em discussão (espera o dono; nenhum ateliê foi alterado)
+> **Status:** Decidida nos três pontos (o dono, 26/12: «sim aos três pontos»); o resto da ordem recomendada segue proposto
 > **Data:** 261226 · **Base:** v1.174.0, `ad8aeb7` · **Origem:** pedido do dono, KCM 38 (`i-N135`)
 > **Vira:** cartas aos ateliês aprovados; a parte do nicho, uma WO depois de 07/01/2027
+
+## Depois da decisão (26/12): o que os protótipos corrigiram
+
+- **Achado 1, medido no motor do `itens`:** a lista dentro do nome leva a haste de 28 para 513 formas válidas, sem arte nova. **Mas aos olhos o ganho é moderado:** em 28 sorteios, as cabeças diferentes vão de 18,1 para 20,3. Quem resolve a queixa do dono é dividir a cabeça (Achado 2). Três das 22 cabeças ficam parecidas demais com outro nome.
+- **Achado 4, medido no motor do `maquinas`:** a célula de 96 roda sem mudança, com nove lugares: 384 mechas com 17 peças. As cores couberam (17 de 20), ao contrário do que o Achado 4 supunha. O que falta é o tiro com duas armas e o tempo (19 s por máquina, contra 3 s).
+- **A condição para abrir o de mechas** (a Q3 do `maquinas`) foi cumprida no mesmo dia (DEC-058 deles).
 
 ## Problema
 

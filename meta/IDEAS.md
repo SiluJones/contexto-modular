@@ -579,7 +579,7 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
-## i-N135 — Os ateliês de pixel art: variedade, projetos novos, resolução e custo — ABERTA, gatilho: o dono responder aos três pontos da análise; a parte do kit, 07/01/2027 (`D-221`)
+## i-N135 — Os ateliês de pixel art: variedade, projetos novos, resolução e custo — EM CURSO, gatilho: o que o `itens` e o `maquinas` fizerem com as cartas; a parte do kit, 07/01/2027 (`D-221`)
 
 **2026-12-26 (KCM 38), pedido do dono:** ler cada projeto de pixel art para refinar o nicho; dizer se seguem a premissa modular; se vale abrir herói top-down, Anima e mechas; se algum pede resolução maior; e incluir animação e efeito. Estudo em `meta/analises/261226-ANALISE-atelies-de-pixel-art.md`.
 
@@ -587,6 +587,8 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **Padrão da família:** soma animação e estado mais depressa do que peça.
 - **Projetos novos:** mechas em 96 primeiro; herói top-down de 48 a 56 px em segundo; Anima ainda não (protótipo cinza).
 - **Custo:** de 74% a 97% do CEREBRO de cada ateliê é texto comum do kit `[medido por linha igual]`. Proposto: piloto do curto no `maquinas`.
+- **O dono disse sim aos três pontos (26/12):** carta 09 ao `itens`, com protótipo medido; carta 04 ao `maquinas`, com o CEREBRO curto pronto (7,4 mil caracteres, não testado); briefing de mechas na pasta-pai, com a prova em 96 px.
+- **Lição para o nicho:** contar combinações não mede variedade; medir quantas se distinguem, e olhar a imagem.
 - **No kit, a decidir:** o nicho Pixel Art não fala de sistema de peças (lugar, receita, variedade, catálogo por família).
 
 ## i-N134 — Teste longo prende o turno — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`)
