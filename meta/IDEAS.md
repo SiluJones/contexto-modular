@@ -599,6 +599,7 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **O que distingue:** gênero, por roupa e cabelo, depois tronco; idade, por proporção; origem, pela textura do cabelo com a rampa da pele, e não pela cor sozinha `[medido na prova, só de frente]`.
 - **Proposta:** não abrir projeto agora. Prova de um corpo de 2 cabeças no `personagem-topo`, antes dos seis cabelos; se o motor não aceitar, abre-se o `moradores`. No `heroi-topo`, comparar 4 cabeças com 2,8 antes de julgar o est-003.
 - **Decisão do dono (26/12, 14h08):** não alterar o que os ateliês decidiram; no futuro, o estilo do desenho como escolha, uma família dentro do `personagem-topo`, por exemplo. A proposta acima cai para agora. Cartas `personagem-topo` 12 e `heroi-topo` 02, só para registro.
+- **28/12, o dono:** os estilos dos jogos de fazenda são só para esses dois; `itens` e `maquinas`, não vê serventia. **Para os ateliês de vista lateral, mais tarde:** estudar estilos de jogos de lado. Da lista dele, DAVE THE DIVER e Astral Ascent são de lado. Registrado na carta `personagem-lateral` 09; `heroi-lateral`, `criaturas-lateral`, `cenario-lateral` e `plataforma` só quando ele escolher os jogos.
 
 ## i-N136 — Cada conversa apaga a própria sobra na VM — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`), ou menos de 1 GB livre
 
@@ -648,6 +649,11 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 **Quem já resolveu:** o pixel-itens tem suíte rápida por família e cheia em paralelo (uns 20 min → 11,5 min).
 
 **A carta 10 do personagem-topo (26/12), adotada a proposta com três consertos:** (1) pares pegam erro de encaixe entre duas peças, mas não limite que **soma** (cor, memória, peso): ali entram também os piores casos; (2) comando que só rodou na nuvem se testa em `spawn` antes de ir ao Windows do dono; (3) teste longo soma aos poucos, em vez de guardar tudo na memória. Ficou em cerca de 2 minutos por corpo.
+
+**2026-12-28 (KCM 39), a demora voltou.** Quatro capturas de turno: `personagem-topo` 2 h 07, `personagem-lateral` 56 min, `itens` 39 min, `maquinas` 21 min. **A causa** `[lida nos logs e medida no motor do personagem-topo]`: cada ateliê prova tudo, a cada peça, antes de encerrar o turno. O teste «curto» do `personagem-topo` cresceu de 2 para 10 a 14 min por corpo; o `personagem-lateral` vestiu 919 mil quadros por uma saia; `itens` e `maquinas` fizeram o protótipo inteiro numa spec sem aprovação. **A regra de 26/12 falhou** porque tinha uma porta («em segundo plano, com o turno aberto»).
+- **O atalho `--com <peça>`,** no teste do `personagem-topo`: só os conjuntos que têm a peça nova. De 10 min 13 s para 2 a 5 min por corpo `[medido]`; achou os mesmos dois defeitos plantados que o curto inteiro.
+- **A regra nova,** nas cartas `personagem-topo` 13, `personagem-lateral` 09, `itens` 11 e `maquinas` 05: turno de até 20 minutos; mostrar antes de provar; conferir só o que mudou; a prova completa uma vez por frente; spec prova só o que decide; gravar no disco a cada parte.
+- **Conferir na próxima abertura** se os turnos encurtaram: circular lida não é regra cumprida.
 
 **No kit, a decidir:** «teste que passa de 5 minutos não roda dentro do turno; a cada mudança, o curto; o completo, no fecho»; trabalho pesado no contêiner do chat, não na VM; o `git status` do turno só em `meta/` e `logs/`, e o completo na abertura e antes do commit; medir qual parte do teste pesa antes de aceitar que ele é lento.
 
