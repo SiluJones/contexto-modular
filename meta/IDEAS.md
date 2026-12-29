@@ -579,6 +579,15 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
+## i-N140 — A peça nova tem de servir a vários resultados — ABERTA, gatilho: o «sim» do dono à regra em número na spec ES3 do `armas`
+
+**2026-12-29 (KCM 40), carta 04 do `armas`.** O dono, sobre todos os projetos: quer desenvolvimento abrangente, capaz e modular, «para a diversidade de variações e aproveitamento de processos» `[relatado pelo dono ao armas, DEC-016 de lá]`.
+
+- **O que o `armas` mediu:** a segunda leva da espada, dividida em pontas que se recombinam, caiu de 13 para 11 desenhos; o detalhe do zweihander, que servia a 1 lâmina, entra em 20.
+- **As três perguntas de lá:** em quantos resultados a peça entra; o detalhe único pode virar camada; quantas formas se distinguem, e não quantas combinações existem.
+- **Pedido:** distribuir a quem monta por peças. Ainda não distribuído: a regra em número (três ou mais) não tem o «sim» do dono.
+- **Para o kit, em 07/01:** cabe no item 3 da pauta, o nicho Pixel Art falar de sistema de peças.
+
 ## i-N139 — A bancada nos projetos novos, com um motor só — ABERTA, gatilho: o que `mechas`, `veiculos`, `heroi-topo` e `armas` fizerem com as cartas de 29/12
 
 **2026-12-29 (KCM 39), pergunta do dono:** os projetos novos planejam uma tela como a bancada do `itens`? **Só o `armas`** (análise do mesmo dia); nos outros três, nada `[medido no disco]`.
@@ -587,6 +596,7 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **Medido:** o Python do navegador é 1,4 vez mais lento que o comum. Uma nave leva 2,6 s com 16 direções; um mecha, de 7 a 9 s; a camponesa andando em quatro direções, 0,1 s.
 - **Proposta:** um motor só; o `mechas` começa, com a tela lendo os lugares do `familia.json`, e `veiculos` e `maquinas` copiam; no `heroi-topo`, junto do sorteador.
 - **Para o kit, em 07/01:** o nicho Pixel Art recomendar a bancada de um motor só.
+- **29/12, mais tarde (KCM 40), o dono adiou a do `armas`** (DEC-016 de lá), e a carta 03 de lá relata que, para ele, as bancadas de todos os projetos não são usadas a ponto de pagar o processo. Isso contraria a recomendação das quatro cartas, «agora». O caminho de um motor só continua valendo para quando vier. `veiculos` (i-014) e `heroi-topo` (i-013) registraram e esperam o dono; o `mechas` ainda não leu a 03 `[medido no disco, 18h02]`. **Falta o dono dizer** se o adiamento vale para os três. Se valer, o item do kit acima perde força.
 
 ## i-N138 — Variar uma criatura dentro da família, com plano — EM CURSO, gatilho: o que as duas `criaturas` fizerem com a carta 09
 
