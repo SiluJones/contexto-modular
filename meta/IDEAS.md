@@ -585,10 +585,10 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 
 - **O que o `armas` mediu:** a segunda leva da espada, dividida em pontas que se recombinam, caiu de 13 para 11 desenhos; o detalhe do zweihander, que servia a 1 lâmina, entra em 20.
 - **As três perguntas de lá:** em quantos resultados a peça entra; o detalhe único pode virar camada; quantas formas se distinguem, e não quantas combinações existem.
-- **Pedido:** distribuir a quem monta por peças. Ainda não distribuído: a regra em número (três ou mais) não tem o «sim» do dono.
+- **Pedido:** distribuir a quem monta por peças. **Distribuídas em 29/12, por ordem do dono, as três perguntas, como proposta,** a `mechas`, `veiculos` e `heroi-topo`, cada carta com o caso do ateliê. A regra em número (três ou mais) não foi: espera o «sim» dele no `armas`. Os outros ateliês que montam por peças ainda não receberam.
 - **Para o kit, em 07/01:** cabe no item 3 da pauta, o nicho Pixel Art falar de sistema de peças.
 
-## i-N139 — A bancada nos projetos novos, com um motor só — ABERTA, gatilho: o que `mechas`, `veiculos`, `heroi-topo` e `armas` fizerem com as cartas de 29/12
+## i-N139 — A bancada nos projetos novos, com um motor só — ADIADA pelo dono (2026-12-29) nos quatro ateliês novos, gatilho: ele pedir
 
 **2026-12-29 (KCM 39), pergunta do dono:** os projetos novos planejam uma tela como a bancada do `itens`? **Só o `armas`** (análise do mesmo dia); nos outros três, nada `[medido no disco]`.
 
@@ -597,6 +597,7 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **Proposta:** um motor só; o `mechas` começa, com a tela lendo os lugares do `familia.json`, e `veiculos` e `maquinas` copiam; no `heroi-topo`, junto do sorteador.
 - **Para o kit, em 07/01:** o nicho Pixel Art recomendar a bancada de um motor só.
 - **29/12, mais tarde (KCM 40), o dono adiou a do `armas`** (DEC-016 de lá), e a carta 03 de lá relata que, para ele, as bancadas de todos os projetos não são usadas a ponto de pagar o processo. Isso contraria a recomendação das quatro cartas, «agora». O caminho de um motor só continua valendo para quando vier. `veiculos` (i-014) e `heroi-topo` (i-013) registraram e esperam o dono; o `mechas` ainda não leu a 03 `[medido no disco, 18h02]`. **Falta o dono dizer** se o adiamento vale para os três. Se valer, o item do kit acima perde força.
+- **29/12, 18h15, o dono decidiu:** adiada também no `mechas`, no `veiculos` e no `heroi-topo`. O `mechas` tinha lido a 03 às 18h06 (i-009 de lá). Os três avisados: `mechas` 04, `veiculos` 02 e `heroi-topo` 05. **Para 07/01** `[proposto]`: o kit não recomenda fazer bancada; diz só que, se fizer, é com um motor só.
 
 ## i-N138 — Variar uma criatura dentro da família, com plano — EM CURSO, gatilho: o que as duas `criaturas` fizerem com a carta 09
 
