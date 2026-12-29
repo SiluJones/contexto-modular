@@ -1,6 +1,6 @@
 # ANÁLISE — Os métodos da casa e dos ateliês: o que se paga, o que falha, o que mudar
 
-> **Status:** Em discussão
+> **Status:** Em discussão nos pontos 2 e 3. O ponto 1, partir o STATUS, foi aprovado e feito em 29/12 (`D-222`)
 > **Data:** 261229 · **Base:** v1.174.0, `0a04e34` · **Origem:** pedido do dono, KCM 39 («avalie a estrutura e aperfeiçoamento das nossas técnicas, métodos e construção»)
 > **Vira:** a pauta de 07/01/2027 (`D-221`); até lá, nenhuma regra nova no kit
 

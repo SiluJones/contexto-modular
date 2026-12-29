@@ -579,13 +579,14 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
-## i-N140 — A peça nova tem de servir a vários resultados — ABERTA, gatilho: o «sim» do dono à regra em número na spec ES3 do `armas`
+## i-N140 — A peça nova tem de servir a vários resultados — ABERTA, gatilho: 07/01/2027, ou o dono falar em número para os outros projetos
 
 **2026-12-29 (KCM 40), carta 04 do `armas`.** O dono, sobre todos os projetos: quer desenvolvimento abrangente, capaz e modular, «para a diversidade de variações e aproveitamento de processos» `[relatado pelo dono ao armas, DEC-016 de lá]`.
 
 - **O que o `armas` mediu:** a segunda leva da espada, dividida em pontas que se recombinam, caiu de 13 para 11 desenhos; o detalhe do zweihander, que servia a 1 lâmina, entra em 20.
 - **As três perguntas de lá:** em quantos resultados a peça entra; o detalhe único pode virar camada; quantas formas se distinguem, e não quantas combinações existem.
 - **Pedido:** distribuir a quem monta por peças. **Distribuídas em 29/12, por ordem do dono, as três perguntas, como proposta,** a `mechas`, `veiculos` e `heroi-topo`, cada carta com o caso do ateliê. A regra em número (três ou mais) não foi: espera o «sim» dele no `armas`. Os outros ateliês que montam por peças ainda não receberam.
+- **29/12, carta 05 do `armas`: a regra tem o «sim» do dono, só para lá** (DEC-017 de lá): peça nova de forma entra em três combinações ou mais, salvo exceção escrita, com teste. Nas peças de verdade `[medido por eles]`: cada uma entra em 3 a 15 lâminas (os espinhos do zweihander em 15, e não nas 20 da sonda), e as lâminas que se distinguem a 15% foram de 23 para 39. As três cartas foram corrigidas antes de lidas.
 - **Para o kit, em 07/01:** cabe no item 3 da pauta, o nicho Pixel Art falar de sistema de peças.
 
 ## i-N139 — A bancada nos projetos novos, com um motor só — ADIADA pelo dono (2026-12-29) nos quatro ateliês novos, gatilho: ele pedir

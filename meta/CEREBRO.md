@@ -48,7 +48,8 @@ Um bloco só, um comando por linha. **Cada linha leva `git -C "C:/Users/alexk/Ar
 ## Documentos
 | Arquivo | Papel |
 |---|---|
-| `meta/STATUS.md` | estado atual; o item novo entra no fim |
+| `meta/STATUS.md` | estado atual, só o mês corrente; o item novo entra no fim |
+| `meta/STATUS-ARQUIVO.md` | o STATUS dos meses passados; só para consulta |
 | `meta/DECISIONS.md` | uma decisão `D-NNN` por entrada; só cresce |
 | `meta/IDEAS.md` | toda ideia que o dono mencionar; só cresce |
 | `meta/CHANGELOG.md` | uma entrada por versão, no topo |

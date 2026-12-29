@@ -2820,3 +2820,19 @@ Sete correções, cinco vindas de fora. **(1)** «Arquivar/Manter» ganha saída
 **A prova.** Erro que o texto antigo teria evitado se anota no STATUS, com a regra que faltou, e a regra volta ao curto. Em 07/01/2027: sem erro grave, segue para o kit, com análise própria; com erro que se repete, o dono decide se volta. Desfazer é um `git revert`.
 
 **Descartado:** cortar e apagar o texto longo; transformar cada seção em skill (`.claude/` é mais difícil de gravar, e o chat já lê arquivo por pedido); levar já ao kit.
+
+## D-222 — O STATUS da casa se parte: o mês corrente no vivo, o resto no arquivo
+
+**Data:** 2026-12-29 · **WO:** nenhuma (só doc) · **Origem:** a análise `meta/analises/261229-ANALISE-metodos-da-casa.md`, ponto 1, e o dono: «Aprovo partir o STATUS». **Status:** ativa.
+
+**Contexto.** O STATUS se dizia rolante e não rolava: 482 mil caracteres, com uma linha só de 28 mil `[medido]`. Ninguém o lia inteiro.
+
+**Decisão.** (1) O `meta/STATUS.md` fica com o cabeçalho, o alarme do método C, a versão e os itens de 01/12/2026 em diante: 46 mil caracteres no corte. (2) O que veio até 30/11 vai, sem reescrever e na mesma ordem, para `meta/STATUS-ARQUIVO.md`: 437 mil. (3) A linha da versão deixa de listar o que cada checagem guarda: isso está no `validate.js`, e a lista antiga está no arquivo. (4) Na virada do mês, os itens do anterior vão para o fim do arquivo, menos os da última conversa.
+
+**O que saiu → onde está.** Tudo → `meta/STATUS-ARQUIVO.md`: o cabeçalho antigo, as wo0131 a wo0220, as sessões de junho a outubro e as seções da v1.33.0 (próximos, fase, pendências, mount, validação, mapa do código, convenções). Do original, só mudaram no vivo as duas linhas que descreviam o arquivo e o tamanho da linha da versão. Nada foi apagado.
+
+**Prova.** Numa réplica do `HEAD`: o trecho antigo inteiro dentro do arquivo e o novo inteiro dentro do vivo; harness 20/20 · 152/152 antes e depois; e dois defeitos plantados acusados, a linha da versão apagada (`C54`) e o arquivo ausente (`C102`).
+
+**Limites.** O `C103`, que confere se análise e WO citadas existem, não lê o arquivo novo: incluí-lo pede mudar o `validate.js`, por WO. A virada do mês não tem checagem que a cobre.
+
+**Descartado:** apagar o antigo e confiar no git; resumir o antigo, que é reescrever história.

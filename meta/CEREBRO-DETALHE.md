@@ -7,7 +7,7 @@
 
 > Desde 2026-10-12 (`D-156`) o chat lê e grava **direto na pasta do repositório**, pelo app desktop. Toda menção a mount, `/mnt/project`, `_MANIFEST`, FlatDrop, upload e «nome de download» no resto deste arquivo é **canal de reserva**: vale só quando a conversa roda sem a pasta. Se a pasta não responder, diga qual canal você tem e siga a reserva — nunca trabalhe de memória. É a seção que o kit gera desde a wo0129, adaptada à casa.
 
-- **Ritual em dois tempos.** Ao abrir a conversa: este CEREBRO, os últimos itens do `meta/STATUS.md`, no fim do arquivo (ele passa de 460 mil caracteres; o resto, sob demanda), e o topo do CHANGELOG. Em todo turno: `git log -3 --oneline`, `git status --short` e a listagem da pasta-pai `Contexto\`. Commit novo que toque um desses arquivos manda relê-lo. O vigia é o `Base:` do fecho.
+- **Ritual em dois tempos.** Ao abrir a conversa: este CEREBRO, os últimos itens do `meta/STATUS.md`, no fim do arquivo (só o mês corrente; o que é anterior está no `meta/STATUS-ARQUIVO.md`, sob demanda), e o topo do CHANGELOG. Em todo turno: `git log -3 --oneline`, `git status --short` e a listagem da pasta-pai `Contexto\`. Commit novo que toque um desses arquivos manda relê-lo. O vigia é o `Base:` do fecho.
 - **Git pelo chat é só leitura, sempre com `GIT_OPTIONAL_LOCKS=0`.** Commit e push são do dono, pelo bloco do chat, ou do Code, quando há WO (`D-209`). Arquivo novo que o chat cria no repo fica fora do índice até um dos dois versioná-lo.
 - **Arquivo que o chat autora vai direto para o lugar definitivo**, em LF, relido do disco antes de sobrescrever. Nada de entregar para download o que tem lugar no repo.
 - **A WO confere o que o chat gravou:** o cabeçalho lista o `sha1sum` de cada arquivo gravado pelo chat que ela versiona, e a Edição 0 confere antes de tudo.
@@ -133,6 +133,7 @@ Os arquivos do projeto vivem em `meta/` (mais `README.md` e `PLANNING.md` na rai
 | `README.md` | Estável | O que o kit é (público). |
 | `PLANNING.md` | Estável | Arquitetura e racional consolidado. |
 | `meta/STATUS.md` | Rolante | Fase atual, próximos passos. O resolvido sai. |
+| `meta/STATUS-ARQUIVO.md` | Só cresce | Os itens do STATUS de meses passados, sem reescrever. Só consulta. |
 | `meta/CHANGELOG.md` | Cresce (topo) | Uma entrada por versão (vX.Y.Z). |
 | `meta/DECISIONS.md` | Cresce devagar | Decisões D-NNN com racional. |
 | `meta/IDEAS.md` | Segundo cérebro | Ideias capturadas; nunca perde. |
@@ -143,7 +144,7 @@ Os arquivos do projeto vivem em `meta/` (mais `README.md` e `PLANNING.md` na rai
 ### Regras de higiene
 - **Referência cruzada, não duplicação**: um dado tem uma fonte de verdade.
 - **Encolher com justificativa (P12)**: ao reescrever um arquivo-chave, abre com uma nota «Mudanças nesta revisão» (o que mudou/saiu/por quê, e para onde foi); nunca encolhe sem justificar item a item; confere que nada único se perdeu.
-- **STATUS é só o agora**: versão concluída sai do STATUS e vira entrada no CHANGELOG.
+- **STATUS é só o agora**: versão concluída sai do STATUS e vira entrada no CHANGELOG. Na virada do mês, os itens do mês anterior vão, sem reescrever, para o fim do `meta/STATUS-ARQUIVO.md`; ficam os da última conversa (`D-222`).
 - **DECISIONS cresce devagar**: cada decisão grande vira D-NNN; não reescrever as antigas.
 - **CHANGELOG por versão**: cada sessão que entrega algo ganha um vX.Y.Z no topo.
 
