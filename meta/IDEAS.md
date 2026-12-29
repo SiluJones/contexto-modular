@@ -579,6 +579,15 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
+## i-N139 — A bancada nos projetos novos, com um motor só — ABERTA, gatilho: o que `mechas`, `veiculos`, `heroi-topo` e `armas` fizerem com as cartas de 29/12
+
+**2026-12-29 (KCM 39), pergunta do dono:** os projetos novos planejam uma tela como a bancada do `itens`? **Só o `armas`** (análise do mesmo dia); nos outros três, nada `[medido no disco]`.
+
+- **Achado:** seis ateliês copiaram o motor para JavaScript e pagam teste de paridade para sempre. O `personagem-topo` roda o próprio Python no navegador (DEC-029 de lá), aprovado no computador e no celular; o `armas` propõe a página que chama o Python do computador.
+- **Medido:** o Python do navegador é 1,4 vez mais lento que o comum. Uma nave leva 2,6 s com 16 direções; um mecha, de 7 a 9 s; a camponesa andando em quatro direções, 0,1 s.
+- **Proposta:** um motor só; o `mechas` começa, com a tela lendo os lugares do `familia.json`, e `veiculos` e `maquinas` copiam; no `heroi-topo`, junto do sorteador.
+- **Para o kit, em 07/01:** o nicho Pixel Art recomendar a bancada de um motor só.
+
 ## i-N138 — Variar uma criatura dentro da família, com plano — EM CURSO, gatilho: o que as duas `criaturas` fizerem com a carta 09
 
 **2026-12-26 (KCM 39), pedido do dono:** que os ateliês de criaturas pesquisem e aprendam a variar uma mesma família: acrescentar, engrossar, pôr chifre (um, dois, vários), espinho, asa, outro olho, tirar, aumentar. «Queria que fosse bem pensado e planejado.»
@@ -653,7 +662,7 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 **2026-12-28 (KCM 39), a demora voltou.** Quatro capturas de turno: `personagem-topo` 2 h 07, `personagem-lateral` 56 min, `itens` 39 min, `maquinas` 21 min. **A causa** `[lida nos logs e medida no motor do personagem-topo]`: cada ateliê prova tudo, a cada peça, antes de encerrar o turno. O teste «curto» do `personagem-topo` cresceu de 2 para 10 a 14 min por corpo; o `personagem-lateral` vestiu 919 mil quadros por uma saia; `itens` e `maquinas` fizeram o protótipo inteiro numa spec sem aprovação. **A regra de 26/12 falhou** porque tinha uma porta («em segundo plano, com o turno aberto»).
 - **O atalho `--com <peça>`,** no teste do `personagem-topo`: só os conjuntos que têm a peça nova. De 10 min 13 s para 2 a 5 min por corpo `[medido]`; achou os mesmos dois defeitos plantados que o curto inteiro.
 - **A regra nova,** nas cartas `personagem-topo` 13, `personagem-lateral` 09, `itens` 11 e `maquinas` 05: turno de até 20 minutos; mostrar antes de provar; conferir só o que mudou; a prova completa uma vez por frente; spec prova só o que decide; gravar no disco a cada parte.
-- **Conferir na próxima abertura** se os turnos encurtaram: circular lida não é regra cumprida.
+- **29/12, conferido: encurtaram.** Do commit do dono ao último arquivo gravado, o pior de 11 ateliês foi 25 min; em 28/12, 231 `[medido]`. Ressalvas: tarefas menores em 29/12 e a ligação que caiu em 28/12. Adotaram `personagem-topo` (sem o teto de tempo), `personagem-lateral` e `itens`; o `maquinas` espera o «sim» do dono. Medir de novo depois de uma entrega pesada.
 
 **No kit, a decidir:** «teste que passa de 5 minutos não roda dentro do turno; a cada mudança, o curto; o completo, no fecho»; trabalho pesado no contêiner do chat, não na VM; o `git status` do turno só em `meta/` e `logs/`, e o completo na abertura e antes do commit; medir qual parte do teste pesa antes de aceitar que ele é lento.
 
