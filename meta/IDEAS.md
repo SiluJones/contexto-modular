@@ -586,13 +586,13 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **Achado** `[lido nos termos]`: o item da Unity pode ir para um jogo no Godot, mas não pode ser entrada de programa de IA, e impressão para venda não está entre os usos permitidos. O da ELV Games serve a jogo comercial, e não a produto físico solto.
 - **Para o kit, a decidir:** três perguntas antes de usar um pacote de terceiros: posso no jogo? posso vender impresso? posso dar o arquivo à IA?
 
-## i-N141 — Um Godot só, e os dois jeitos de abrir o jogo — ABERTA, gatilho: o dono dar os dois cliques no `Jogar.bat` do Farmeryan; a parte do kit, 07/01/2027
+## i-N141 — Uma versão só do Godot, e os dois jeitos de abrir o jogo — ABERTA, gatilho: a parte do kit, 07/01/2027
 
 **2026-12-30 (KCM 40), dois pedidos do dono:** o `.bat` com o comando pronto, em todo projeto de jogo (carta 07 do Farmeryan); e um padrão para o Godot dos ateliês, que falavam em 4.5.
 
-- **Medido no disco:** na pasta `Game Design` há um Godot só, o 4.7.2. Os ateliês não instalam nada no notebook: baixam a versão de Linux no contêiner. O 4.5 veio de uma resposta do dono ao `itens` em 29/11, e os outros herdaram. Fora do 4.7.2: `habilidades` (4.8 e 4.6), `maquinas`, `itens`, `efeitos` e os dois `cenario` (4.5), `personagem-topo` (4.4.1).
+- **Medido no disco:** na pasta `Game Design` há um Godot só, o 4.7.2. **Correção, no mesmo dia:** há outra cópia, igual, em `C:\Godot\`, no PATH, usada pelo Cinzeiro. A versão é uma só. Os ateliês não instalam nada no notebook: baixam a versão de Linux no contêiner. O 4.5 veio de uma resposta do dono ao `itens` em 29/11, e os outros herdaram. Fora do 4.7.2: `habilidades` (4.8 e 4.6), `maquinas`, `itens`, `efeitos` e os dois `cenario` (4.5), `personagem-topo` (4.4.1).
 - **O padrão:** 4.7.2 no notebook e no contêiner; outra versão, só quando o pacote prometer. Enviado em 30/12: `armas` 06, `heroi-topo` 06, `maquinas` 07, `habilidades` 08, `personagem-topo` 14, `itens` 13, `efeitos` 09, `cenario-topo` 09 e `cenario-lateral` 08. No `habilidades`, trocar a referência do 4.8 é proposta, para o dono decidir lá.
-- **O `.bat`:** três já existem (Farmeryan, Anima e o do Hey Mother, no Estúdio). O melhor molde é o do Farmeryan: caminho relativo, não cita cena, só importa na primeira vez e só pausa se houver erro. **Abriu no Windows em 30/12** `[relatado pelo dono ao Farmeryan, carta 08]`; o molde está liberado. Um segundo `.bat` pode chamar o primeiro com um argumento, para uma prévia. Faltam `Cinzeiro`, `RuneMancer` e `aevum`.
+- **O `.bat`:** três já existem (Farmeryan, Anima e o do Hey Mother, no Estúdio). O melhor molde é o do Farmeryan: caminho relativo, não cita cena, só importa na primeira vez e só pausa se houver erro. **Abriu no Windows em 30/12** `[relatado pelo dono ao Farmeryan, carta 08]`; o molde está liberado. Um segundo `.bat` pode chamar o primeiro com um argumento, para uma prévia. **Cartas com o modelo adaptado, em 30/12:** `Cinzeiro` (08), `RuneMancer` e `aevum`; as versões deles ainda não rodaram no Windows.
 - **Para o kit, em 07/01:** o nicho de jogo ensinar os dois jeitos; e «entrega visível leva o comando», porque a regra só falava em «teste».
 
 ## i-N140 — A peça nova tem de servir a vários resultados — ABERTA, gatilho: 07/01/2027, ou o dono falar em número para os outros projetos
