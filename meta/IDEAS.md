@@ -584,7 +584,7 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 **2026-12-30 (KCM 40), dois pedidos do dono:** o `.bat` com o comando pronto, em todo projeto de jogo (carta 07 do Farmeryan); e um padrão para o Godot dos ateliês, que falavam em 4.5.
 
 - **Medido no disco:** na pasta `Game Design` há um Godot só, o 4.7.2. Os ateliês não instalam nada no notebook: baixam a versão de Linux no contêiner. O 4.5 veio de uma resposta do dono ao `itens` em 29/11, e os outros herdaram. Fora do 4.7.2: `habilidades` (4.8 e 4.6), `maquinas`, `itens`, `efeitos` e os dois `cenario` (4.5), `personagem-topo` (4.4.1).
-- **O padrão:** 4.7.2 no notebook e no contêiner; outra versão, só quando o pacote prometer. Enviado ao `armas` 06 e ao `heroi-topo` 06; a circular para os outros sete está na pasta-pai, à espera da permissão de gravar.
+- **O padrão:** 4.7.2 no notebook e no contêiner; outra versão, só quando o pacote prometer. Enviado em 30/12: `armas` 06, `heroi-topo` 06, `maquinas` 07, `habilidades` 08, `personagem-topo` 14, `itens` 13, `efeitos` 09, `cenario-topo` 09 e `cenario-lateral` 08. No `habilidades`, trocar a referência do 4.8 é proposta, para o dono decidir lá.
 - **O `.bat`:** três já existem (Farmeryan, Anima e o do Hey Mother, no Estúdio). O melhor molde é o do Farmeryan: caminho relativo, não cita cena, só importa na primeira vez e só pausa se houver erro. **Ainda não rodou no Windows;** só vai aos outros jogos depois disso. Faltam `Cinzeiro`, `RuneMancer` e `aevum`.
 - **Para o kit, em 07/01:** o nicho de jogo ensinar os dois jeitos; e «entrega visível leva o comando», porque a regra só falava em «teste».
 
