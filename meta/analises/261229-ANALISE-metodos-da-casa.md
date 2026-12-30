@@ -1,6 +1,6 @@
 # ANÁLISE — Os métodos da casa e dos ateliês: o que se paga, o que falha, o que mudar
 
-> **Status:** Em discussão nos pontos 2 e 3. O ponto 1, partir o STATUS, foi aprovado e feito em 29/12 (`D-222`)
+> **Status:** Decidida nos três pontos: o STATUS partido em 29/12 (`D-222`); o CEREBRO curto no `maquinas` desde 29/12 (DEC-075 de lá); as duas levas menores, com o «sim» do dono em 30/12, em teste. A pauta de 07/01/2027 segue aberta
 > **Data:** 261229 · **Base:** v1.174.0, `0a04e34` · **Origem:** pedido do dono, KCM 39 («avalie a estrutura e aperfeiçoamento das nossas técnicas, métodos e construção»)
 > **Vira:** a pauta de 07/01/2027 (`D-221`); até lá, nenhuma regra nova no kit
 
