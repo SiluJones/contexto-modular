@@ -579,13 +579,20 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
+## i-N142 — O projeto de jogo ou de 3D conferir a licença antes de usar um pacote — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`)
+
+**2026-12-30 (KCM 40), pergunta do dono:** o que ele já comprou serve aos jogos e à impressão 3D? O estudo está na pasta-pai: `261230-ESTUDO-ativos-comprados-e-licencas.md`.
+
+- **Achado** `[lido nos termos]`: o item da Unity pode ir para um jogo no Godot, mas não pode ser entrada de programa de IA, e impressão para venda não está entre os usos permitidos. O da ELV Games serve a jogo comercial, e não a produto físico solto.
+- **Para o kit, a decidir:** três perguntas antes de usar um pacote de terceiros: posso no jogo? posso vender impresso? posso dar o arquivo à IA?
+
 ## i-N141 — Um Godot só, e os dois jeitos de abrir o jogo — ABERTA, gatilho: o dono dar os dois cliques no `Jogar.bat` do Farmeryan; a parte do kit, 07/01/2027
 
 **2026-12-30 (KCM 40), dois pedidos do dono:** o `.bat` com o comando pronto, em todo projeto de jogo (carta 07 do Farmeryan); e um padrão para o Godot dos ateliês, que falavam em 4.5.
 
 - **Medido no disco:** na pasta `Game Design` há um Godot só, o 4.7.2. Os ateliês não instalam nada no notebook: baixam a versão de Linux no contêiner. O 4.5 veio de uma resposta do dono ao `itens` em 29/11, e os outros herdaram. Fora do 4.7.2: `habilidades` (4.8 e 4.6), `maquinas`, `itens`, `efeitos` e os dois `cenario` (4.5), `personagem-topo` (4.4.1).
 - **O padrão:** 4.7.2 no notebook e no contêiner; outra versão, só quando o pacote prometer. Enviado em 30/12: `armas` 06, `heroi-topo` 06, `maquinas` 07, `habilidades` 08, `personagem-topo` 14, `itens` 13, `efeitos` 09, `cenario-topo` 09 e `cenario-lateral` 08. No `habilidades`, trocar a referência do 4.8 é proposta, para o dono decidir lá.
-- **O `.bat`:** três já existem (Farmeryan, Anima e o do Hey Mother, no Estúdio). O melhor molde é o do Farmeryan: caminho relativo, não cita cena, só importa na primeira vez e só pausa se houver erro. **Ainda não rodou no Windows;** só vai aos outros jogos depois disso. Faltam `Cinzeiro`, `RuneMancer` e `aevum`.
+- **O `.bat`:** três já existem (Farmeryan, Anima e o do Hey Mother, no Estúdio). O melhor molde é o do Farmeryan: caminho relativo, não cita cena, só importa na primeira vez e só pausa se houver erro. **Abriu no Windows em 30/12** `[relatado pelo dono ao Farmeryan, carta 08]`; o molde está liberado. Um segundo `.bat` pode chamar o primeiro com um argumento, para uma prévia. Faltam `Cinzeiro`, `RuneMancer` e `aevum`.
 - **Para o kit, em 07/01:** o nicho de jogo ensinar os dois jeitos; e «entrega visível leva o comando», porque a regra só falava em «teste».
 
 ## i-N140 — A peça nova tem de servir a vários resultados — ABERTA, gatilho: 07/01/2027, ou o dono falar em número para os outros projetos
