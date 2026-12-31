@@ -1,0 +1,27 @@
+{
+  "projeto": "trifolio",
+  "pasta": "C:/Users/alexk/Game Design/Trifólio",
+  "nicho": "game",
+  "code": true,
+  "fundido": "1.174.0",
+  "enviado": "1.174.0",
+  "nota": "pacote gerado pelo KCM em 31/12 (i-N143), sobre um projeto de antes do KCM; instala na primeira conversa. NASCE COM O CEREBRO CURTO: o do kit esta em meta/CEREBRO-DETALHE.md, e um pacote de update compara com ele, nao com o CEREBRO.md",
+  "perfil": {
+    "topbar": {
+      "project": "trifolio",
+      "genreSel": "RPG, Plataforma",
+      "engineSel": "Godot",
+      "phase": "Protótipo"
+    },
+    "builder": {
+      "scope": "medium",
+      "team": "solo",
+      "pillars": [
+        "mastery",
+        "progression",
+        "exploration"
+      ]
+    },
+    "os": "win-both"
+  }
+}

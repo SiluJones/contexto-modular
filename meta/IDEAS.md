@@ -579,7 +579,7 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
-## i-N143 — Abrir o Trifólio, com o herói num traço de cabeça menor — ABERTA, gatilho: o «sim» do dono
+## i-N143 — Abrir o Trifólio, com o herói num traço de cabeça menor — ABERTA, gatilho: a instalação do pacote e a escolha do estilo
 
 **2026-12-31 (KCM 41), ideia do dono:** retomar o Trifólio (`Game Design\Trifólio`), com o `heroi-lateral` fazendo os personagens, talvez outros ateliês, em resolução menor ou num traço como o do LuizMelo (itch.io), de rosto pouco nítido.
 
@@ -588,6 +588,9 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **O que já existe:** no `personagem-lateral`, guerreiro vermelho, mago azul e caçador, com 32 a 41 px e 36 animações, servem de boneco no protótipo; no `cenario-lateral`, floresta, caverna, masmorra, vila e castelo, prontos.
 - **Proposta:** abrir com um protótipo de movimento e bonecos prontos; ao `heroi-lateral`, só um estudo parado de estilo; animação, depois de o movimento ser aprovado. Nenhum ateliê novo.
 - **A provar:** se as 91 animações do esqueleto de 5 cabeças aceitam a cabeça menor; se o cenário serve a um herói de 52 px.
+- **31/12, o «sim» do dono, no mesmo dia: pixel art, e o movimento primeiro.** Gravados na pasta-pai do Trifólio o pacote do kit (`261231-kcm-projeto-game-v1.174.0`, com o CEREBRO curto, os documentos de junho com trocas pontuais e três bonecos provisórios) e o `261231-BRIEFING-trifolio.md`. Instalação ensaiada numa cópia. O repositório de lá não mudou: quem instala é a primeira conversa. Ao `heroi-lateral`, a carta 10.
+- **Correção:** o boneco exportado tem 17 animações, e não 36, que é o número da base do ateliê; não tem arrancada nem bloqueio `[medido]`.
+- **Para o kit, a pensar em 07/01:** o caminho «projeto que já tem `meta/`, mas de antes do kit» não existe. A estrutura do botão ↓ manda parar, e o pacote de update supõe um CEREBRO. Aqui a fusão foi feita à mão.
 
 ## i-N142 — O projeto de jogo ou de 3D conferir a licença antes de usar um pacote — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`)
 
