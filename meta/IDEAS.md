@@ -579,6 +579,16 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 ## i-N58 — `modelo-em-espera` é a primeira natureza nova do pacote desde que o protocolo existe — gatilho DISPARADO na wo0185 (a natureza `do-kit` do GUIA-DO-KIT, `D-188`): revisado — a linha na legenda do manifesto e a «Resposta esperada» bastam; a seção própria no protocolo espera a terceira natureza nova (wo0080)
 **2026-08-03.** Até a wo0080 o pacote de update só conhecia duas naturezas — `template` (comparar e adotar é seguro) e `fusao` (propor merge, o usuário decide). O `_TEMPLATE.md` de `analises/` não coube em nenhuma das duas: mandar como `template` comum criaria a pasta `analises/` vazia em todo projeto receptor, violando a regra de que pasta nasce no primeiro uso. Saiu uma terceira natureza — `modelo-em-espera` (guarde; só coloque se a pasta já existir no destino). Outros artefatos podem caber na mesma natureza (modelo de log, modelo de spec, guia de pasta que ainda não nasceu). **Gatilho:** quando um segundo arquivo pedir a mesma natureza, revisar se o protocolo precisa de uma seção própria para ela em vez de uma linha na legenda.
 
+## i-N143 — Abrir o Trifólio, com o herói num traço de cabeça menor — ABERTA, gatilho: o «sim» do dono
+
+**2026-12-31 (KCM 41), ideia do dono:** retomar o Trifólio (`Game Design\Trifólio`), com o `heroi-lateral` fazendo os personagens, talvez outros ateliês, em resolução menor ou num traço como o do LuizMelo (itch.io), de rosto pouco nítido.
+
+- **O jogo** `[lido nos documentos de lá]`: ação de plataforma em 2D, um personagem em três versões (Warrior, Mage, Rogue). Só papel, um commit, de 16/06; kit de antes do KCM. A primeira tarefa escrita é o protótipo de movimento do Warrior, sem arte. A direção de arte diz «NÃO pixel art»: a ideia do dono muda isso, e a troca é dele. O `git status` de lá mostra o `README.md` mudado, a planilha movida para a pasta de cima e dois arquivos fora do git.
+- **O traço não é questão de resolução:** o Fantasy Warrior do LuizMelo tem 27x45 px e o Warrior Character, 20x53 `[lido nas páginas]`; o herói do `heroi-lateral` tem 52 px de corpo, e a duelista, 61 com o cabelo `[medido]`. O que muda é a cabeça menor e o rosto sem detalhe. O manequim de 6 cabeças (chr-049) já existe lá, guardado para outro estilo.
+- **O que já existe:** no `personagem-lateral`, guerreiro vermelho, mago azul e caçador, com 32 a 41 px e 36 animações, servem de boneco no protótipo; no `cenario-lateral`, floresta, caverna, masmorra, vila e castelo, prontos.
+- **Proposta:** abrir com um protótipo de movimento e bonecos prontos; ao `heroi-lateral`, só um estudo parado de estilo; animação, depois de o movimento ser aprovado. Nenhum ateliê novo.
+- **A provar:** se as 91 animações do esqueleto de 5 cabeças aceitam a cabeça menor; se o cenário serve a um herói de 52 px.
+
 ## i-N142 — O projeto de jogo ou de 3D conferir a licença antes de usar um pacote — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`)
 
 **2026-12-30 (KCM 40), pergunta do dono:** o que ele já comprou serve aos jogos e à impressão 3D? O estudo está na pasta-pai: `261230-ESTUDO-ativos-comprados-e-licencas.md`.
@@ -694,6 +704,7 @@ A seção nasceu universal nos 18 nichos (wo0063/D-097), com o mesmo vocabulári
 - **30/12, a entrega pesada veio, e a demora com ela:** uma captura do dono, às 15h26, mostra o `personagem-topo` num turno de 5 h 09. A prova da peça tinha acabado e estava no disco desde as 13h36 (86.016 montagens, 0 falhas) `[medido]`; depois disso, nada gravado até as 16h29. O que rodava não se vê daqui. É o ateliê que adotou a regra **sem o teto de 20 minutos**. Para 07/01: o teto entra no texto, e não só o atalho.
 
 **No kit, a decidir:** «teste que passa de 5 minutos não roda dentro do turno; a cada mudança, o curto; o completo, no fecho»; trabalho pesado no contêiner do chat, não na VM; o `git status` do turno só em `meta/` e `logs/`, e o completo na abertura e antes do commit; medir qual parte do teste pesa antes de aceitar que ele é lento.
+- **31/12, as levas menores não aconteceram:** 18 ateliês com commit entre 11h28 e 11h35 `[medido no git]`. E uma captura de 30/12, às 18h18, mostra o `cenario-lateral` há 52 min em dois comandos, acima do teto de 20.
 
 ## i-N133 — Entrega ao dono: chat primeiro, comando por último — ABERTA, gatilho: 07/01/2027, com a decisão sobre o kit (`D-221`)
 
