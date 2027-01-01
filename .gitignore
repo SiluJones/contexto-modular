@@ -16,3 +16,7 @@ node_modules/
 
 # Permissoes locais do Claude Code: por maquina, nao se versionam (wo0129)
 .claude/settings.local.json
+
+# Do app do Claude nesta maquina: a previa e a pasta de arquivos que ele cria (KCM 41)
+.claude/launch.json
+Claude outputs/
